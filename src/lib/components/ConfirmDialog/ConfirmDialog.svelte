@@ -35,9 +35,9 @@
 		{/each}
 		<p class="message">{message}</p>
 		<div class="actions">
-			<button type="button" class="cancel" onclick={() => (open = false)}
-				>{m.common_cancel()}</button
-			>
+			<button type="button" class="cancel" onclick={() => (open = false)}>
+				{m.common_cancel()}
+			</button>
 
 			<button type="submit" class="danger">{confirmLabel}</button>
 		</div>

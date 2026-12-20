@@ -122,8 +122,9 @@
 						<a class="name" href={localizedHref(`/memory?category=${node.id}`)}>
 							{node.name}
 						</a>
-						<span class="count">{m.memory_categories_count({ count: node.count })}</span
-						>
+						<span class="count">
+							{m.memory_categories_count({ count: node.count })}
+						</span>
 						<button
 							type="button"
 							class="add"

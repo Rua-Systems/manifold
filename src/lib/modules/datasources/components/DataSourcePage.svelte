@@ -294,13 +294,13 @@
 				</button>
 			</form>
 
-			<button type="button" class="quiet" onclick={() => (editing = true)}
-				>{m.datasources_edit()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (editing = true)}>
+				{m.datasources_edit()}
+			</button>
 
-			<button type="button" class="quiet danger" onclick={() => (deleteOpen = true)}
-				>{m.common_delete()}</button
-			>
+			<button type="button" class="quiet danger" onclick={() => (deleteOpen = true)}>
+				{m.common_delete()}
+			</button>
 		{/if}
 	{/snippet}
 
@@ -315,8 +315,9 @@
 	{:else}
 		<div class="layout">
 			<section class="card summary" aria-label={m.datasources_section_status()}>
-				<span class="box" aria-hidden="true"><TypeIcon type={source.type} size={22} /></span
-				>
+				<span class="box" aria-hidden="true">
+					<TypeIcon type={source.type} size={22} />
+				</span>
 				<div class="text">
 					<span class="kind">{TYPE_LABELS[source.type]()}</span>
 					<TestStatus test={source.lastTest} detailed />
@@ -353,9 +354,9 @@
 						{#each source.secrets as name (name)}
 							<li>
 								<span class="label">{SECRET_LABELS[name]()}</span>
-								<span class="value" class:masked={revealed === null}
-									>{secretValue(name)}</span
-								>
+								<span class="value" class:masked={revealed === null}>
+									{secretValue(name)}
+								</span>
 								{@render revealForm(
 									name,
 									'copy',

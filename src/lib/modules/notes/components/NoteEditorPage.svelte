@@ -453,8 +453,10 @@
 				<a
 					class="quiet"
 					href={localizedHref(`/notes/${draft.id}`)}
-					onclick={(event) => showRevision(event, null)}>{m.notes_preview_back()}</a
+					onclick={(event) => showRevision(event, null)}
 				>
+					{m.notes_preview_back()}
+				</a>
 				<form
 					method="POST"
 					action={actionUrl(draft.id, 'restoreRevision')}
@@ -511,8 +513,9 @@
 	<div class="conflict" role="alert">
 		<p>{m.notes_conflict()}</p>
 		<div class="conflict-actions">
-			<button type="button" class="quiet" onclick={reload}>{m.notes_conflict_reload()}</button
-			>
+			<button type="button" class="quiet" onclick={reload}>
+				{m.notes_conflict_reload()}
+			</button>
 			<button type="button" class="primary" onclick={() => draft.keepMine()}>
 				{m.notes_conflict_keep()}
 			</button>
@@ -535,9 +538,9 @@
 						aria-current={preview?.version === revision.version ? 'true' : undefined}
 						onclick={(event) => showRevision(event, revision.version)}
 					>
-						<span class="version"
-							>{m.notes_history_version({ version: revision.version })}</span
-						>
+						<span class="version">
+							{m.notes_history_version({ version: revision.version })}
+						</span>
 						<span class="meta">
 							{ACTOR_LABELS[revision.actorType]()} ·
 							<time datetime={revision.updatedAt.toISOString()}>

@@ -239,9 +239,9 @@
 			</p>
 			<p class="grant">
 				<span class="access">{ACCESS_LABELS[shared.access]()}</span>
-				<span
-					>{m.note_tokens_expires_on({ date: dateFormat.format(shared.expiresAt) })}</span
-				>
+				<span>
+					{m.note_tokens_expires_on({ date: dateFormat.format(shared.expiresAt) })}
+				</span>
 			</p>
 			<div class="tools">
 				{#if editable}

@@ -171,8 +171,10 @@
 				class="tool"
 				aria-label={m.memory_history()}
 				title={m.memory_history()}
-				onclick={() => (historyOpen = true)}><History size={18} /></button
+				onclick={() => (historyOpen = true)}
 			>
+				<History size={18} />
+			</button>
 
 			<form method="POST" action="?/trash" use:enhance={trashSubmit}>
 				<button
@@ -301,8 +303,9 @@
 	<div class="conflict" role="alert">
 		<p>{m.memory_conflict()}</p>
 		<div class="conflict-actions">
-			<button type="button" class="quiet" onclick={reload}>{m.notes_conflict_reload()}</button
-			>
+			<button type="button" class="quiet" onclick={reload}>
+				{m.notes_conflict_reload()}
+			</button>
 			<button type="button" class="primary" onclick={keepMine}>
 				{m.notes_conflict_keep()}
 			</button>

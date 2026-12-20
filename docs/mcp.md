@@ -24,7 +24,7 @@ Create a key under **Settings → API Keys** as described in [API keys](api.md#a
 - Add `memory:read` and `memory:write` for an agent that should use [AI Memory](ai-memory.md), and `prompts:read` and `prompts:write` for your saved prompts, as tools and as MCP prompts. With a memory scope, you can limit the key to some categories, which then limits its prompts too.
 - Add `usage:read` for an agent that should keep an eye on the size of the data or the server; it adds the `get_usage` tool.
 - `files:read` lists stored files and folders and reads text files. No tool uses `files:write`; uploads and changes to files go through the REST API and the Files page.
-- Add `datasources:read` for an agent that should find your databases, buckets and APIs, `datasources:write` to let it add, change and test them, and `datasources:secrets` only when it should read their passwords and tokens; every such read is audited.
+- Add `datasources:read` for an agent that should find your databases, buckets and APIs, `datasources:write` to let it test them, and `datasources:secrets` only when it should read their passwords and tokens; every such read is audited.
 
 An expiry date under **Expires after** limits the damage if the key leaks. Use one key per agent, so that revoking one leaves the others working.
 

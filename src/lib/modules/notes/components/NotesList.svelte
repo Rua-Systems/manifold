@@ -169,9 +169,9 @@
 	{#snippet actions()}
 		<a class="quiet-link" href={localizedHref('/notes/trash')}>{m.notes_trash_title()}</a>
 		{#if !searching}
-			<button type="button" class="quiet" onclick={() => (createOpen = true)}
-				>{m.notes_folder_new()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (createOpen = true)}>
+				{m.notes_folder_new()}
+			</button>
 		{/if}
 		<a class="primary" href={newNoteHref}>{m.notes_new()}</a>
 	{/snippet}
@@ -238,9 +238,9 @@
 					ondrop={(event) => dropOnFolder(event, item.id)}
 				>
 					<a class="main" href={localizedHref(`/notes?folder=${item.id}`)}>
-						<span class="box" aria-hidden="true"
-							><FolderIcon size={20} strokeWidth={1.5} /></span
-						>
+						<span class="box" aria-hidden="true">
+							<FolderIcon size={20} strokeWidth={1.5} />
+						</span>
 						<span class="text">
 							<span class="name">{item.name}</span>
 							<span class="meta">{m.notes_folder_items({ count })}</span>

@@ -126,9 +126,9 @@
 	metaDescription={m.services_meta_description()}
 >
 	{#snippet actions()}
-		<button type="button" class="primary" onclick={() => (createOpen = true)}
-			>{m.services_new()}</button
-		>
+		<button type="button" class="primary" onclick={() => (createOpen = true)}>
+			{m.services_new()}
+		</button>
 	{/snippet}
 	{#if ordered.length === 0}
 		<p class="empty">{m.services_empty()}</p>

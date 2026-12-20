@@ -276,9 +276,9 @@
 >
 	{#snippet actions()}
 		{#if currentFolder !== null}
-			<button type="button" class="quiet" onclick={() => (createOpen = true)}
-				>{m.files_new_folder()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (createOpen = true)}>
+				{m.files_new_folder()}
+			</button>
 
 			<form
 				method="POST"
@@ -443,14 +443,14 @@
 									`/files?source=${encodeURIComponent(source.module)}`
 								)}
 							>
-								<span class="box source" aria-hidden="true"
-									><FilesIcon size={20} strokeWidth={1.5} /></span
-								>
+								<span class="box source" aria-hidden="true">
+									<FilesIcon size={20} strokeWidth={1.5} />
+								</span>
 								<span class="text">
 									<span class="name">{source.label}</span>
-									<span class="meta"
-										>{m.files_source_files({ count: source.fileCount })}</span
-									>
+									<span class="meta">
+										{m.files_source_files({ count: source.fileCount })}
+									</span>
 								</span>
 							</a>
 						</li>
@@ -467,14 +467,14 @@
 							ondrop={(event) => dropOnFolder(event, folder.id)}
 						>
 							<a class="main" href={localizedHref(`/files?folder=${folder.id}`)}>
-								<span class="box" aria-hidden="true"
-									><FolderIcon size={20} strokeWidth={1.5} /></span
-								>
+								<span class="box" aria-hidden="true">
+									<FolderIcon size={20} strokeWidth={1.5} />
+								</span>
 								<span class="text">
 									<span class="name">{folder.name}</span>
-									<span class="meta"
-										>{m.files_items({ count: folder.itemCount })}</span
-									>
+									<span class="meta">
+										{m.files_items({ count: folder.itemCount })}
+									</span>
 								</span>
 							</a>
 							<div class="actions">

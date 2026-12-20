@@ -40,13 +40,13 @@
 	{/if}
 	<div class="actions">
 		{#if features.length > 0}
-			<a class="quiet" href={localizedHref(`/notes/map?note=${noteId}`)}
-				>{m.map_show_on_map()}</a
-			>
+			<a class="quiet" href={localizedHref(`/notes/map?note=${noteId}`)}>
+				{m.map_show_on_map()}
+			</a>
 		{/if}
-		<a class="quiet" href={localizedHref(`/notes/map?attach=${noteId}`)}
-			>{m.map_add_location()}</a
-		>
+		<a class="quiet" href={localizedHref(`/notes/map?attach=${noteId}`)}>
+			{m.map_add_location()}
+		</a>
 	</div>
 </section>
 

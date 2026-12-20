@@ -113,9 +113,9 @@
 	{#snippet actions()}
 		<a class="quiet" href={localizedHref('/memory/prompts')}>{m.prompts_all()}</a>
 		{#if prompt !== null}
-			<button type="button" class="quiet danger" onclick={() => (deleteOpen = true)}
-				>{m.common_delete()}</button
-			>
+			<button type="button" class="quiet danger" onclick={() => (deleteOpen = true)}>
+				{m.common_delete()}
+			</button>
 		{/if}
 	{/snippet}
 	<div class="layout">

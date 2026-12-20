@@ -2,6 +2,24 @@
 
 All notable changes to Manifold are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
+## 0.8.2 - 2026-12-20
+
+Manifold moves to SvelteKit 3, and every pending dependency update arrives with it, which clears all known advisories. There are no database or configuration changes; a minor line such as `0.8` picks this release up by itself.
+
+### Changed
+
+- SvelteKit 3.5 with adapter-node 6 and Better Auth 1.7.29. Pages, forms and the API behave as before.
+- `tar`, which reads the archive when a backup is restored, moves to version 8, with a new interface on the same checks: the restore still refuses an archive that holds anything other than the parts of a Manifold backup.
+- Dependencies: the 36 minor and patch updates of Rua-Systems/manifold#72, ESLint and typescript-eslint of Rua-Systems/manifold#66, the GitHub Actions updates of Rua-Systems/manifold#71, and the security updates below, which replace Rua-Systems/manifold#54, #55, #58, #59, #62, #69, #73 and #74.
+
+### Security
+
+- `tar` 8.1 fixes 22 advisories of high severity and one of moderate severity, most of them archives whose symbolic links escape the extraction directory or that exhaust memory while being read, such as GHSA-gvrf-jx37-rjv5 and GHSA-7c32-79xj-j3jp. Manifold reads an archive only when the owner restores a backup from the command line.
+- SvelteKit 3.5 fixes GHSA-3r8g-jcqq-3p5j.
+- `nodemailer` 10.6 fixes three advisories of moderate severity in its address parser (GHSA-85x2-q946-cp5h, GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w).
+- `hono` 4.13.27 and `@hono/node-server` 2.1.13, used by the MCP SDK, and `fast-uri`, `ip-address` and `semver` are updated past advisories of moderate and low severity.
+- `vite` 8.4 fixes GHSA-p4f5-76q4-ffq7, a critical advisory of its development server, and `cross-spawn` 7.1 fixes two advisories of high severity that apply on Windows. Neither runs in the image.
+
 ## 0.8.1 - 2026-10-16
 
 Two interface fixes: the scope labels of the API key form stay inside their cards, and the editor toolbar wraps instead of scrolling for mouse users. There are no database or configuration changes; a minor line such as `0.8` picks this release up by itself.

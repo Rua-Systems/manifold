@@ -289,9 +289,9 @@
 			{#if attach !== null}
 				<div class="attach" role="status">
 					<p>{m.map_attach_notice({ title: attach.title || m.notes_untitled() })}</p>
-					<button type="button" class="quiet" onclick={cancelAttach}
-						>{m.common_cancel()}</button
-					>
+					<button type="button" class="quiet" onclick={cancelAttach}>
+						{m.common_cancel()}
+					</button>
 				</div>
 			{/if}
 		</div>
