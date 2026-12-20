@@ -103,16 +103,16 @@
 						{/if}
 						<span class="meta">
 							{#if prompt.categoryId !== null}
-								<span class="category"
-									>{categoryLabel(categories, prompt.categoryId)}</span
-								>
+								<span class="category">
+									{categoryLabel(categories, prompt.categoryId)}
+								</span>
 							{/if}
 							{#if prompt.variables.length > 0}
-								<span
-									>{m.prompts_variables_list({
+								<span>
+									{m.prompts_variables_list({
 										names: prompt.variables.join(', ')
-									})}</span
-								>
+									})}
+								</span>
 							{/if}
 						</span>
 					</a>

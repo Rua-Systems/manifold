@@ -91,26 +91,28 @@
 			{m.files_download()}
 		</a>
 		{#if EDITABLE_TYPES.has(file.mimeType) && !editing}
-			<button type="button" class="quiet" onclick={() => (editing = true)}
-				>{m.files_edit_image()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (editing = true)}>
+				{m.files_edit_image()}
+			</button>
 		{/if}
 		{#if file.inFiles}
-			<button type="button" class="quiet" onclick={() => (renameOpen = true)}
-				>{m.files_rename()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (renameOpen = true)}>
+				{m.files_rename()}
+			</button>
 
-			<button type="button" class="quiet" onclick={() => (moveOpen = true)}
-				>{m.files_move()}</button
-			>
+			<button type="button" class="quiet" onclick={() => (moveOpen = true)}>
+				{m.files_move()}
+			</button>
 		{/if}
 		<button
 			type="button"
 			class="quiet danger"
 			disabled={file.uses.length > 0}
 			title={file.uses.length > 0 ? m.files_in_use_hint() : undefined}
-			onclick={() => (deleteOpen = true)}>{m.common_delete()}</button
+			onclick={() => (deleteOpen = true)}
 		>
+			{m.common_delete()}
+		</button>
 	{/snippet}
 	<nav class="path" aria-label={m.files_path()}>
 		<ol>
@@ -164,9 +166,9 @@
 					<div>
 						<dt>{m.files_uploaded_at()}</dt>
 						<dd>
-							<time datetime={file.createdAt.toISOString()}
-								>{dateFormat.format(file.createdAt)}</time
-							>
+							<time datetime={file.createdAt.toISOString()}>
+								{dateFormat.format(file.createdAt)}
+							</time>
 						</dd>
 					</div>
 				</dl>

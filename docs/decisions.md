@@ -295,7 +295,7 @@ The choices made while building Manifold that someone could reasonably have made
 - **Connection tests run on the server and only read.** They follow no redirects and stop after 10 seconds. The owner points a source where it should go; a key with `datasources:write` can make the server connect where that key says, which is accepted for the owner's own scripts.
 - **SSH host keys are trusted on first use and pinned.** There is no `known_hosts` to compare with, so the first test that gets through keeps the key's fingerprint, every later test refuses another, and a new host or port starts over. Input can never set the pin.
 - **Small clients where a driver would be much:** Redis is tested with a few lines of RESP, S3 with a request signed by `aws4fetch`. PostgreSQL uses postgres.js, already a dependency, MySQL `mysql2`, and SSH `ssh2` without its optional native binding.
-- **SvelteKit 3 waits for a release of its own.** It drops `#lib` for `#lib`, moves the types of hooks and form actions and makes `page.url` read only, which touches nearly every file. `csrf.trustedOrigins: ['*']` replaces the deprecated `checkOrigin: false` now, as the first step.
+- **SvelteKit 3 waits for a release of its own.** It drops `$lib` for `#lib`, moves the types of hooks and form actions and makes `page.url` read only, which touches nearly every file. `csrf.trustedOrigins: ['*']` replaces the deprecated `checkOrigin: false` now, as the first step.
 
 ## 0.8.0
 
@@ -315,3 +315,8 @@ The choices made while building Manifold that someone could reasonably have made
 ## 0.8.1
 
 - **With a mouse, the editor toolbar wraps by whole groups instead of scrolling.** The one scrolling row of 0.1.1 fit the note page only by a few pixels once the attach and file buttons arrived, and a scrollbar under the toolbar beside a wider sidebar hid tools for no gain. Groups move whole, so related buttons stay together. Touch screens keep the scrolling row, where wrapped rows of touch sized buttons would still take too much of the screen.
+
+## 0.8.2
+
+- **SvelteKit 3 arrives in a patch release.** It changes the code, not an installation: no migration, no setting and no change to the image's layout, so a minor line such as `0.8` may take it by itself.
+- **Pending dependency updates land in one release branch.** Each Dependabot pull request failed the audit on advisories that another one fixed, so none could pass alone; one branch takes them all and the audit passes with no accepted advisory added.

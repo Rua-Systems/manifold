@@ -86,9 +86,9 @@
 		<div class="heading">
 			<h2 id="tagsHeading">{m.tags_heading()}</h2>
 
-			<button type="button" class="primary" onclick={() => (createOpen = true)}
-				>{m.tags_new()}</button
-			>
+			<button type="button" class="primary" onclick={() => (createOpen = true)}>
+				{m.tags_new()}
+			</button>
 		</div>
 		<p class="lead">{m.tags_lead()}</p>
 		{#if tags.length === 0}

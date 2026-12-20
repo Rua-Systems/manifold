@@ -220,9 +220,9 @@
 					<div class="actions">
 						<button type="submit">{m.login_submit()}</button>
 						{#if emailEnabled}
-							<a href={localizedHref('/forgot-password')}
-								>{m.login_forgot_password()}</a
-							>
+							<a href={localizedHref('/forgot-password')}>
+								{m.login_forgot_password()}
+							</a>
 						{/if}
 					</div>
 				</div>

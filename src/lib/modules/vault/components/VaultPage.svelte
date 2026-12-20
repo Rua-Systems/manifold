@@ -130,9 +130,9 @@
 	metaDescription={m.vault_meta_description()}
 >
 	{#snippet actions()}
-		<button type="button" class="primary" onclick={() => (createOpen = true)}
-			>{m.vault_new()}</button
-		>
+		<button type="button" class="primary" onclick={() => (createOpen = true)}>
+			{m.vault_new()}
+		</button>
 	{/snippet}
 	{#if stepUpNeeded}
 		<p class="step-up" role="alert">
@@ -156,8 +156,10 @@
 								class="url"
 								href={secret.serviceUrl}
 								target="_blank"
-								rel="external noopener noreferrer">{secret.serviceUrl}</a
+								rel="external noopener noreferrer"
 							>
+								{secret.serviceUrl}
+							</a>
 						{/if}
 						{#if secret.description}
 							<p class="description">{secret.description}</p>

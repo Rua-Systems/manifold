@@ -129,15 +129,19 @@
 		{#if current > 1}
 			<a
 				href={localizedHref(`/settings/security?${pageQuery(current - 1)}`)}
-				data-sveltekit-reset="false">{m.security_audit_newer()}</a
+				data-sveltekit-reset="false"
 			>
+				{m.security_audit_newer()}
+			</a>
 		{/if}
 		<p>{m.security_audit_page({ page: current, pages })}</p>
 		{#if current < pages}
 			<a
 				href={localizedHref(`/settings/security?${pageQuery(current + 1)}`)}
-				data-sveltekit-reset="false">{m.security_audit_older()}</a
+				data-sveltekit-reset="false"
 			>
+				{m.security_audit_older()}
+			</a>
 		{/if}
 	</nav>
 {/if}

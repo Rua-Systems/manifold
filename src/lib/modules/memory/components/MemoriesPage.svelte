@@ -57,8 +57,9 @@
 	description={m.memory_description()}
 >
 	{#snippet actions()}
-		<a class="quiet" href={localizedHref('/memory/categories')}>{m.memory_categories_title()}</a
-		>
+		<a class="quiet" href={localizedHref('/memory/categories')}>
+			{m.memory_categories_title()}
+		</a>
 		<a class="quiet" href={localizedHref('/memory/trash')}>{m.memory_trash_title()}</a>
 		<a class="primary" href={newHref}>{m.memory_new()}</a>
 	{/snippet}
@@ -117,10 +118,9 @@
 			{#each tree as node (node.id)}
 				<a href={localizedHref(`/memory?category=${node.id}`)}>
 					<span>{node.name}</span>
-					<span class="count"
-						>{node.count +
-							node.children.reduce((sum, child) => sum + child.count, 0)}</span
-					>
+					<span class="count">
+						{node.count + node.children.reduce((sum, child) => sum + child.count, 0)}
+					</span>
 				</a>
 			{/each}
 		</nav>
@@ -147,9 +147,9 @@
 						{/if}
 						<span class="meta">
 							{#if item.categoryId !== null}
-								<span class="category"
-									>{categoryLabel(categories, item.categoryId)}</span
-								>
+								<span class="category">
+									{categoryLabel(categories, item.categoryId)}
+								</span>
 							{/if}
 							<time datetime={item.updatedAt.toISOString()}>
 								{relativeTime(item.updatedAt, getLocale())}

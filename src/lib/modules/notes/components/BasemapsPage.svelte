@@ -109,9 +109,9 @@
 		<div class="heading">
 			<h2 id="basemapsHeading">{m.basemaps_heading()}</h2>
 
-			<button type="button" class="primary" onclick={() => (createOpen = true)}
-				>{m.basemaps_new()}</button
-			>
+			<button type="button" class="primary" onclick={() => (createOpen = true)}>
+				{m.basemaps_new()}
+			</button>
 		</div>
 		<p class="lead">{m.basemaps_lead()}</p>
 		<ol class="list" aria-label={m.basemaps_heading()}>

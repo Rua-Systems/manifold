@@ -42,9 +42,9 @@
 			{#each data.hits as hit (`${hit.type}.${hit.id}`)}
 				<li>
 					{#if hit.external}
-						<a href={hit.href} target="_blank" rel="external noopener noreferrer"
-							>{hit.title}</a
-						>
+						<a href={hit.href} target="_blank" rel="external noopener noreferrer">
+							{hit.title}
+						</a>
 					{:else}
 						<a href={localizedHref(hit.href as AppHref)}>{hit.title}</a>
 					{/if}

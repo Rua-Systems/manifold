@@ -10,9 +10,9 @@
 	</span>
 	<span class="text">
 		{PRODUCT_NAME}{m.credit_after_product()}
-		<a href={DEVELOPER_URL} target="_blank" rel="external noopener noreferrer"
-			>{DEVELOPER_NAME}</a
-		>{m.credit_after_developer()}
+		<a href={DEVELOPER_URL} target="_blank" rel="external noopener noreferrer">
+			{DEVELOPER_NAME}
+		</a>{m.credit_after_developer()}
 	</span>
 </p>
 
