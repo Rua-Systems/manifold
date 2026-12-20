@@ -269,7 +269,7 @@
 			display: inline-flex;
 			align-items: center;
 			gap: 0.2rem;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 
 			> a {
@@ -316,7 +316,7 @@
 
 		> .none {
 			padding: 2rem 1rem;
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 			text-align: center;
 			background-color: clr.$surfaceColor;
@@ -346,20 +346,20 @@
 				gap: 0.15rem;
 
 				> dt {
-					font-size: 0.64rem;
-					letter-spacing: 0.14em;
+					font-size: vars.$fontSize2xs;
+					letter-spacing: vars.$trackingWider;
 					text-transform: uppercase;
 					color: clr.$textMutedColor;
 				}
 
 				> dd {
 					margin: 0;
-					font-size: 0.84rem;
+					font-size: vars.$fontSizeMd;
 					color: clr.$textPrimaryColor;
 					overflow-wrap: anywhere;
 
 					> code {
-						font-size: 0.72rem;
+						font-size: vars.$fontSizeXs;
 						color: clr.$textSecondaryColor;
 					}
 				}
@@ -367,14 +367,14 @@
 		}
 
 		> h2 {
-			font-size: 0.64rem;
-			letter-spacing: 0.14em;
+			font-size: vars.$fontSize2xs;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 		}
 
 		> .muted {
-			font-size: 0.76rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -385,7 +385,7 @@
 			margin: 0;
 			padding: 0;
 			list-style: none;
-			font-size: 0.84rem;
+			font-size: vars.$fontSizeMd;
 
 			> li {
 				display: flex;
@@ -397,7 +397,7 @@
 				}
 
 				> .trashed {
-					font-size: 0.68rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$errorColor;
 				}
 			}

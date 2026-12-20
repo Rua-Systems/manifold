@@ -176,8 +176,8 @@
 				flex: 1;
 				align-items: center;
 				gap: 0.9rem;
-				font-size: 0.7rem;
-				letter-spacing: 0.24em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 
@@ -191,7 +191,7 @@
 		}
 
 		> .lead {
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 		}
 	}
 
@@ -200,7 +200,7 @@
 	}
 
 	.empty {
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textMutedColor;
 	}
 
@@ -249,8 +249,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$accentColor;

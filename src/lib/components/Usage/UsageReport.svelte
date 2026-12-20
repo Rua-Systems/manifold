@@ -187,7 +187,7 @@
 		margin-bottom: 1.6rem;
 
 		> p {
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -207,8 +207,8 @@
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 
@@ -221,12 +221,12 @@
 		}
 
 		> .lead {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 		}
 
 		> .empty {
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 		}
 	}
@@ -247,8 +247,8 @@
 			border-radius: vars.$radius;
 
 			> dt {
-				font-size: 0.64rem;
-				letter-spacing: 0.16em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
@@ -258,13 +258,13 @@
 			}
 
 			> .value {
-				font-size: 1.15rem;
+				font-size: vars.$fontSizeXl;
 				font-variant-numeric: tabular-nums;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .detail {
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textSecondaryColor;
 			}
 		}
@@ -282,15 +282,15 @@
 			gap: 1rem;
 
 			> dt {
-				font-size: 0.68rem;
-				letter-spacing: 0.18em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> dd {
 				margin: 0;
-				font-size: 0.82rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textSecondaryColor;
 			}
 		}

@@ -74,7 +74,7 @@ src/
     state/                 shared client state in runes
     schemas/               Zod schemas shared by forms and the server
     types/, utils/         shared types and helpers
-  styles/                  SCSS partials: colors, themes, forms, variables
+  styles/                  SCSS partials: colors, themes, forms, variables (the token scale)
 scripts/
   cli.ts                   the command line, bundled into cli.js
   db-reset.ts              npm run db:reset
@@ -181,6 +181,7 @@ The tests never read `DATABASE_URL`: they build the address of `manifold_test` f
 - Prettier formats everything, with tabs. Run `npm run format` instead of formatting by hand.
 - Messages never shift the layout: anything that appears and disappears, such as field errors and form notices, renders into space reserved in advance. The `fieldError` and `formNotice` mixins in `src/styles/_forms.scss` do this for forms.
 - The visual language uses typographic devices such as `++ Ident Verification ++` sigils, record-style labels and corner marks.
+- Styles take their values from tokens: colors from the theme variables in `src/styles/_themes.scss` through `_colors.scss`, and font sizes, letter spacing, shadows, durations, easing and layers from `src/styles/_variables.scss`. A value outside the scale is written out only where it belongs to one component, such as stacking inside it or the size of a code input.
 - The product and developer names are constants in `src/lib/constants.ts`; the name of the instance comes from `ORGANIZATION_NAME`.
 - Commits are focused and their subjects use the imperative mood, for example "Add note templates".
 

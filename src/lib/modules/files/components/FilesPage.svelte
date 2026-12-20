@@ -737,7 +737,7 @@
 			align-items: center;
 			gap: 0.5rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 
@@ -770,7 +770,7 @@
 				display: inline-flex;
 				align-items: center;
 				gap: 0.2rem;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textMutedColor;
 				border-radius: vars.$radius;
 
@@ -801,7 +801,7 @@
 
 	.upload-result {
 		margin-bottom: 1rem;
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textSecondaryColor;
 
 		> .refused {
@@ -814,7 +814,7 @@
 		padding: 0.4rem;
 		border: 1px dashed transparent;
 		border-radius: vars.$radiusLarge;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&.dropping {
 			border-color: clr.$accentColor;
@@ -825,7 +825,7 @@
 	.empty,
 	.limit {
 		padding: 1rem 0.4rem;
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textMutedColor;
 	}
 
@@ -846,7 +846,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover,
 		&.target {
@@ -890,20 +890,20 @@
 
 				> .name {
 					overflow: hidden;
-					font-size: 0.9rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
 				}
 
 				> :global(.meta) {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 				}
 
 				> :global(.uses) {
-					font-size: 0.68rem;
-					letter-spacing: 0.08em;
+					font-size: vars.$fontSizeXs;
+					letter-spacing: vars.$trackingWide;
 					text-transform: uppercase;
 					color: clr.$accentColor;
 				}

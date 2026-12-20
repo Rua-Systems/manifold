@@ -488,8 +488,8 @@
 			min-width: 0;
 
 			> .kind {
-				font-size: 0.72rem;
-				letter-spacing: 0.14em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textSecondaryColor;
 			}
@@ -509,19 +509,19 @@
 		}
 
 		dt {
-			font-size: 0.74rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
 		dd {
 			margin: 0;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			overflow-wrap: anywhere;
 			color: clr.$textPrimaryColor;
 
 			&.mono {
 				font-family: 'Space Mono', monospace;
-				font-size: 0.76rem;
+				font-size: vars.$fontSizeSm;
 			}
 		}
 	}
@@ -543,13 +543,13 @@
 		gap: 0.8rem;
 
 		> .label {
-			font-size: 0.74rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
 		> .value {
 			font-family: 'Space Mono', monospace;
-			font-size: 0.76rem;
+			font-size: vars.$fontSizeSm;
 			overflow-wrap: anywhere;
 			white-space: pre-wrap;
 			color: clr.$textPrimaryColor;
@@ -572,7 +572,7 @@
 	.hint,
 	.empty {
 		margin: 0.6rem 0 0;
-		font-size: 0.74rem;
+		font-size: vars.$fontSizeSm;
 		line-height: 1.5;
 		color: clr.$textMutedColor;
 	}
@@ -582,7 +582,7 @@
 		align-items: center;
 		gap: 0.4rem;
 		margin-bottom: 0.7rem;
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$accentColor;
 		text-decoration: none;
 
@@ -593,7 +593,7 @@
 
 	.description {
 		margin: 0;
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		line-height: 1.65;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;

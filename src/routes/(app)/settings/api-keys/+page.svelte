@@ -57,6 +57,7 @@
 
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
+	@use '../../../../styles/variables' as vars;
 
 	.section {
 		display: flex;
@@ -69,8 +70,8 @@
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 
@@ -83,7 +84,7 @@
 		}
 
 		> .lead {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 		}
 	}

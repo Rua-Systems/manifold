@@ -188,7 +188,7 @@
 
 		> .hint {
 			margin-top: 0.4rem;
-			font-size: 0.68rem;
+			font-size: vars.$fontSizeXs;
 			line-height: 1.5;
 			color: clr.$textMutedColor;
 			overflow-wrap: anywhere;

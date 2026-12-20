@@ -120,7 +120,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -151,15 +151,15 @@
 
 			> .title {
 				overflow: hidden;
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 
 			> time {
-				font-size: 0.68rem;
-				letter-spacing: 0.08em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWide;
 				color: clr.$textMutedColor;
 			}
 		}

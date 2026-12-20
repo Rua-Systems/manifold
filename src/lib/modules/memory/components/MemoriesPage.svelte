@@ -211,7 +211,7 @@
 			align-items: center;
 			gap: 0.5rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 
@@ -235,14 +235,14 @@
 			gap: 0.5rem;
 			min-height: 2rem;
 			padding: 0.2rem 0.7rem;
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 			text-decoration: none;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;
 			transition:
-				color 160ms ease,
-				border-color 160ms ease;
+				color vars.$durationFast vars.$easeStandard,
+				border-color vars.$durationFast vars.$easeStandard;
 
 			&:hover {
 				color: clr.$accentColor;
@@ -250,14 +250,14 @@
 			}
 
 			> .count {
-				font-size: 0.68rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -278,7 +278,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -310,7 +310,7 @@
 
 				> .title {
 					overflow: hidden;
-					font-size: 0.95rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -320,7 +320,7 @@
 			> .excerpt {
 				display: -webkit-box;
 				overflow: hidden;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.5;
 				color: clr.$textSecondaryColor;
 				-webkit-line-clamp: 2;
@@ -332,11 +332,11 @@
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.2rem 0.8rem;
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 
 				> .category {
-					letter-spacing: 0.1em;
+					letter-spacing: vars.$trackingWide;
 					text-transform: uppercase;
 					color: clr.$textSecondaryColor;
 				}

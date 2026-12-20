@@ -255,7 +255,7 @@
 			}
 
 			:global(h3) {
-				font-size: 1.1rem;
+				font-size: vars.$fontSizeXl;
 			}
 
 			:global(a) {

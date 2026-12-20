@@ -37,8 +37,8 @@
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 
@@ -51,7 +51,7 @@
 		}
 
 		> p {
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 		}
 
 		> .warning {

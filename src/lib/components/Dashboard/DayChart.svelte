@@ -271,15 +271,15 @@
 		gap: 0.35rem;
 
 		> h3 {
-			font-size: 0.64rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.16em;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
 
 		> .summary {
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 		}
 	}
@@ -303,7 +303,7 @@
 			position: absolute;
 			top: 0;
 			padding: 0.25rem 0.5rem;
-			font-size: 0.74rem;
+			font-size: vars.$fontSizeSm;
 			font-weight: 700;
 			white-space: nowrap;
 			color: clr.$textPrimaryColor;
@@ -311,7 +311,7 @@
 			background-color: clr.$panelColor;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;
-			box-shadow: 0 6px 18px clr.$shadowColor;
+			box-shadow: vars.$shadowSmall;
 			transform: translate(-50%, -100%);
 		}
 	}

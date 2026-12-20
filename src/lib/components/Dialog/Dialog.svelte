@@ -75,7 +75,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radiusLarge;
-		box-shadow: 0 24px 60px clr.$shadowColor;
+		box-shadow: vars.$shadowLarge;
 
 		&::backdrop {
 			background-color: clr.$scrimColor;
@@ -100,8 +100,8 @@
 
 		> h2 {
 			min-width: 0;
-			font-size: 0.78rem;
-			letter-spacing: 0.2em;
+			font-size: vars.$fontSizeSm;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 		}

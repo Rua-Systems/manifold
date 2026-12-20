@@ -437,7 +437,7 @@
 				display: inline-flex;
 				align-items: center;
 				gap: 0.2rem;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textMutedColor;
 				border-radius: vars.$radius;
 
@@ -463,7 +463,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -484,7 +484,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover,
 		&.target {
@@ -523,14 +523,14 @@
 
 				> .name {
 					overflow: hidden;
-					font-size: 0.9rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
 				}
 
 				> .meta {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 				}
 			}
@@ -573,8 +573,8 @@
 				border: 1px solid clr.$borderSubtleColor;
 				border-radius: vars.$radius;
 				transition:
-					border-color 160ms ease,
-					background-color 160ms ease;
+					border-color vars.$durationFast vars.$easeStandard,
+					background-color vars.$durationFast vars.$easeStandard;
 
 				&:hover {
 					border-color: clr.$accentMutedColor;
@@ -583,7 +583,7 @@
 
 				> .title {
 					overflow: hidden;
-					font-size: 0.95rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -592,7 +592,7 @@
 				> .excerpt {
 					display: -webkit-box;
 					overflow: hidden;
-					font-size: 0.8rem;
+					font-size: vars.$fontSizeSm;
 					line-height: 1.55;
 					color: clr.$textSecondaryColor;
 					-webkit-box-orient: vertical;
@@ -601,8 +601,8 @@
 				}
 
 				> time {
-					font-size: 0.68rem;
-					letter-spacing: 0.08em;
+					font-size: vars.$fontSizeXs;
+					letter-spacing: vars.$trackingWide;
 					color: clr.$textMutedColor;
 				}
 			}

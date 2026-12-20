@@ -276,7 +276,7 @@
 
 	.step-up {
 		margin-bottom: 1rem;
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$errorColor;
 
 		> a {
@@ -285,7 +285,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -315,34 +315,34 @@
 			min-width: 0;
 
 			> .name {
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .url {
 				overflow: hidden;
-				font-size: 0.74rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textMutedColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 
 			> .description {
-				font-size: 0.78rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textSecondaryColor;
 			}
 
 			> .copy-of {
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 
 			> .value {
 				min-height: 1.4rem;
-				font-size: 0.84rem;
+				font-size: vars.$fontSizeMd;
 
 				> .mask {
-					letter-spacing: 0.1em;
+					letter-spacing: vars.$trackingWide;
 					color: clr.$textMutedColor;
 				}
 

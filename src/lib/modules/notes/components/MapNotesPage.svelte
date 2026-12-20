@@ -439,7 +439,7 @@
 			transform: translateX(-50%);
 
 			> p {
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textPrimaryColor;
 			}
 		}
@@ -451,7 +451,7 @@
 		gap: 0.8rem;
 
 		> p {
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 		}
 	}
 
@@ -478,7 +478,7 @@
 			gap: 0.7rem;
 			min-height: vars.$touchTarget;
 			padding: 0 0.7rem;
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;

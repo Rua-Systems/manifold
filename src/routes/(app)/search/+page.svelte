@@ -79,7 +79,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -102,7 +102,7 @@
 			border-radius: vars.$radius;
 
 			> a {
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 
@@ -112,15 +112,15 @@
 			}
 
 			> .type {
-				font-size: 0.62rem;
-				letter-spacing: 0.16em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> .snippet {
 				flex-basis: 100%;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textSecondaryColor;
 			}
 		}

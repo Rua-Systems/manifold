@@ -207,7 +207,7 @@
 		max-width: 34rem;
 
 		> .lead {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 		}
 
@@ -237,20 +237,20 @@
 		border-radius: vars.$radius;
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
 		> .label {
 			margin-top: 0.4rem;
-			font-size: 0.66rem;
-			letter-spacing: 0.16em;
+			font-size: vars.$fontSize2xs;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
 
 		> code {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textPrimaryColor;
 			overflow-wrap: anywhere;
 		}
@@ -272,7 +272,7 @@
 
 		> .hint {
 			margin-top: 0.35rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -299,7 +299,7 @@
 			align-items: center;
 			gap: 0.5rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 
@@ -319,15 +319,15 @@
 		border-top: 1px solid clr.$borderMutedColor;
 
 		> h3 {
-			font-size: 0.66rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.18em;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
 
 		> .empty {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -345,12 +345,12 @@
 				gap: 0.15rem;
 
 				> .name {
-					font-size: 0.86rem;
+					font-size: vars.$fontSizeMd;
 					color: clr.$textPrimaryColor;
 				}
 
 				> .meta {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 
 					> .state {
@@ -371,7 +371,7 @@
 
 		> .manage > a {
 			@include forms.mutedLink;
-			font-size: 0.76rem;
+			font-size: vars.$fontSizeSm;
 		}
 	}
 </style>

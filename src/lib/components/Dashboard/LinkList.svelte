@@ -67,15 +67,15 @@
 		gap: 0.4rem;
 
 		> h3 {
-			font-size: 0.64rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.16em;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
 
 		> .empty {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -92,7 +92,7 @@
 				gap: 0.6rem;
 				min-height: vars.$touchTarget;
 				padding: 0.25rem 0.4rem;
-				font-size: 0.84rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 				border-radius: vars.$radius;
@@ -111,7 +111,7 @@
 				> .letter {
 					display: inline-grid;
 					place-items: center;
-					font-size: 0.7rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textSecondaryColor;
 					border: 1px solid clr.$borderSubtleColor;
 					border-radius: vars.$radius;
@@ -126,13 +126,13 @@
 				}
 
 				> code {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textSecondaryColor;
 				}
 
 				> time {
 					flex: none;
-					font-size: 0.7rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 				}
 			}

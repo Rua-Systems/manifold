@@ -63,17 +63,18 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/variables' as vars;
 
 	.usage {
 		width: 100%;
-		font-size: 0.8rem;
+		font-size: vars.$fontSizeSm;
 		border-collapse: collapse;
 
 		> thead > tr > th {
 			padding: 0.5rem 0.6rem;
-			font-size: 0.64rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.16em;
+			letter-spacing: vars.$trackingWider;
 			text-align: left;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
@@ -126,8 +127,8 @@
 
 			&.group > th {
 				padding-top: 1rem;
-				font-size: 0.66rem;
-				letter-spacing: 0.18em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 			}

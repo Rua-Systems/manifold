@@ -111,7 +111,7 @@
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 8px 24px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(10px);
 	}
 

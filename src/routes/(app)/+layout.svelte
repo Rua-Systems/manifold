@@ -99,7 +99,7 @@
 		.topbar {
 			position: sticky;
 			top: 0;
-			z-index: 20;
+			z-index: vars.$zIndexTopbar;
 			display: flex;
 			align-items: center;
 			gap: 0.8rem;
@@ -139,9 +139,9 @@
 			> .organization {
 				min-width: 0;
 				overflow: hidden;
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				font-weight: 700;
-				letter-spacing: 0.2em;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				text-overflow: ellipsis;
 				white-space: nowrap;

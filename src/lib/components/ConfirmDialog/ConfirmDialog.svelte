@@ -47,6 +47,7 @@
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
+	@use '../../../styles/variables' as vars;
 
 	.confirm {
 		display: flex;
@@ -54,7 +55,7 @@
 		gap: 1.4rem;
 
 		> .message {
-			font-size: 0.88rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 			overflow-wrap: anywhere;
 		}

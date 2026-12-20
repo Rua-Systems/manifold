@@ -233,12 +233,12 @@
 		> input[type='file'] {
 			min-height: vars.$touchTarget;
 			font: inherit;
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 		}
 
 		> .hint {
-			font-size: 0.68rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 	}
@@ -248,7 +248,7 @@
 		align-items: center;
 		gap: 0.6rem;
 		min-height: vars.$touchTarget;
-		font-size: 0.78rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textSecondaryColor;
 		cursor: pointer;
 

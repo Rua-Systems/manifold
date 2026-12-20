@@ -46,7 +46,7 @@
 		position: fixed;
 		right: clamp(0.9rem, 2.5vw, 1.5rem);
 		bottom: clamp(0.9rem, 2.5vw, 1.5rem);
-		z-index: 200;
+		z-index: vars.$zIndexToast;
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
@@ -63,7 +63,7 @@
 		border: 1px solid clr.$borderSubtleColor;
 		border-left: 2px solid clr.$textMutedColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 12px 32px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(12px);
 		pointer-events: auto;
 
@@ -72,15 +72,15 @@
 			min-width: 0;
 
 			> .label {
-				font-size: 0.6rem;
-				letter-spacing: 0.26em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingSigil;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> .message {
 				margin-top: 0.35rem;
-				font-size: 0.78rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.5;
 				color: clr.$textSecondaryColor;
 				overflow-wrap: anywhere;
@@ -100,7 +100,7 @@
 			background-color: transparent;
 			border: 0;
 			cursor: pointer;
-			transition: color 160ms ease;
+			transition: color vars.$durationFast vars.$easeStandard;
 
 			&:hover {
 				color: clr.$textPrimaryColor;

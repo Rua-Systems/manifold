@@ -138,7 +138,7 @@
 		min-height: vars.$touchTarget;
 		padding-right: 0.6rem;
 		padding-left: 0.6rem;
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textPrimaryColor;
 		cursor: pointer;
 

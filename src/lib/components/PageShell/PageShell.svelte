@@ -106,28 +106,28 @@
 		flex-wrap: wrap;
 		padding-bottom: clamp(1rem, 2.5vw, 1.4rem);
 		border-bottom: 1px solid clr.$borderSubtleColor;
-		animation: pageIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: pageIn vars.$durationSlow vars.$easeOut both;
 
 		> .titles {
 			min-width: 0;
 
 			> .sigil {
-				font-size: 0.64rem;
-				letter-spacing: 0.28em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingSigil;
 				text-transform: uppercase;
 				color: clr.$accentMutedColor;
 			}
 
 			> h1 {
 				margin-top: 0.7rem;
-				font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+				font-size: vars.$fontSizePageTitle;
 				line-height: 1.1;
 			}
 
 			> .description {
 				margin-top: 0.6rem;
 				max-width: 52ch;
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textSecondaryColor;
 			}
 		}
@@ -142,7 +142,7 @@
 
 	.body {
 		flex: 1;
-		animation: pageIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		animation: pageIn vars.$durationSlow vars.$easeOut both;
 		animation-delay: 70ms;
 	}
 </style>

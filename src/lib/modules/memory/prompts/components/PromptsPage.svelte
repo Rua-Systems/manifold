@@ -168,7 +168,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -189,7 +189,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -211,18 +211,18 @@
 				min-width: 0;
 
 				> .title {
-					font-size: 0.95rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 				}
 
 				> .handle {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$accentColor;
 				}
 			}
 
 			> .description {
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.5;
 				color: clr.$textSecondaryColor;
 			}
@@ -231,11 +231,11 @@
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.2rem 0.8rem;
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 
 				> .category {
-					letter-spacing: 0.1em;
+					letter-spacing: vars.$trackingWide;
 					text-transform: uppercase;
 					color: clr.$textSecondaryColor;
 				}

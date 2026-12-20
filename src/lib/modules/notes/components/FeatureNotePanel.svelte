@@ -92,6 +92,7 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/variables' as vars;
 
 	.geometry {
 		display: flex;
@@ -109,8 +110,8 @@
 			gap: 0.5rem;
 
 			> p {
-				font-size: 0.72rem;
-				letter-spacing: 0.16em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textSecondaryColor;
 			}
@@ -118,9 +119,9 @@
 
 		> h3 {
 			margin-top: 0.4rem;
-			font-size: 0.66rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.16em;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
@@ -137,7 +138,7 @@
 				align-items: center;
 				justify-content: space-between;
 				gap: 0.5rem;
-				font-size: 0.82rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textSecondaryColor;
 			}
 		}
@@ -156,7 +157,7 @@
 	}
 
 	.loading {
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textMutedColor;
 	}
 </style>

@@ -121,6 +121,7 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/variables' as vars;
 
 	.secret-form {
 		display: flex;
@@ -149,7 +150,7 @@
 
 		> .hint {
 			margin-top: 0.35rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 

@@ -81,7 +81,7 @@
 		}
 
 		> .empty {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 
 			> a {
@@ -109,14 +109,14 @@
 		gap: 0.4rem;
 		min-height: 2rem;
 		padding: 0.2rem 0.6rem;
-		font-size: 0.76rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textSecondaryColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		> input {
 			position: absolute;

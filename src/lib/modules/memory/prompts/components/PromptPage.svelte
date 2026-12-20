@@ -280,8 +280,8 @@
 		border-radius: vars.$radius;
 
 		> h2 {
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 		}
@@ -308,7 +308,7 @@
 		> textarea {
 			min-height: 14rem;
 			font-family: 'Space Mono', monospace;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			line-height: 1.6;
 			resize: vertical;
 		}
@@ -320,7 +320,7 @@
 
 	.hint {
 		margin-top: 0.35rem;
-		font-size: 0.7rem;
+		font-size: vars.$fontSizeXs;
 		line-height: 1.5;
 		color: clr.$textMutedColor;
 	}
@@ -331,7 +331,7 @@
 		padding: 0.7rem 0.8rem;
 		overflow: auto;
 		font-family: 'Space Mono', monospace;
-		font-size: 0.78rem;
+		font-size: vars.$fontSizeSm;
 		line-height: 1.6;
 		color: clr.$textPrimaryColor;
 		white-space: pre-wrap;

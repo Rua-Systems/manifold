@@ -62,8 +62,8 @@
 			gap: 0.8rem;
 
 			> h2 {
-				font-size: 0.72rem;
-				letter-spacing: 0.22em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 			}

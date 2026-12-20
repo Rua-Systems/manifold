@@ -319,8 +319,8 @@
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 
@@ -356,7 +356,7 @@
 
 		> .hint {
 			margin-top: 0.35rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -394,15 +394,15 @@
 			gap: 1rem;
 
 			> dt {
-				font-size: 0.68rem;
-				letter-spacing: 0.18em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> dd {
 				margin: 0;
-				font-size: 0.82rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textSecondaryColor;
 			}
 		}

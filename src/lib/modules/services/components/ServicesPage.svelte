@@ -254,7 +254,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -292,7 +292,7 @@
 
 			> a {
 				overflow: hidden;
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 				text-overflow: ellipsis;
@@ -305,7 +305,7 @@
 
 			> .url {
 				overflow: hidden;
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
@@ -332,8 +332,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover:not(:disabled) {
 			color: clr.$accentColor;

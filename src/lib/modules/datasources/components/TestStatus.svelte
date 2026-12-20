@@ -37,13 +37,14 @@
 
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
+	@use '../../../../styles/variables' as vars;
 
 	.status {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-		font-size: 0.68rem;
-		letter-spacing: 0.08em;
+		font-size: vars.$fontSizeXs;
+		letter-spacing: vars.$trackingWide;
 		text-transform: uppercase;
 		color: clr.$textMutedColor;
 
@@ -56,7 +57,7 @@
 		}
 
 		> time {
-			letter-spacing: 0.04em;
+			letter-spacing: vars.$trackingSlight;
 			text-transform: none;
 			color: clr.$textMutedColor;
 		}
@@ -66,7 +67,7 @@
 		display: block;
 		margin-top: 0.35rem;
 		font-family: 'Space Mono', monospace;
-		font-size: 0.72rem;
+		font-size: vars.$fontSizeXs;
 		line-height: 1.5;
 		overflow-wrap: anywhere;
 		color: clr.$textSecondaryColor;

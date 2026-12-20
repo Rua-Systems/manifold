@@ -170,7 +170,7 @@
 	}
 
 	.empty {
-		font-size: 0.9rem;
+		font-size: vars.$fontSizeLg;
 		color: clr.$textMutedColor;
 	}
 
@@ -191,7 +191,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -225,7 +225,7 @@
 
 				> .name {
 					overflow: hidden;
-					font-size: 0.92rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -236,12 +236,12 @@
 					flex-wrap: wrap;
 					gap: 0.2rem 0.6rem;
 					min-width: 0;
-					font-size: 0.74rem;
+					font-size: vars.$fontSizeSm;
 					color: clr.$textMutedColor;
 
 					> .kind {
-						font-size: 0.66rem;
-						letter-spacing: 0.12em;
+						font-size: vars.$fontSize2xs;
+						letter-spacing: vars.$trackingWide;
 						text-transform: uppercase;
 						color: clr.$textSecondaryColor;
 					}

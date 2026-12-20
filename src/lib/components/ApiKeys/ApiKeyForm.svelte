@@ -173,7 +173,7 @@
 			align-items: center;
 			gap: 0.6rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 
@@ -190,7 +190,7 @@
 
 		> .hint {
 			margin-top: 0.35rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -221,7 +221,7 @@
 			border-radius: vars.$radius;
 
 			> .group-name {
-				font-size: 0.78rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textPrimaryColor;
 			}
 
@@ -233,7 +233,7 @@
 				gap: 0.5rem;
 				min-height: vars.$touchTarget;
 				padding-block: 0.4rem;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.35;
 				color: clr.$textSecondaryColor;
 				cursor: pointer;
@@ -254,7 +254,7 @@
 					overflow-wrap: anywhere;
 
 					> code {
-						font-size: 0.68rem;
+						font-size: vars.$fontSizeXs;
 						color: clr.$textMutedColor;
 					}
 				}
@@ -278,7 +278,7 @@
 
 		> .hint {
 			margin-bottom: 0.3rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -287,7 +287,7 @@
 			align-items: center;
 			gap: 0.5rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 

@@ -104,7 +104,7 @@
 		min-width: 0;
 
 		> .state {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -113,7 +113,7 @@
 			margin: 0;
 			padding: 1rem;
 			overflow: auto;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			line-height: 1.55;
 			color: clr.$textPrimaryColor;
 			white-space: pre-wrap;
@@ -132,7 +132,7 @@
 
 		> table {
 			border-collapse: collapse;
-			font-size: 0.78rem;
+			font-size: vars.$fontSizeSm;
 
 			td {
 				padding: 0.35rem 0.6rem;

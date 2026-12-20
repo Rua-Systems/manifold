@@ -42,6 +42,7 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/variables' as vars;
 
 	@keyframes riseIn {
 		from {
@@ -97,7 +98,7 @@
 				linear-gradient(90deg, clr.$borderSubtleColor 1px, transparent 1px);
 			background-position: center;
 			background-size: 48px 48px;
-			animation: settleIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: settleIn 1100ms vars.$easeOut both;
 
 			> .emblem {
 				width: min(40%, 14rem);
@@ -123,7 +124,7 @@
 
 		> .head {
 			display: flex;
-			animation: riseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 
 			> .brand {
 				display: flex;
@@ -142,9 +143,9 @@
 				> .organization {
 					min-width: 0;
 					overflow: hidden;
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					font-weight: 700;
-					letter-spacing: 0.2em;
+					letter-spacing: vars.$trackingWidest;
 					text-transform: uppercase;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -166,7 +167,7 @@
 		> .foot {
 			display: flex;
 			justify-content: center;
-			animation: riseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 			animation-delay: 620ms;
 		}
 	}
@@ -203,7 +204,7 @@
 		}
 
 		> :global(*) {
-			animation: riseIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 		}
 
 		> :global(*:nth-child(1)) {

@@ -176,20 +176,20 @@
 	}
 
 	.empty {
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textMutedColor;
 	}
 
 	.log {
 		width: 100%;
-		font-size: 0.78rem;
+		font-size: vars.$fontSizeSm;
 		border-collapse: collapse;
 
 		> thead > tr > th {
 			padding: 0.5rem 0.6rem;
-			font-size: 0.64rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 400;
-			letter-spacing: 0.16em;
+			letter-spacing: vars.$trackingWider;
 			text-align: left;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
@@ -222,7 +222,7 @@
 		}
 
 		> p {
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 	}
@@ -248,8 +248,8 @@
 
 					&::before {
 						content: attr(data-label);
-						font-size: 0.62rem;
-						letter-spacing: 0.14em;
+						font-size: vars.$fontSize2xs;
+						letter-spacing: vars.$trackingWider;
 						text-transform: uppercase;
 						color: clr.$textMutedColor;
 					}

@@ -416,7 +416,7 @@
 
 		> .state,
 		> .hint {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 	}
@@ -472,7 +472,7 @@
 		}
 
 		> .note {
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 	}
@@ -508,7 +508,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.2rem;
-		font-size: 0.76rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textSecondaryColor;
 
 		> span > output {

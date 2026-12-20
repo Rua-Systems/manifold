@@ -115,7 +115,7 @@
 
 		> .state {
 			padding: 1rem;
-			font-size: 0.84rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 		}
 
@@ -154,14 +154,14 @@
 
 			> .name {
 				overflow: hidden;
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 
 			> .meta {
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}

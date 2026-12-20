@@ -1,3 +1,5 @@
+@use './colors' as clr;
+
 $radius: 4px;
 $radiusLarge: 8px;
 
@@ -13,3 +15,45 @@ $touchTarget: 2.75rem;
 
 // Height of the map toolbar along the bottom edge on phones; the feature sheet sits on top of it.
 $mapToolbarHeight: 3.5rem;
+
+// Type scale of the interface. Most text is small uppercase monospace labels, so the steps sit
+// close together below the body size; prose sizes live with the editor.
+$fontSize2xs: 0.64rem;
+$fontSizeXs: 0.7rem;
+$fontSizeSm: 0.78rem;
+$fontSizeMd: 0.86rem;
+$fontSizeLg: 0.92rem;
+$fontSizeXl: 1.1rem;
+$fontSizePageTitle: clamp(1.6rem, 3.4vw, 2.2rem);
+
+$trackingTight: -0.02em;
+$trackingSlight: 0.04em;
+$trackingWide: 0.1em;
+$trackingWider: 0.16em;
+$trackingWidest: 0.22em;
+// The `++ SIGIL ++` labels, spaced wider than any other text.
+$trackingSigil: 0.28em;
+
+$shadowSmall: 0 6px 18px clr.$shadowColor;
+$shadowMedium: 0 10px 30px clr.$shadowColor;
+$shadowLarge: 0 24px 60px clr.$shadowColor;
+
+$durationFast: 160ms;
+$durationBase: 260ms;
+$durationSlow: 520ms;
+$easeStandard: ease;
+// Quick start, long settle: panels and sheets that slide in.
+$easeOut: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Layers above the page, lowest first. Stacking inside a component keeps small local numbers.
+$zIndexTopbar: 20;
+$zIndexSidebar: 30;
+$zIndexAccountBackdrop: 100;
+$zIndexAccountPanel: 110;
+$zIndexAccountTrigger: 120;
+$zIndexFocus: 130;
+// Editor menus and conflict notices, which must stay usable in focus mode.
+$zIndexAboveFocus: 135;
+$zIndexDrawerBackdrop: 140;
+$zIndexDrawer: 150;
+$zIndexToast: 200;

@@ -18,14 +18,15 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/variables' as vars;
 
 	.credit {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
-		font-size: 0.66rem;
+		font-size: vars.$fontSize2xs;
 		line-height: 1.5;
-		letter-spacing: 0.08em;
+		letter-spacing: vars.$trackingWide;
 		color: clr.$textMutedColor;
 
 		> .mark {
@@ -40,8 +41,8 @@
 			text-decoration: none;
 			border-bottom: 1px solid clr.$accentMutedColor;
 			transition:
-				color 160ms ease,
-				border-color 160ms ease;
+				color vars.$durationFast vars.$easeStandard,
+				border-color vars.$durationFast vars.$easeStandard;
 
 			&:hover {
 				color: clr.$accentColor;

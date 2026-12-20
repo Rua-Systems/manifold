@@ -5,13 +5,13 @@
 // component that declares them, so their container is styled here. They sit above the note's
 // focus mode.
 .editor-bubble {
-	z-index: 135;
+	z-index: vars.$zIndexAboveFocus;
 	display: flex;
 	gap: 0.15rem;
 	padding: 0.25rem;
 	background-color: clr.$panelColor;
 	border: 1px solid clr.$borderSubtleColor;
 	border-radius: vars.$radius;
-	box-shadow: 0 10px 30px clr.$shadowColor;
+	box-shadow: vars.$shadowMedium;
 	backdrop-filter: blur(10px);
 }

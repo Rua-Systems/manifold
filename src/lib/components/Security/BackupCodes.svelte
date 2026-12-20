@@ -45,7 +45,7 @@
 		border-radius: vars.$radius;
 
 		> .lead {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
@@ -58,8 +58,8 @@
 			list-style: none;
 
 			> li > code {
-				font-size: 0.92rem;
-				letter-spacing: 0.08em;
+				font-size: vars.$fontSizeLg;
+				letter-spacing: vars.$trackingWide;
 				color: clr.$textPrimaryColor;
 			}
 		}

@@ -107,6 +107,7 @@
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
+	@use '../../../styles/variables' as vars;
 
 	.step-up {
 		display: flex;
@@ -128,7 +129,7 @@
 		}
 
 		> .code {
-			font-size: 1.1rem;
+			font-size: vars.$fontSizeXl;
 			letter-spacing: 0.4em;
 		}
 

@@ -64,9 +64,9 @@
 		border-top: 1px solid clr.$borderSubtleColor;
 
 		> h2 {
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			font-weight: 400;
-			letter-spacing: 0.2em;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$textSecondaryColor;
 		}
@@ -80,7 +80,7 @@
 		}
 
 		> .empty {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 		}
 

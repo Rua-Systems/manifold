@@ -31,6 +31,7 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/variables' as vars;
 
 	.stats {
 		display: grid;
@@ -44,8 +45,8 @@
 			gap: 0.15rem;
 
 			> dt {
-				font-size: 0.64rem;
-				letter-spacing: 0.14em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
