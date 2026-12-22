@@ -4,26 +4,40 @@
 	import { localizedHref } from '#lib/utils/navigation.ts';
 	import { pageTitle } from '#lib/utils/title.ts';
 
+	/** What SvelteKit says for a status when the route gave no message of its own. */
+	const DEFAULT_MESSAGES = ['Not Found', 'Unauthorized', 'Too Many Requests', 'Forbidden'];
+
 	const missing = $derived(page.status === 404);
+	/** A refusal, such as too many requests: the visitor can do something about it, the log cannot. */
+	const refused = $derived(page.status < 500 && !missing);
+	/** A message a route wrote for this case says more than the general text. */
+	const own = $derived.by(() => {
+		const message = page.error?.message ?? '';
+		if (message === '' || DEFAULT_MESSAGES.includes(message)) {
+			return '';
+		}
+		return message;
+	});
 	const title = $derived.by(() => {
 		if (missing) {
 			return m.error_not_found_title();
 		}
+		if (refused) {
+			return m.error_refused_title();
+		}
 		return m.error_fault_title();
 	});
-	/** What SvelteKit says when a page is missing and the route gave no message of its own. */
-	const DEFAULT_MISSING = 'Not Found';
-
-	/** A message a route wrote for its own missing record says more than the general text. */
 	const text = $derived.by(() => {
-		const own = page.error?.message ?? '';
-		if (missing && own !== '' && own !== DEFAULT_MISSING) {
+		if (!missing && !refused) {
+			return m.error_fault_text();
+		}
+		if (own !== '') {
 			return own;
 		}
 		if (missing) {
 			return m.error_not_found_text();
 		}
-		return m.error_fault_text();
+		return m.error_refused_text();
 	});
 </script>
 
@@ -38,12 +52,13 @@
 		<p class="status" aria-hidden="true">{page.status}</p>
 		<h1>{title}</h1>
 		<p class="text">{text}</p>
-		{#if !missing && page.error?.message}
+		{#if !missing && !refused && page.error?.message}
 			<!-- The message carries the id the server logged the error under, which is what to quote. -->
 			<p class="detail">{page.error.message}</p>
 		{/if}
 		<div class="actions">
-			<a class="primary" href={localizedHref('/dashboard')}>{m.error_home()}</a>
+			<!-- The start page leads a signed-in owner to the dashboard and anyone else to sign in. -->
+			<a class="primary" href={localizedHref('/')}>{m.error_home()}</a>
 			<button type="button" class="quiet" onclick={() => history.back()}>
 				{m.error_back()}
 			</button>

@@ -175,6 +175,9 @@
 		}
 	}
 
+	// Fixed on phones, where it is part of the top bar. On a desktop it stays at the top of the
+	// page and scrolls away with it: pages reach the right edge now, and a button that floated
+	// over them covered whatever passed under it.
 	.trigger {
 		position: fixed;
 		top: calc(clamp(0.9rem, 2.5vw, 1.5rem) + env(safe-area-inset-top));
@@ -207,6 +210,10 @@
 		&.open {
 			opacity: 0;
 			pointer-events: none;
+		}
+
+		@media (min-width: vars.$desktopMin) {
+			position: absolute;
 		}
 	}
 

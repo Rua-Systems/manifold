@@ -174,7 +174,7 @@ test('a missing page shows the fault panel inside the app, with a way back', asy
 	if (!isMobile) {
 		await expect(page.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
 	}
-	await page.getByRole('link', { name: 'Go to Dashboard' }).click();
+	await page.getByRole('link', { name: 'Go to the Start Page' }).click();
 	await expect(page).toHaveURL(/\/dashboard$/);
 });
 
