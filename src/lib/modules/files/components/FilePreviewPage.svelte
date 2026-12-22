@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -86,6 +87,9 @@
 	sigil={m.files_sigil()}
 	metaDescription={m.files_view_meta_description()}
 >
+	{#snippet meta()}
+		<RecordStrip id={file.id} createdAt={file.createdAt} />
+	{/snippet}
 	{#snippet actions()}
 		<a class="primary" href={source} download={file.name} data-sveltekit-reload>
 			{m.files_download()}

@@ -228,7 +228,7 @@
 		}
 	}
 
-	@media (max-width: 860px) {
+	@media (max-width: vars.$authSplitMax) {
 		.auth {
 			position: relative;
 			grid-template-columns: 1fr;

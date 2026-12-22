@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -285,6 +286,9 @@
 	sigil={m.datasources_sigil()}
 	metaDescription={m.datasources_meta_description()}
 >
+	{#snippet meta()}
+		<RecordStrip id={source.id} createdAt={source.createdAt} updatedAt={source.updatedAt} />
+	{/snippet}
 	{#snippet actions()}
 		<a class="quiet-link" href={localizedHref('/data-sources')}>{m.datasources_all()}</a>
 		{#if !editing}

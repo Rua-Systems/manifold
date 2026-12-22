@@ -157,3 +157,52 @@ test('the sidebar edge is gone while the sidebar is collapsed', async ({ page, i
 	await page.getByRole('button', { name: 'Expand sidebar' }).click();
 	await expect(page.getByRole('separator', { name: 'Sidebar width' })).toBeVisible();
 });
+
+test('a missing page shows the fault panel inside the app, with a way back', async ({
+	page,
+	isMobile
+}) => {
+	await signIn(page);
+	const response = await page.goto('/notes/00000000-0000-4000-8000-000000000000');
+	expect(response?.status()).toBe(404);
+
+	await expect(page).toHaveTitle(`This page does not exist · ${TEST_ORGANIZATION_NAME}`);
+	await expect(
+		page.getByRole('heading', { level: 1, name: 'This page does not exist' })
+	).toBeVisible();
+	// The sidebar stays, so the other notes are one click away.
+	if (!isMobile) {
+		await expect(page.getByRole('link', { name: 'Dashboard', exact: true })).toBeVisible();
+	}
+	await page.getByRole('link', { name: 'Go to Dashboard' }).click();
+	await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test('the settings forms stand in two columns on a wide page', async ({ page, isMobile }) => {
+	test.skip(isMobile, 'Phones show the forms in one column.');
+	await signIn(page);
+	await page.setViewportSize({ width: 1600, height: 1000 });
+	await page.goto('/settings');
+
+	const forms = page.locator('#profile > form');
+	await expect(forms).toHaveCount(4);
+	const lefts = new Set<number>();
+	for (const form of await forms.all()) {
+		const box = await form.boundingBox();
+		lefts.add(Math.round(box?.x ?? 0));
+	}
+	expect(lefts.size).toBe(2);
+});
+
+test('a detail page carries its record strip under the title', async ({ page }) => {
+	await signIn(page);
+	await page.goto('/memory/new', { waitUntil: 'networkidle' });
+	await page.getByLabel('Title', { exact: true }).fill('Record strip');
+	await page.keyboard.press('ControlOrMeta+s');
+	await expect(page).toHaveURL(/\/memory\/[0-9a-f-]{36}$/);
+
+	const strip = page.locator('.head .meta');
+	await expect(strip).toContainText(/ID [0-9a-f]{8}/);
+	await expect(strip).toContainText('Version 1');
+	await expect(strip).toContainText('Created');
+});

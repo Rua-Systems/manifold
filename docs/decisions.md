@@ -339,3 +339,9 @@ The choices made while building Manifold that someone could reasonably have made
 - **A list without records shows a framed empty state, not a gray line of text.** It says what is missing and, where the page can create the first record, links to that. A search without a match gets the frame without the link.
 - **Toasts carry the state colors and an icon:** information blue, success green, error red. The accent green used to mean success and the muted gray information, which told too little apart at a glance.
 - **Dialogs and the panels that sum up one record get corner marks;** rows in a list do not, where a mark on every row would be noise.
+- **Pages start at the top, beside the account button.** Every page kept a tall empty band above its title to clear the button in the corner. The header now leaves room for the button on its right instead, which gives a fifth of a laptop screen back to the content. Pages are also a little wider, 76rem at most.
+- **A module's icon stands beside the sigil on all of its pages,** found from the address, so no page has to name it.
+- **Detail pages carry a record strip:** the first part of the id, the version, the day of creation and the last change, in a line under the title. Notes show the id and the day only, since their version and changes live in the history beside the note.
+- **Errors have a page of their own,** inside the app's layout where the sidebar can stay, and on the whole screen elsewhere. A message a route wrote for its missing record is shown as is.
+- **A bar runs along the top while a page loads,** after a short delay, so a quick navigation shows nothing.
+- **The settings forms are panels in two columns.** They were one narrow column with an empty half beside it. Columns rather than a grid, because the forms differ in height and a grid leaves a hole under the shorter of two.

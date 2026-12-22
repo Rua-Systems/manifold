@@ -22,6 +22,12 @@ $proseBold: 600;
 $mobileMax: 767.98px;
 // The first width of the desktop layout, for rules that must not reach phones.
 $desktopMin: 768px;
+// Narrow phones, where a row of two controls no longer fits.
+$phoneSmallMax: 420px;
+// Below this the sign in screens drop their second column.
+$authSplitMax: 860px;
+// From here a form has room for a second column beside it.
+$twoColumnMin: 64rem;
 
 // Smallest comfortable touch target.
 $touchTarget: 2.75rem;

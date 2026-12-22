@@ -420,7 +420,7 @@
 		}
 	}
 
-	@media (max-width: 420px) {
+	@media (max-width: vars.$phoneSmallMax) {
 		.actions {
 			flex-direction: column;
 			align-items: stretch;

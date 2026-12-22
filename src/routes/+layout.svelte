@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import NavigationButton from '#lib/components/NavigationButton/NavigationButton.svelte';
+	import NavigationProgress from '#lib/components/NavigationProgress/NavigationProgress.svelte';
 	import Notifications from '#lib/components/Notifications/Notifications.svelte';
 	import { PRODUCT_NAME } from '#lib/constants.ts';
 	import { baseLocale, locales, localizeUrl } from '#lib/paraglide/runtime.js';
@@ -45,6 +46,7 @@
 	/>
 </svelte:head>
 
+<NavigationProgress />
 <NavigationButton />
 <div class="shell">
 	<main class="main">

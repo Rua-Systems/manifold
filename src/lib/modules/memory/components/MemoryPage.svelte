@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { beforeNavigate } from '$app/navigation';
@@ -163,6 +164,16 @@
 	sigil={m.memory_sigil()}
 	metaDescription={m.memory_page_meta_description()}
 >
+	{#snippet meta()}
+		{#if memory !== null}
+			<RecordStrip
+				id={memory.id}
+				version={memory.version}
+				createdAt={memory.createdAt}
+				updatedAt={memory.updatedAt}
+			/>
+		{/if}
+	{/snippet}
 	{#snippet actions()}
 		<a class="quiet" href={localizedHref('/memory')}>{m.memory_all()}</a>
 		{#if memory !== null}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { beforeNavigate, invalidate } from '$app/navigation';
@@ -442,6 +443,10 @@
 
 	{#if preview === null && !editing}
 		<h1 class="title" class:untitled={draft.title === ''}>{displayTitle}</h1>
+		{#if note !== null && host === undefined}
+			<!-- What never changes about the note; its version and last change are in the history. -->
+			<p class="record"><RecordStrip id={note.id} createdAt={note.createdAt} /></p>
+		{/if}
 	{:else}
 		<h1 class="visually-hidden">{displayTitle}</h1>
 	{/if}
@@ -639,6 +644,16 @@
 	}
 
 	// Every label sits in the same cell, so the widest one sets the width and nothing moves.
+	.record {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.2rem;
+		margin-top: -0.4rem;
+		font-size: vars.$fontSizeXs;
+		letter-spacing: vars.$trackingSlight;
+		color: clr.$textMutedColor;
+	}
+
 	.status {
 		display: grid;
 		margin-right: 0.5rem;

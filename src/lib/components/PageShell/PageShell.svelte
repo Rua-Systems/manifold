@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { MODULES } from '#lib/modules/registry.ts';
+	import { deLocalizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/utils/title.ts';
 	import type { Snippet } from 'svelte';
 
@@ -29,6 +31,13 @@
 		fill = false,
 		children
 	}: Props = $props();
+
+	/** The module the address belongs to; its icon stands beside the sigil on all of its pages. */
+	const ModuleIcon = $derived.by(() => {
+		const path = deLocalizeHref(page.url.pathname);
+		return MODULES.find((module) => path === module.href || path.startsWith(`${module.href}/`))
+			?.icon;
+	});
 </script>
 
 <svelte:head>
@@ -40,7 +49,12 @@
 	<header class="head" class:visually-hidden={fill}>
 		<div class="titles">
 			{#if sigil}
-				<p class="sigil">++ {sigil} ++</p>
+				<p class="sigil">
+					{#if ModuleIcon !== undefined}
+						<ModuleIcon size="0.95rem" />
+					{/if}
+					++ {sigil} ++
+				</p>
 			{/if}
 			<h1>{title}</h1>
 			{#if description}
@@ -85,9 +99,9 @@
 		gap: clamp(1.4rem, 3vw, 2rem);
 		min-width: 0;
 		width: 100%;
-		max-width: 68rem;
+		max-width: 76rem;
 		margin-inline: auto;
-		padding: clamp(4.5rem, 10vw, 6rem) clamp(1.2rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
+		padding: clamp(1.6rem, 3.5vw, 2.4rem) clamp(1.2rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
 
 		// The top bar already clears the account button on phones.
 		@media (max-width: vars.$mobileMax) {
@@ -96,18 +110,20 @@
 		}
 	}
 
-	// The account button floats in the top right corner. A wide page starts beside it instead of
-	// below it, so its header keeps clear of the button on the right.
+	// The account button floats in the top right corner. A page starts beside it instead of below
+	// it, so the header keeps clear of the button on the right.
+	@media (min-width: vars.$desktopMin) {
+		.page:not(.fill) > .head {
+			padding-right: 3.8rem;
+		}
+	}
+
 	.page.wide {
 		gap: clamp(1rem, 2vw, 1.4rem);
 		max-width: 108rem;
 
 		@media (min-width: vars.$desktopMin) {
 			padding-top: clamp(1.2rem, 2.5vw, 1.8rem);
-
-			> .head {
-				padding-right: 3.8rem;
-			}
 		}
 	}
 
@@ -138,10 +154,19 @@
 			min-width: 0;
 
 			> .sigil {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
 				font-size: vars.$fontSize2xs;
 				letter-spacing: vars.$trackingSigil;
 				text-transform: uppercase;
 				color: clr.$sigilColor;
+
+				> :global(svg) {
+					flex: none;
+					width: var(--icon-size, 0.95rem);
+					height: var(--icon-size, 0.95rem);
+				}
 			}
 
 			> h1 {
