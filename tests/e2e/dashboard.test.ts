@@ -97,20 +97,44 @@ test('the cards fill the page in rows without a gap or a sideways scroll', async
 
 	test.skip(isMobile, 'Phones show the cards in one column.');
 	await page.setViewportSize({ width: 1600, height: 1000 });
-	const box = async (name: string) => {
-		const found = await page.getByRole('region', { name, exact: true }).boundingBox();
-		if (found === null) {
-			throw new Error(`The ${name} card is not visible.`);
+	// One measurement of every card, taken once the page has come to rest: the page rises into
+	// place and the fonts arrive after the first paint, and boxes measured one by one on the way
+	// do not belong to the same layout.
+	const boxes = await page.evaluate(async () => {
+		const running = document
+			.getAnimations()
+			.filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
+		await Promise.all(running.map((animation) => animation.finished.catch(() => undefined)));
+		await document.fonts.ready;
+		await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+		const found: Record<string, { x: number; y: number; width: number; height: number }> = {};
+		for (const card of document.querySelectorAll('main section[aria-labelledby]')) {
+			const heading = document.getElementById(card.getAttribute('aria-labelledby') ?? '');
+			const rect = card.getBoundingClientRect();
+			found[heading?.textContent?.trim() ?? ''] = {
+				x: rect.x,
+				y: rect.y,
+				width: rect.width,
+				height: rect.height
+			};
+		}
+		return found;
+	});
+	const box = (name: string) => {
+		const found = boxes[name];
+		if (found === undefined) {
+			throw new Error(`The ${name} card is not on the page.`);
 		}
 		return found;
 	};
-	const activity = await box('Activity');
-	const storage = await box('Storage');
-	const heat = await box('Writing');
-	const files = await box('Files');
-	const recent = await box('Recently Changed');
-	const access = await box('Security and Access');
-	const services = await box('Services');
+	const activity = box('Activity');
+	const storage = box('Storage');
+	const heat = box('Writing');
+	const files = box('Files');
+	const recent = box('Recently Changed');
+	const access = box('Security and Access');
+	const services = box('Services');
 
 	// Storage stands beside activity and runs down beside the two cards under it.
 	expect(storage.y).toBeCloseTo(activity.y, 0);
