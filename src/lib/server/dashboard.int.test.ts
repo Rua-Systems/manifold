@@ -1,5 +1,6 @@
 import { createDataSource } from '#lib/modules/datasources/datasources.server.ts';
 import { dataSource } from '#lib/modules/datasources/schema.server.ts';
+import { fileEntry, fileFolder } from '#lib/modules/files/schema.server.ts';
 import { memory } from '#lib/modules/memory/schema.server.ts';
 import { KEY_EXPIRY_WARNING_DAYS } from '#lib/constants.ts';
 import { addFeature } from '#lib/modules/notes/map/features.server.ts';
@@ -63,6 +64,8 @@ beforeEach(async () => {
 	// Other suites share this database, and the charts count what they left behind.
 	await getDb().delete(note);
 	await getDb().delete(memory);
+	await getDb().delete(fileEntry);
+	await getDb().delete(fileFolder);
 	await getDb().delete(service);
 	await getDb().delete(apiKey);
 	await getDb().delete(dataSource);
