@@ -23,7 +23,7 @@ import { createApiKey, revokeApiKey } from './api-keys';
 import { purgeAuditEvents, recordAudit } from './audit';
 import { loadDashboard } from './dashboard';
 import { getDb } from './db';
-import { apiKey, usageSample } from './db/schema';
+import { apiKey, file, usageSample } from './db/schema';
 import { recordUsageSample } from './usage/samples';
 
 const OWNER = ownerActor('owner-1');
@@ -66,6 +66,8 @@ beforeEach(async () => {
 	await getDb().delete(memory);
 	await getDb().delete(fileEntry);
 	await getDb().delete(fileFolder);
+	// The uploads themselves: the latest of them are among the recently changed records.
+	await getDb().delete(file);
 	await getDb().delete(service);
 	await getDb().delete(apiKey);
 	await getDb().delete(dataSource);
