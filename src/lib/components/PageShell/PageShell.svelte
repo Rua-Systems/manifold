@@ -152,8 +152,10 @@
 
 			> .description {
 				margin-top: 0.6rem;
-				max-width: 52ch;
-				font-size: vars.$fontSizeMd;
+				max-width: 60ch;
+				font-family: vars.$proseFont;
+				font-size: vars.$fontSizeLead;
+				line-height: 1.55;
 				color: clr.$textSecondaryColor;
 			}
 

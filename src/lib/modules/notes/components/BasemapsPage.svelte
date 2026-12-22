@@ -254,7 +254,8 @@
 		}
 
 		> .lead {
-			font-size: vars.$fontSizeMd;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeLead;
 		}
 	}
 

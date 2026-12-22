@@ -6,6 +6,9 @@
 	import { baseLocale, locales, localizeUrl } from '#lib/paraglide/runtime.js';
 	import { setNotifications } from '#lib/state/notifications.svelte.ts';
 	import { setThemeState } from '#lib/state/theme.svelte.ts';
+	import '@fontsource/ibm-plex-sans/400-italic.css';
+	import '@fontsource/ibm-plex-sans/400.css';
+	import '@fontsource/ibm-plex-sans/600.css';
 	import '@fontsource/space-mono/400.css';
 	import '@fontsource/space-mono/700.css';
 	import '../styles/styles.scss';

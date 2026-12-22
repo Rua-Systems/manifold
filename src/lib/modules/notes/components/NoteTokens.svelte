@@ -207,7 +207,8 @@
 		max-width: 34rem;
 
 		> .lead {
-			font-size: vars.$fontSizeMd;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeLead;
 			color: clr.$textSecondaryColor;
 		}
 

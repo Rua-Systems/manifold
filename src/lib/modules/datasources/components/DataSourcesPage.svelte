@@ -249,7 +249,7 @@
 					> .where {
 						min-width: 0;
 						overflow: hidden;
-						font-family: 'Space Mono', monospace;
+						font-family: vars.$baseFont;
 						text-overflow: ellipsis;
 						white-space: nowrap;
 					}

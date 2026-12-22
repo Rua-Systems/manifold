@@ -45,7 +45,8 @@
 		border-radius: vars.$radius;
 
 		> .lead {
-			font-size: vars.$fontSizeMd;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeLead;
 			color: clr.$textPrimaryColor;
 		}
 

@@ -469,7 +469,7 @@
 			resize: vertical;
 
 			&.mono {
-				font-family: 'Space Mono', monospace;
+				font-family: vars.$baseFont;
 				font-size: vars.$fontSizeSm;
 			}
 		}

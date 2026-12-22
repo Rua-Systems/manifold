@@ -6,6 +6,17 @@ $radiusLarge: 8px;
 $contentWidth: 992px;
 
 $baseFont: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+// For text that is read at length: note and memory content, leads and descriptions. Labels,
+// headings, data, code and controls stay in the base font.
+$proseFont:
+	'IBM Plex Sans',
+	system-ui,
+	-apple-system,
+	'Segoe UI',
+	Roboto,
+	sans-serif;
+// The weight of emphasis in the prose font, which has no 700 loaded.
+$proseBold: 600;
 
 // Below this width the app switches to its phone layout: drawer navigation, stacked tables, sheets.
 $mobileMax: 767.98px;
@@ -25,6 +36,10 @@ $fontSizeXs: 0.7rem;
 $fontSizeSm: 0.78rem;
 $fontSizeMd: 0.86rem;
 $fontSizeLg: 0.92rem;
+// Text in the prose font: it runs smaller than the base font at the same size, so a lead takes
+// a step more than a label would, and a document is set at the size of the browser.
+$fontSizeLead: 0.95rem;
+$fontSizeProse: 1rem;
 $fontSizeXl: 1.1rem;
 $fontSizePageTitle: clamp(1.6rem, 3.4vw, 2.2rem);
 

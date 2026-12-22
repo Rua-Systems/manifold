@@ -307,7 +307,7 @@
 
 		> textarea {
 			min-height: 14rem;
-			font-family: 'Space Mono', monospace;
+			font-family: vars.$baseFont;
 			font-size: vars.$fontSizeMd;
 			line-height: 1.6;
 			resize: vertical;
@@ -330,7 +330,7 @@
 		margin: 0;
 		padding: 0.7rem 0.8rem;
 		overflow: auto;
-		font-family: 'Space Mono', monospace;
+		font-family: vars.$baseFont;
 		font-size: vars.$fontSizeSm;
 		line-height: 1.6;
 		color: clr.$textPrimaryColor;

@@ -66,7 +66,7 @@
 	.message {
 		display: block;
 		margin-top: 0.35rem;
-		font-family: 'Space Mono', monospace;
+		font-family: vars.$baseFont;
 		font-size: vars.$fontSizeXs;
 		line-height: 1.5;
 		overflow-wrap: anywhere;
