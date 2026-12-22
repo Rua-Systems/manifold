@@ -11,14 +11,40 @@ $textMutedColor: var(--color-text-muted);
 $accentColor: var(--color-accent);
 $accentMutedColor: var(--color-accent-muted);
 $accentWashColor: var(--color-accent-wash);
-$chartColor: var(--color-chart);
+$sigilColor: var(--color-sigil);
 
+$chartColor: var(--color-chart);
+$chart2Color: var(--color-chart-2);
+$chart3Color: var(--color-chart-3);
+$chart4Color: var(--color-chart-4);
+$chartNeutralColor: var(--color-chart-neutral);
+$chartStep0Color: var(--color-chart-step-0);
+$chartStep1Color: var(--color-chart-step-1);
+$chartStep2Color: var(--color-chart-step-2);
+$chartStep3Color: var(--color-chart-step-3);
+$chartStep4Color: var(--color-chart-step-4);
+
+// States. Each has an ink for text and icons, a wash for a surface and an edge for a frame; a
+// state is never told by colour alone, so it comes with an icon or a word.
 $errorColor: var(--color-error);
+$errorWashColor: var(--color-error-wash);
+$errorBorderColor: var(--color-error-border);
+$successColor: var(--color-success);
+$successWashColor: var(--color-success-wash);
+$successBorderColor: var(--color-success-border);
+$warningColor: var(--color-warning);
+$warningWashColor: var(--color-warning-wash);
+$warningBorderColor: var(--color-warning-border);
+$infoColor: var(--color-info);
+$infoWashColor: var(--color-info-wash);
+$infoBorderColor: var(--color-info-border);
 
 $borderSubtleColor: var(--color-border-subtle);
 $borderMutedColor: var(--color-border-muted);
+$borderControlColor: var(--color-border-control);
 
 $focusRingColor: var(--color-focus-ring);
+$focusHaloColor: var(--color-focus-halo);
 $dotPatternColor: var(--color-dot-pattern);
 
 $shadowColor: var(--color-shadow);

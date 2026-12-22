@@ -8,6 +8,7 @@
 	import { ACCOUNT_LINKS, GUEST_LINKS } from '#lib/config/navigation.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { NavigationLink } from '#lib/types/navigation.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
 	import { currentMarker, localizedHref } from '#lib/utils/navigation.ts';
 	import type { Action } from 'svelte/action';
 	import { cubicOut } from 'svelte/easing';
@@ -111,14 +112,14 @@
 		class="backdrop"
 		aria-label={m.nav_close_menu()}
 		onclick={close}
-		transition:fade={{ duration: 200 }}
+		transition:fade={{ duration: motionDuration(200) }}
 	></button>
 	<nav
 		id="mainNavigation"
 		class="panel"
 		aria-label={m.nav_label()}
 		use:dismissOnClick
-		transition:fly={{ x: 340, duration: 340, easing: cubicOut }}
+		transition:fly={{ x: 340, duration: motionDuration(340), easing: cubicOut }}
 	>
 		<div class="panel-header">
 			<button type="button" class="close" aria-label={m.nav_close_menu()} onclick={close}>

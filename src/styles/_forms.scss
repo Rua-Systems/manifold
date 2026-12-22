@@ -5,7 +5,7 @@
 	font-size: vars.$fontSize2xs;
 	letter-spacing: vars.$trackingSigil;
 	text-transform: uppercase;
-	color: clr.$accentMutedColor;
+	color: clr.$sigilColor;
 }
 
 @mixin heading {
@@ -36,10 +36,11 @@
 	font-size: vars.$fontSizeLg;
 	color: clr.$textPrimaryColor;
 	background-color: clr.$surfaceColor;
-	border: 1px solid clr.$borderSubtleColor;
+	border: 1px solid clr.$borderControlColor;
 	border-radius: vars.$radius;
 	transition:
 		border-color vars.$durationFast vars.$easeStandard,
+		box-shadow vars.$durationFast vars.$easeStandard,
 		background-color vars.$durationFast vars.$easeStandard;
 
 	&::placeholder {
@@ -50,10 +51,12 @@
 		background-color: clr.$surfaceHoverColor;
 	}
 
+	// The halo shows where typing goes, also for someone who clicked into the field.
 	&:focus {
 		outline: none;
 		border-color: clr.$accentColor;
 		background-color: clr.$surfaceHoverColor;
+		box-shadow: 0 0 0 3px clr.$focusHaloColor;
 	}
 }
 
@@ -62,6 +65,10 @@
 
 	&[aria-invalid='true'] {
 		border-color: clr.$errorColor;
+
+		&:focus {
+			box-shadow: 0 0 0 3px clr.$errorWashColor;
+		}
 	}
 }
 

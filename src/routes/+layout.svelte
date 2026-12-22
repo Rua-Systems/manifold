@@ -26,6 +26,9 @@
 
 <svelte:head>
 	<meta name="generator" content={PRODUCT_NAME} />
+	{#if theme.color !== null}
+		<meta name="theme-color" content={theme.color} />
+	{/if}
 	{#each locales as locale (locale)}
 		<link rel="alternate" hreflang={locale} href={localizeUrl(canonicalUrl, { locale }).href} />
 	{/each}

@@ -115,7 +115,7 @@
 				font-size: vars.$fontSize2xs;
 				letter-spacing: vars.$trackingSigil;
 				text-transform: uppercase;
-				color: clr.$accentMutedColor;
+				color: clr.$sigilColor;
 			}
 
 			> h1 {

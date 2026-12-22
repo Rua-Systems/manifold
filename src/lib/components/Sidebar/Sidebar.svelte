@@ -18,6 +18,7 @@
 	import Search from '@lucide/svelte/icons/search';
 	import type { SearchHit } from '#lib/types/search.ts';
 	import { postAction } from '#lib/utils/actions.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
 	import { currentMarker, localizedHref } from '#lib/utils/navigation.ts';
 	import {
 		SIDEBAR_DEFAULT_WIDTH,
@@ -356,7 +357,7 @@
 		class="backdrop"
 		aria-label={m.sidebar_close()}
 		onclick={() => sidebar.closeDrawer()}
-		transition:fade={{ duration: 200 }}
+		transition:fade={{ duration: motionDuration(200) }}
 	></button>
 {/if}
 <aside

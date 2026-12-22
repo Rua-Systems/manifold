@@ -3,6 +3,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getNotifications } from '#lib/state/notifications.svelte.ts';
 	import type { NotificationKind } from '#lib/types/notification.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
@@ -20,8 +21,8 @@
 	{#each store.items as item (item.id)}
 		<div
 			class="toast {item.kind}"
-			animate:flip={{ duration: 220 }}
-			transition:fly={{ x: 28, duration: 260, easing: cubicOut }}
+			animate:flip={{ duration: motionDuration(220) }}
+			transition:fly={{ x: 28, duration: motionDuration(260), easing: cubicOut }}
 		>
 			<div class="text">
 				<p class="label">++ {LABELS[item.kind]()} ++</p>

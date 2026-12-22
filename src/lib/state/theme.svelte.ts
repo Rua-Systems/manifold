@@ -6,6 +6,8 @@ const THEME_KEY = Symbol('theme');
 
 export class ThemeState {
 	current = $state<Theme | null>(null);
+	/** The page background as the stylesheet resolves it, for the browser's own chrome. */
+	color = $state<string | null>(null);
 
 	constructor(initial: Theme | null) {
 		this.current = initial;
@@ -20,11 +22,22 @@ export class ThemeState {
 		if (applied !== null) {
 			this.current = applied;
 		}
+		this.readColor();
 	}
 
 	apply(theme: Theme): void {
 		this.current = theme;
 		document.documentElement.dataset.theme = theme;
+		this.readColor();
+	}
+
+	private readColor(): void {
+		const value = getComputedStyle(document.documentElement)
+			.getPropertyValue('--color-background')
+			.trim();
+		if (value !== '') {
+			this.color = value;
+		}
 	}
 }
 
