@@ -3,9 +3,10 @@ import type { FileReference } from '#lib/server/files/files.ts';
 import type { ApiKeyIdentity } from '#lib/server/api-keys.ts';
 import type { McpPrompt, McpTool } from '#lib/server/mcp/types.ts';
 import type { HousekeepingTask } from '#lib/server/housekeeping.ts';
-import type { DashboardCard } from '#lib/types/dashboard.ts';
+import type { ModuleDashboard } from '#lib/types/dashboard.ts';
 import type { FileUse } from '#lib/types/files.ts';
 import type { UsageItem } from '#lib/types/usage.ts';
+import { getTableName } from 'drizzle-orm';
 import { MODULES } from './registry';
 import { dataSourcesServerManifest } from './datasources/manifest.server';
 import { filesServerManifest } from './files/manifest.server';
@@ -82,16 +83,28 @@ export async function moduleMcpPrompts(key: ApiKeyIdentity): Promise<McpPrompt[]
 	return lists.flat();
 }
 
-/** The dashboard cards of every module that has some, in sidebar order. */
-export async function moduleDashboardCards(): Promise<DashboardCard[]> {
+/** What every module adds to the dashboard, in sidebar order. */
+export async function moduleDashboards(now: Date): Promise<ModuleDashboard[]> {
 	const byModule = new Map(
 		await Promise.all(
 			SERVER_MODULES.map(
-				async (module) => [module.id, (await module.dashboard?.()) ?? []] as const
+				async (module) => [module.id, await module.dashboard?.(now)] as const
 			)
 		)
 	);
-	return MODULES.flatMap((module) => byModule.get(module.id) ?? []);
+	return MODULES.map((module) => byModule.get(module.id)).filter((entry) => entry !== undefined);
+}
+
+/** The modules that declare their tables, in sidebar order, with their tables' names. */
+export function moduleTables(): { id: string; label: string; tables: string[] }[] {
+	const byModule = new Map(SERVER_MODULES.map((module) => [module.id, module.tables]));
+	return MODULES.flatMap((module) => {
+		const tables = byModule.get(module.id);
+		if (tables === undefined) {
+			return [];
+		}
+		return [{ id: module.id, label: module.label(), tables: tables.map(getTableName) }];
+	});
 }
 
 /** The usage of every module that reports one, by module id. */

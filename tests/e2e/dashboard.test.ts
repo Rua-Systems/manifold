@@ -1,52 +1,96 @@
 import { randomUUID } from 'node:crypto';
 import { expect, signIn, test } from './fixtures';
 
+const ACTIVITY_CHART = 'Note and memory revisions per day, last 30 days';
+
 test.beforeEach(async ({ page }) => {
 	await signIn(page);
 });
 
-test('signing in opens the dashboard with a card for every part', async ({ page }) => {
+test('signing in opens the dashboard with its tiles and a card for every part', async ({
+	page
+}) => {
 	await expect(page).toHaveURL(/\/dashboard$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Dashboard' })).toBeVisible();
-	for (const title of ['Services', 'Notes', 'Map Notes', 'Security and Access', 'Usage']) {
+
+	const tiles = page.getByRole('list', { name: 'At a glance' });
+	for (const label of ['Services', 'Notes', 'Memories', 'Files', 'Sessions']) {
+		await expect(tiles.getByRole('link', { name: new RegExp(`^${label}`) })).toBeVisible();
+	}
+	for (const title of [
+		'Activity',
+		'Writing',
+		'Storage',
+		'Files',
+		'Recently Changed',
+		'Security and Access',
+		'Map Notes',
+		'AI Memory',
+		'Services'
+	]) {
 		await expect(
 			page.getByRole('heading', { level: 2, name: title, exact: true })
 		).toBeVisible();
 	}
 	await expect(page.getByRole('heading', { level: 2, name: 'Vault' })).toHaveCount(0);
 
-	await page.getByRole('link', { name: 'Open Usage' }).click();
+	await page.getByRole('link', { name: 'Open Storage' }).click();
 	await expect(page).toHaveURL(/\/settings\/usage$/);
 });
 
-test('a changed note shows up among the recent ones', async ({ page }) => {
+test('a changed note shows up among the recent changes', async ({ page }) => {
 	const title = `Recent ${randomUUID().slice(0, 8)}`;
 	await page.goto('/notes/new', { waitUntil: 'networkidle' });
 	await page.getByLabel('Title', { exact: true }).fill(title);
 	await expect(page.locator('.status > .current')).toHaveText('Saved');
 
 	await page.goto('/dashboard', { waitUntil: 'networkidle' });
-	const notes = page.getByRole('region', { name: 'Notes', exact: true });
-	await notes.getByRole('link', { name: new RegExp(title) }).click();
+	const recent = page.getByRole('region', { name: 'Recently Changed', exact: true });
+	await recent.getByRole('link', { name: new RegExp(title) }).click();
 	await expect(page).toHaveURL(/\/notes\/[0-9a-f-]{36}$/);
 });
 
+test('the quick actions start a note and open the search', async ({ page }) => {
+	await page.getByRole('button', { name: 'Search', exact: true }).last().click();
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.keyboard.press('Escape');
+
+	await page.getByRole('link', { name: 'New Note', exact: true }).last().click();
+	await expect(page).toHaveURL(/\/notes\/new$/);
+});
+
 test('the charts read out each day from the keyboard', async ({ page }) => {
-	const chart = page.getByRole('slider', { name: 'Note revisions per day, last 30 days' });
+	const chart = page.getByRole('slider', { name: ACTIVITY_CHART });
 	await chart.focus();
-	const today = await chart.getAttribute('aria-valuetext');
+	await expect(chart).toHaveAttribute('aria-valuenow', '29');
+	await expect(chart).toHaveAttribute('aria-valuetext', /You: \d+; .*API keys and tokens: \d+/);
 	await chart.press('ArrowLeft');
 	await expect(chart).toHaveAttribute('aria-valuenow', '28');
 	await chart.press('Home');
 	await expect(chart).toHaveAttribute('aria-valuenow', '0');
-	expect(today).not.toBeNull();
-	await expect(
-		page.getByRole('table', { name: 'Note revisions per day, last 30 days' })
-	).toHaveCount(1);
+	await expect(page.getByRole('table', { name: ACTIVITY_CHART })).toHaveCount(1);
+
+	const heat = page.getByRole('slider', {
+		name: 'Note and memory revisions per day, last 18 weeks'
+	});
+	await heat.focus();
+	await expect(heat).toHaveAttribute('aria-valuenow', '125');
+	await heat.press('ArrowLeft');
+	await expect(heat).toHaveAttribute('aria-valuenow', '118');
 });
 
-test('the long cards share a row and services runs below them', async ({ page, isMobile }) => {
+test('the cards fill the page in rows without a gap or a sideways scroll', async ({
+	page,
+	isMobile
+}) => {
+	await expect(page.getByRole('region', { name: 'Services', exact: true })).toBeVisible();
+	const overflow = await page.evaluate(
+		() => document.documentElement.scrollWidth - document.documentElement.clientWidth
+	);
+	expect(overflow).toBeLessThanOrEqual(0);
+
 	test.skip(isMobile, 'Phones show the cards in one column.');
+	await page.setViewportSize({ width: 1600, height: 1000 });
 	const box = async (name: string) => {
 		const found = await page.getByRole('region', { name, exact: true }).boundingBox();
 		if (found === null) {
@@ -54,12 +98,24 @@ test('the long cards share a row and services runs below them', async ({ page, i
 		}
 		return found;
 	};
-	const notes = await box('Notes');
+	const activity = await box('Activity');
+	const storage = await box('Storage');
+	const heat = await box('Writing');
+	const files = await box('Files');
+	const recent = await box('Recently Changed');
 	const access = await box('Security and Access');
 	const services = await box('Services');
 
-	expect(access.y).toBeCloseTo(notes.y, 0);
-	expect(access.height).toBeCloseTo(notes.height, 0);
-	expect(services.y).toBeGreaterThan(notes.y + notes.height);
-	expect(services.width).toBeGreaterThan(notes.width + access.width);
+	// Storage stands beside activity and runs down beside the two cards under it.
+	expect(storage.y).toBeCloseTo(activity.y, 0);
+	expect(storage.x).toBeGreaterThan(activity.x + activity.width);
+	expect(heat.y).toBeGreaterThan(activity.y + activity.height);
+	expect(files.y).toBeCloseTo(heat.y, 0);
+	expect(storage.y + storage.height).toBeCloseTo(files.y + files.height, 0);
+	// The cards of a row end on one line.
+	expect(access.y).toBeCloseTo(recent.y, 0);
+	expect(access.height).toBeCloseTo(recent.height, 0);
+	expect(services.y).toBeGreaterThan(recent.y + recent.height);
+	// The right edge is one line down the page.
+	expect(services.x + services.width).toBeCloseTo(storage.x + storage.width, 0);
 });

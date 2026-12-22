@@ -320,3 +320,16 @@ The choices made while building Manifold that someone could reasonably have made
 
 - **SvelteKit 3 arrives in a patch release.** It changes the code, not an installation: no migration, no setting and no change to the image's layout, so a minor line such as `0.8` may take it by itself.
 - **Pending dependency updates land in one release branch.** Each Dependabot pull request failed the audit on advisories that another one fixed, so none could pass alone; one branch takes them all and the audit passes with no accepted advisory added.
+
+## 0.9.0
+
+- **The dashboard shows charts first and words second,** as the owner asked: it read as a page of text. Tiles with one number each open the page, and lists remain only where the items themselves are the point, the recent changes and the service shortcuts.
+- **A module's `dashboard` hook returns tiles, cards, activity, recent links and notices,** all optional and all plain data, so the core still draws every module alike. The core merges the activity of all modules into one chart and their recent links into one list, where each module had its own before.
+- **Activity is read from the revisions, not from the audit log.** The owner's edits of notes and memories are not audited, the revisions of both carry who wrote them, and that is what tells the owner from API keys and tokens.
+- **The storage ring counts Manifold's own tables only.** On a small installation the tables of PostGIS outweigh every note, and a ring of mostly "other" would say nothing. Modules name the tables that hold their content through `tables` in the manifest; the rest of the app's tables is the neutral last part.
+- **A ring chart where the data is a whole in a few parts,** which the owner asked for by name: storage and file kinds. A part keeps its color whatever its size, at most four parts have a color and the rest is neutral gray, and the list beside the ring gives every amount and share, so the ring is never the only way to read it.
+- **Usage is measured once a day into `usage_sample`,** by the housekeeping, because a line over time needs a past and nothing kept one. A row holds the day and four sizes, never anything about the content, and rows older than 400 days are dropped. The memory of the server is not sampled: it describes the moment, not the data.
+- **Failing data sources show as a number, without names.** Data Sources has no card because its names can say what the owner connects to; a count with a link is enough to call for a look.
+- **The map card draws the shapes on a plain grid, without tiles.** A tile request would tell the map host where the owner's notes are every time the dashboard opens, and the page would wait for it.
+- **The dashboard page uses the whole width the sidebar leaves.** The cap of the other pages left wide margins beside a page that is a grid of panels. Its header starts beside the account button instead of below it.
+- **Chart colors are a fixed set of four and a neutral, checked for both themes** against the surfaces with the dataviz validator, for contrast and for readers who do not tell red from green. Status colors are a set of their own and always come with an icon and a text.

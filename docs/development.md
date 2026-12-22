@@ -111,7 +111,7 @@ Every feature is a module under `src/lib/modules/<id>/`: `services`, `notes` (wi
 A module has two manifests:
 
 - `manifest.ts` is safe for the browser: `id`, `label`, `icon`, `href`, the sidebar `position` and kind (`link` or `group`), its API `scopes` and optional palette `commands`.
-- `manifest.server.ts` holds the server half: the sidebar group contents, the file references that keep uploads alive and the file uses shown on the Files page, housekeeping tasks, API routes, MCP tools and prompts, the search providers, usage report items, dashboard cards and extra credentials such as note tokens.
+- `manifest.server.ts` holds the server half: the sidebar group contents, the file references that keep uploads alive and the file uses shown on the Files page, housekeeping tasks, API routes, MCP tools and prompts, the search providers, usage report items, the dashboard's tiles, cards, activity, recent links and notices, the tables that hold the module's content, and extra credentials such as note tokens.
 
 The sidebar, the command palette, the scope list, the OpenAPI document, the API router, the MCP tools and prompts, the search, the dashboard and the usage report are all built from the registry in `src/lib/modules/registry.ts` and `registry.server.ts`. Adding a module never touches them.
 

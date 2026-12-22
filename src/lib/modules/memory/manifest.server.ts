@@ -1,96 +1,36 @@
 import { m } from '#lib/paraglide/messages.js';
 import { getEnv } from '#lib/server/env.ts';
 import { measureRows } from '#lib/server/usage/measure.ts';
-import type { DashboardCard } from '#lib/types/dashboard.ts';
 import { isNotNull, isNull } from 'drizzle-orm';
 import type { ServerModuleManifest } from '../types.server';
 import { FULL_ACCESS, memoryAccessFor } from './access.server';
 import { memoryApiRoutes } from './api.server';
-import {
-	allMemoryCategories,
-	countMemoryCategories,
-	memoryCountsByCategory
-} from './categories.server';
+import { memoryDashboard } from './dashboard.server';
+import { allMemoryCategories, memoryCountsByCategory } from './categories.server';
 import { memoryMcpTools } from './mcp.server';
 import {
-	countMemories,
 	listMemories,
 	MEMORY_MODULE,
 	purgeTrashedMemories,
 	searchMemories
 } from './memories.server';
-import { memory, memoryCategory, memoryRevision } from './schema.server';
+import {
+	memory,
+	memoryCategory,
+	memoryKeyCategory,
+	memoryRevision,
+	memoryTag
+} from './schema.server';
 import { promptApiRoutes } from './prompts/api.server';
 import { promptMcpPrompts, promptMcpTools } from './prompts/mcp.server';
-import { countPrompts, searchPrompts } from './prompts/prompts.server';
-import { memoryPrompt } from './prompts/schema.server';
+import { searchPrompts } from './prompts/prompts.server';
+import { memoryPrompt, memoryPromptTag } from './prompts/schema.server';
 import { memoryTree } from './sidebar';
 
 /** Memories read for the sidebar's tree, pinned and newest first; the filter searches beyond. */
 const SIDEBAR_MEMORY_LIMIT = 500;
 const SIDEBAR_TOP_LEVEL_MEMORIES = 50;
 const SIDEBAR_CATEGORY_MEMORIES = 25;
-const RECENT_MEMORIES = 6;
-
-async function memoryDashboard(): Promise<DashboardCard[]> {
-	const [counts, categories, prompts, recent] = await Promise.all([
-		countMemories(),
-		countMemoryCategories(),
-		countPrompts(),
-		listMemories({}, { limit: RECENT_MEMORIES })
-	]);
-	return [
-		{
-			id: 'memory',
-			title: m.memory_module_title(),
-			href: '/memory',
-			blocks: [
-				{
-					kind: 'stats',
-					stats: [
-						{
-							id: 'memories',
-							label: m.dashboard_memories(),
-							value: counts.total,
-							unit: 'count'
-						},
-						{
-							id: 'pinned',
-							label: m.dashboard_memories_pinned(),
-							value: counts.pinned,
-							unit: 'count'
-						},
-						{
-							id: 'categories',
-							label: m.memory_categories_title(),
-							value: categories,
-							unit: 'count'
-						},
-						{
-							id: 'prompts',
-							label: m.dashboard_prompts(),
-							value: prompts,
-							unit: 'count'
-						}
-					]
-				},
-				{
-					kind: 'links',
-					id: 'recent',
-					title: m.dashboard_memories_recent(),
-					empty: m.dashboard_memories_empty(),
-					links: recent.map((item) => ({
-						id: item.id,
-						label: item.title,
-						href: `/memory/${item.id}`,
-						external: false,
-						time: item.updatedAt
-					}))
-				}
-			]
-		}
-	];
-}
 
 export const memoryServerManifest: ServerModuleManifest = {
 	id: MEMORY_MODULE,
@@ -197,5 +137,14 @@ export const memoryServerManifest: ServerModuleManifest = {
 			{ id: 'memory.prompts', label: m.usage_prompts(), ...prompts }
 		];
 	},
-	dashboard: () => memoryDashboard()
+	dashboard: (now) => memoryDashboard(now),
+	tables: [
+		memory,
+		memoryCategory,
+		memoryRevision,
+		memoryTag,
+		memoryKeyCategory,
+		memoryPrompt,
+		memoryPromptTag
+	]
 };

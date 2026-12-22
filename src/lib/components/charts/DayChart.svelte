@@ -12,7 +12,7 @@
 	let { id, title, days }: Props = $props();
 
 	/** The plot, in CSS pixels; the width follows the card, the server renders the default. */
-	const HEIGHT = 116;
+	const HEIGHT = 104;
 	const TOP = 16;
 	const BOTTOM = 22;
 	const LEFT = 28;
@@ -242,27 +242,31 @@
 			<p class="tip" style:left="{tip.left}px" aria-hidden="true">{tip.text}</p>
 		{/if}
 	</div>
-	<table class="visually-hidden" id="{id}Table">
-		<caption>{title}</caption>
-		<thead>
-			<tr>
-				<th scope="col">{m.dashboard_chart_day()}</th>
-				<th scope="col">{m.dashboard_chart_count()}</th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each days as day (day.day)}
+	<!-- A table keeps its own height whatever the class says, so a box around it is hidden. -->
+	<div class="visually-hidden">
+		<table id="{id}Table">
+			<caption>{title}</caption>
+			<thead>
 				<tr>
-					<th scope="row">{label(day.day)}</th>
-					<td>{numberFormat.format(day.value)}</td>
+					<th scope="col">{m.dashboard_chart_day()}</th>
+					<th scope="col">{m.dashboard_chart_count()}</th>
 				</tr>
-			{/each}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				{#each days as day (day.day)}
+					<tr>
+						<th scope="row">{label(day.day)}</th>
+						<td>{numberFormat.format(day.value)}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+	</div>
 </div>
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/surfaces' as surfaces;
 	@use '../../../styles/variables' as vars;
 
 	.block {
@@ -271,11 +275,7 @@
 		gap: 0.35rem;
 
 		> h3 {
-			font-size: vars.$fontSize2xs;
-			font-weight: 400;
-			letter-spacing: vars.$trackingWider;
-			text-transform: uppercase;
-			color: clr.$textMutedColor;
+			@include surfaces.blockHeading;
 		}
 
 		> .summary {
@@ -300,18 +300,9 @@
 		}
 
 		> .tip {
-			position: absolute;
+			@include surfaces.chartTip;
 			top: 0;
-			padding: 0.25rem 0.5rem;
-			font-size: vars.$fontSizeSm;
 			font-weight: 700;
-			white-space: nowrap;
-			color: clr.$textPrimaryColor;
-			pointer-events: none;
-			background-color: clr.$panelColor;
-			border: 1px solid clr.$borderSubtleColor;
-			border-radius: vars.$radius;
-			box-shadow: vars.$shadowSmall;
 			transform: translate(-50%, -100%);
 		}
 	}
@@ -323,20 +314,20 @@
 	}
 
 	.axis {
-		font-size: 10px;
+		font-size: vars.$fontSize2xs;
 		font-variant-numeric: tabular-nums;
 		fill: clr.$textMutedColor;
 	}
 
 	.value {
-		font-size: 10px;
+		font-size: vars.$fontSize2xs;
 		font-weight: 700;
 		fill: clr.$textSecondaryColor;
 	}
 
 	.bar {
 		fill: clr.$chartColor;
-		transition: opacity 0.12s ease;
+		transition: opacity vars.$durationFast vars.$easeStandard;
 
 		&.dim {
 			opacity: 0.45;

@@ -124,7 +124,7 @@ The default template is `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. Browse
 
 The app limits request bodies itself: an upload may be as large as `UPLOAD_MAX_BYTES` plus 256 KB for the other form fields, and every other request body is limited to 5 MB. A reverse proxy in front of it must accept at least as much, see [Deployment](deployment.md#reverse-proxy).
 
-The housekeeping that applies the retention periods runs inside the app, once on every start and then once a day. It also deletes uploaded files that are older than a day and that nothing refers to any more.
+The housekeeping that applies the retention periods runs inside the app, once on every start and then once a day. It also deletes uploaded files that are older than a day and that nothing refers to any more, and notes the size of the database and of the uploads for the day, which the [dashboard](dashboard.md) draws as the storage history.
 
 ## API
 

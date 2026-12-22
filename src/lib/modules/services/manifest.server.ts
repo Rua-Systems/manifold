@@ -67,38 +67,40 @@ export const servicesServerManifest: ServerModuleManifest = {
 	],
 	dashboard: async () => {
 		const services = await listServices();
-		return [
-			{
-				id: 'services',
-				title: m.services_title(),
-				href: '/services',
-				blocks: [
-					{
-						kind: 'stats',
-						stats: [
-							{
-								id: 'services',
-								label: m.dashboard_services(),
-								value: services.length,
-								unit: 'count'
-							}
-						]
-					},
-					{
-						kind: 'links',
-						id: 'shortcuts',
-						title: m.dashboard_services_shortcuts(),
-						empty: m.dashboard_services_empty(),
-						links: services.map((item) => ({
-							id: item.id,
-							label: item.alias,
-							href: item.url,
-							external: true,
-							icon: toSidebarItem(item).icon
-						}))
-					}
-				]
-			}
-		];
+		return {
+			tiles: [
+				{
+					id: 'services',
+					label: m.dashboard_services(),
+					href: '/services',
+					module: SERVICES_MODULE,
+					value: services.length,
+					unit: 'count'
+				}
+			],
+			cards: [
+				{
+					id: 'services',
+					title: m.services_title(),
+					href: '/services',
+					blocks: [
+						{
+							kind: 'links',
+							id: 'shortcuts',
+							title: m.dashboard_services_shortcuts(),
+							empty: m.dashboard_services_empty(),
+							layout: 'tiles',
+							links: services.map((item) => ({
+								id: item.id,
+								label: item.alias,
+								href: item.url,
+								external: true,
+								icon: toSidebarItem(item).icon
+							}))
+						}
+					]
+				}
+			]
+		};
 	}
 };

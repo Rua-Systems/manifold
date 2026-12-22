@@ -49,5 +49,5 @@ export const filesServerManifest: ServerModuleManifest = {
 			{ id: 'files.entries', label: m.usage_file_entries(), ...entries }
 		];
 	},
-	dashboard: filesDashboard
+	dashboard: (now) => filesDashboard(now)
 };
