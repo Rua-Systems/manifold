@@ -14,5 +14,5 @@
 	metaDescription={m.usage_meta_description()}
 >
 	<SettingsNav />
-	<UsageReport report={data.report} />
+	<UsageReport report={data.report} history={data.history} historyDays={data.historyDays} />
 </PageShell>

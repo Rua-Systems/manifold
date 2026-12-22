@@ -14,8 +14,10 @@ test.beforeEach(async ({ page }) => {
 
 test('a prompt is saved with its places, tried out, changed and deleted', async ({ page }) => {
 	await page.goto('/memory/prompts', { waitUntil: 'networkidle' });
-	await expect(page.getByText('No prompts yet.')).toBeVisible();
-	await page.getByRole('link', { name: 'New Prompt' }).click();
+	// The empty list offers the same link as the page's header.
+	const empty = page.locator('.empty');
+	await expect(empty).toContainText('No prompts yet.');
+	await empty.getByRole('link', { name: 'New Prompt' }).click();
 	await expect(page).toHaveURL(/\/memory\/prompts\/new$/);
 
 	await page.getByLabel('Title', { exact: true }).fill('Weekly Summary');

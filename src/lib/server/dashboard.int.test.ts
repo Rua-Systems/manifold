@@ -1,6 +1,7 @@
 import { createDataSource } from '#lib/modules/datasources/datasources.server.ts';
 import { dataSource } from '#lib/modules/datasources/schema.server.ts';
 import { memory } from '#lib/modules/memory/schema.server.ts';
+import { KEY_EXPIRY_WARNING_DAYS } from '#lib/constants.ts';
 import { addFeature } from '#lib/modules/notes/map/features.server.ts';
 import { createNote, trashNote } from '#lib/modules/notes/notes.server.ts';
 import { note } from '#lib/modules/notes/schema.server.ts';
@@ -19,7 +20,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { ownerActor, SYSTEM_ACTOR } from './actor';
 import { createApiKey, revokeApiKey } from './api-keys';
 import { purgeAuditEvents, recordAudit } from './audit';
-import { KEY_EXPIRY_WARNING_DAYS, loadDashboard } from './dashboard';
+import { loadDashboard } from './dashboard';
 import { getDb } from './db';
 import { apiKey, usageSample } from './db/schema';
 import { recordUsageSample } from './usage/samples';

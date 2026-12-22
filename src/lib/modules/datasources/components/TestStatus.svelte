@@ -49,7 +49,7 @@
 		color: clr.$textMutedColor;
 
 		&.ok {
-			color: clr.$accentColor;
+			color: clr.$successColor;
 		}
 
 		&.failed {

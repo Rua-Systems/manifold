@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { KEY_EXPIRY_WARNING_DAYS } from '#lib/constants.ts';
+	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -29,18 +31,28 @@
 		new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeZone: 'UTC' })
 	);
 
-	function status(key: ApiKeyView): 'active' | 'revoked' | 'expired' {
+	const DAY_MS = 24 * 60 * 60 * 1000;
+
+	function status(key: ApiKeyView): 'active' | 'expiring' | 'revoked' | 'expired' {
 		if (key.revokedAt !== null) {
 			return 'revoked';
 		}
-		if (key.expiresAt !== null && key.expiresAt <= new Date()) {
+		if (key.expiresAt === null) {
+			return 'active';
+		}
+		const left = key.expiresAt.getTime() - Date.now();
+		if (left <= 0) {
 			return 'expired';
+		}
+		if (left <= KEY_EXPIRY_WARNING_DAYS * DAY_MS) {
+			return 'expiring';
 		}
 		return 'active';
 	}
 
 	const STATUS_LABELS = {
 		active: m.api_keys_status_active,
+		expiring: m.api_keys_status_expiring,
 		revoked: m.api_keys_status_revoked,
 		expired: m.api_keys_status_expired
 	};
@@ -101,7 +113,12 @@
 				<div class="text">
 					<p class="name">
 						{key.name}
-						<span class="state">{STATUS_LABELS[keyState]()}</span>
+						<span class="state">
+							{#if keyState === 'expiring'}
+								<TriangleAlert size={12} aria-hidden="true" />
+							{/if}
+							{STATUS_LABELS[keyState]()}
+						</span>
 					</p>
 					<p class="prefix"><code>mfd_{key.prefix}_…</code></p>
 					<p class="scopes">
@@ -222,10 +239,13 @@
 				color: clr.$textPrimaryColor;
 
 				> .state {
+					display: inline-flex;
+					align-items: center;
+					gap: 0.3rem;
 					font-size: vars.$fontSize2xs;
 					letter-spacing: vars.$trackingWider;
 					text-transform: uppercase;
-					color: clr.$accentColor;
+					color: clr.$successColor;
 				}
 			}
 
@@ -273,6 +293,10 @@
 				}
 			}
 		}
+	}
+
+	.card.expiring > .text > .name > .state {
+		color: clr.$warningColor;
 	}
 
 	.card.revoked > .text > .name > .state,

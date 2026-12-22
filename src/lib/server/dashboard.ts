@@ -1,4 +1,5 @@
 import { moduleDashboards, moduleTables } from '#lib/modules/registry.server.ts';
+import { KEY_EXPIRY_WARNING_DAYS } from '#lib/constants.ts';
 import { m } from '#lib/paraglide/messages.js';
 import type {
 	Dashboard,
@@ -30,8 +31,6 @@ import { listUsageSamples } from './usage/samples';
 
 const FAILED_SIGN_IN_DAYS = 7;
 const RECENT_LINKS = 7;
-/** An API key that ends within these days is brought to the owner's attention. */
-export const KEY_EXPIRY_WARNING_DAYS = 14;
 const STORAGE_HISTORY_DAYS = 90;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
