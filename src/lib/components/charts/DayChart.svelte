@@ -294,8 +294,10 @@
 			outline-offset: 2px;
 		}
 
+		// Drawn at a default width until the script has measured the place.
 		> svg {
 			display: block;
+			max-width: 100%;
 			overflow: visible;
 		}
 

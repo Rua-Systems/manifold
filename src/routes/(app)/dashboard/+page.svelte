@@ -151,13 +151,14 @@
 			}
 		}
 
-		// Two columns: the charts over time across, the rest in pairs.
+		// Two columns, in the order the cards are read: activity across, storage beside the grid
+		// of days and the files, which together are about as tall as it is, then pairs.
 		.cards {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-areas:
 				'activity activity'
+				'storage heat'
 				'storage files'
-				'heat heat'
 				'recent access'
 				'map memory'
 				'services services';

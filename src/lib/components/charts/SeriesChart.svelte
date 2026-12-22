@@ -384,8 +384,11 @@
 			outline-offset: 2px;
 		}
 
+		// Before the script has measured the place, the chart is drawn at a default width; it must
+		// not spill out of a narrow card meanwhile.
 		> svg {
 			display: block;
+			max-width: 100%;
 			overflow: visible;
 		}
 
