@@ -11,6 +11,7 @@
 	import '@fontsource/ibm-plex-sans/600.css';
 	import '@fontsource/space-mono/400.css';
 	import '@fontsource/space-mono/700.css';
+	import { setLucideProps } from '@lucide/svelte/context';
 	import '../styles/styles.scss';
 	import { onMount, untrack } from 'svelte';
 	import type { LayoutProps } from './$types';
@@ -18,6 +19,8 @@
 	let { data, children }: LayoutProps = $props();
 
 	setNotifications();
+	// One line weight for every icon of the set, the weight of the app's own marks.
+	setLucideProps({ strokeWidth: 1.5 });
 	const theme = setThemeState(untrack(() => data.theme));
 
 	const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin));

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -91,7 +92,7 @@
 </script>
 
 {#if keys.length === 0}
-	<p class="empty">{m.api_keys_empty()}</p>
+	<EmptyState text={m.api_keys_empty()} />
 {:else}
 	<ul class="keys" aria-label={m.api_keys_title()}>
 		{#each keys as key (key.id)}
@@ -181,11 +182,6 @@
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
 	@use '../../../styles/variables' as vars;
-
-	.empty {
-		font-size: vars.$fontSizeMd;
-		color: clr.$textMutedColor;
-	}
 
 	.keys {
 		display: flex;

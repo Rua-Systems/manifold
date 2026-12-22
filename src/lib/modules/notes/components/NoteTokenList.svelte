@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -63,7 +64,7 @@
 </script>
 
 {#if tokens.length === 0}
-	<p class="empty">{m.note_tokens_settings_empty()}</p>
+	<EmptyState text={m.note_tokens_settings_empty()} />
 {:else}
 	<ul class="tokens" aria-label={m.note_tokens_section()}>
 		{#each tokens as token (token.id)}
@@ -142,11 +143,6 @@
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
 	@use '../../../../styles/variables' as vars;
-
-	.empty {
-		font-size: vars.$fontSizeMd;
-		color: clr.$textMutedColor;
-	}
 
 	.tokens {
 		display: flex;

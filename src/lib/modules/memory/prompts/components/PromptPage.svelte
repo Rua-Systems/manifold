@@ -357,7 +357,7 @@
 		text-decoration: none;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 	}
 

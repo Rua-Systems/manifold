@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { refreshAll } from '$app/navigation';
@@ -429,9 +430,9 @@
 		ondrop={onDrop}
 	>
 		{#if view.kind === 'folder' && view.sources.length + view.folders.length + files.length === 0}
-			<p class="empty">{m.files_empty_folder()}</p>
+			<EmptyState text={m.files_empty_folder()} />
 		{:else if view.kind !== 'folder' && files.length === 0}
-			<p class="empty">{filtered ? m.files_no_match() : m.files_empty_source()}</p>
+			<EmptyState text={filtered ? m.files_no_match() : m.files_empty_source()} />
 		{:else}
 			<ul class="items">
 				{#if view.kind === 'folder'}
@@ -444,7 +445,7 @@
 								)}
 							>
 								<span class="box source" aria-hidden="true">
-									<FilesIcon size={20} strokeWidth={1.5} />
+									<FilesIcon size={20} />
 								</span>
 								<span class="text">
 									<span class="name">{source.label}</span>
@@ -468,7 +469,7 @@
 						>
 							<a class="main" href={localizedHref(`/files?folder=${folder.id}`)}>
 								<span class="box" aria-hidden="true">
-									<FolderIcon size={20} strokeWidth={1.5} />
+									<FolderIcon size={20} />
 								</span>
 								<span class="text">
 									<span class="name">{folder.name}</span>
@@ -696,6 +697,7 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/lists' as lists;
 	@use '../../../../styles/variables' as vars;
 
 	.primary {
@@ -758,40 +760,7 @@
 		margin-bottom: 1rem;
 
 		> ol {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.2rem;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-
-			> li {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.2rem;
-				font-size: vars.$fontSizeSm;
-				color: clr.$textMutedColor;
-				border-radius: vars.$radius;
-
-				&.target {
-					outline: 1px dashed clr.$accentColor;
-				}
-
-				> a {
-					padding: 0.2rem 0.35rem;
-					color: clr.$textSecondaryColor;
-					text-decoration: none;
-
-					&:hover {
-						color: clr.$accentColor;
-					}
-
-					&[aria-current='page'] {
-						color: clr.$textPrimaryColor;
-					}
-				}
-			}
+			@include lists.breadcrumbs;
 		}
 
 		> .clear {
@@ -822,7 +791,6 @@
 		}
 	}
 
-	.empty,
 	.limit {
 		padding: 1rem 0.4rem;
 		font-size: vars.$fontSizeMd;
@@ -839,23 +807,7 @@
 	}
 
 	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.45rem 0.6rem;
-		background-color: clr.$surfaceColor;
-		border: 1px solid clr.$borderSubtleColor;
-		border-radius: vars.$radius;
-		transition: border-color vars.$durationFast vars.$easeStandard;
-
-		&:hover,
-		&.target {
-			border-color: clr.$accentMutedColor;
-		}
-
-		&.target {
-			background-color: clr.$accentWashColor;
-		}
+		@include lists.row;
 
 		> .main {
 			display: flex;
@@ -867,14 +819,7 @@
 			text-decoration: none;
 
 			> .box {
-				display: inline-grid;
-				flex: none;
-				place-items: center;
-				width: 2.5rem;
-				height: 2.5rem;
-				color: clr.$accentColor;
-				background-color: clr.$accentWashColor;
-				border-radius: vars.$radius;
+				@include lists.rowBox;
 
 				&.source {
 					color: clr.$textSecondaryColor;
@@ -889,11 +834,7 @@
 				min-width: 0;
 
 				> .name {
-					overflow: hidden;
-					font-size: vars.$fontSizeLg;
-					color: clr.$textPrimaryColor;
-					text-overflow: ellipsis;
-					white-space: nowrap;
+					@include lists.rowName;
 				}
 
 				> :global(.meta) {
@@ -919,7 +860,7 @@
 				@include forms.toolButton;
 
 				&.danger:hover:not(:disabled) {
-					color: clr.$errorColor;
+					@include forms.dangerHover;
 				}
 			}
 		}

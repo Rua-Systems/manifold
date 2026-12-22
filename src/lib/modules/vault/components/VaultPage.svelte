@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -143,7 +144,7 @@
 		</p>
 	{/if}
 	{#if secrets.length === 0}
-		<p class="empty">{m.vault_empty()}</p>
+		<EmptyState text={m.vault_empty()} />
 	{:else}
 		<ul class="secrets" aria-label={m.vault_title()}>
 			{#each secrets as secret (secret.id)}
@@ -282,11 +283,6 @@
 		> a {
 			color: clr.$accentColor;
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.secrets {

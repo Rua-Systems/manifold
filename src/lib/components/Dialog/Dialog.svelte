@@ -65,6 +65,7 @@
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
+	@use '../../../styles/surfaces' as surfaces;
 	@use '../../../styles/variables' as vars;
 
 	.dialog {
@@ -83,7 +84,9 @@
 		}
 	}
 
+	// The dialog clips what it holds, so its marks sit just inside the border.
 	.sheet {
+		@include surfaces.cornerMarks(0.7rem, 0, vars.$radiusLarge);
 		display: flex;
 		flex-direction: column;
 		max-height: inherit;
@@ -148,6 +151,12 @@
 
 		.sheet {
 			height: 100%;
+
+			// A full-screen sheet has no frame to mark.
+			&::before,
+			&::after {
+				display: none;
+			}
 		}
 
 		.head {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { page } from '$app/state';
@@ -131,7 +132,7 @@
 		</button>
 	{/snippet}
 	{#if ordered.length === 0}
-		<p class="empty">{m.services_empty()}</p>
+		<EmptyState text={m.services_empty()} />
 	{:else}
 		<ol
 			class="list"
@@ -253,11 +254,6 @@
 		@include forms.primaryButton;
 	}
 
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
-	}
-
 	.list {
 		display: flex;
 		flex-direction: column;
@@ -342,9 +338,7 @@
 		}
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 
 		&:disabled {

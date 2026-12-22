@@ -23,7 +23,7 @@
 	<h3>{title}</h3>
 	{#if notices.length === 0}
 		<p class="clear">
-			<CircleCheck size={16} strokeWidth={1.5} aria-hidden="true" />
+			<CircleCheck size={16} aria-hidden="true" />
 			{empty}
 		</p>
 	{:else}
@@ -32,7 +32,7 @@
 				{@const Icon = ICONS[notice.level]}
 				<li>
 					<a class={notice.level} href={localizedHref(notice.href as AppPath)}>
-						<Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+						<Icon size={16} aria-hidden="true" />
 						<span>{notice.text}</span>
 					</a>
 				</li>

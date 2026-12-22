@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -183,7 +184,7 @@
 			{/each}
 		</ol>
 		{#if basemaps.length === 0}
-			<p class="empty">{m.basemaps_empty()}</p>
+			<EmptyState text={m.basemaps_empty()} />
 		{/if}
 	</section>
 </PageShell>
@@ -261,11 +262,6 @@
 
 	.primary {
 		@include forms.primaryButton;
-	}
-
-	.empty {
-		font-size: vars.$fontSizeMd;
-		color: clr.$textMutedColor;
 	}
 
 	.list {
@@ -359,9 +355,7 @@
 		}
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 
 		&:disabled {

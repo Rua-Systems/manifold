@@ -25,4 +25,4 @@
 	const Icon = $derived(ICONS[type]);
 </script>
 
-<Icon {size} strokeWidth={1.5} aria-hidden="true" />
+<Icon {size} aria-hidden="true" />

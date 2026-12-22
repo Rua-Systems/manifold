@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
@@ -94,7 +95,7 @@
 </form>
 
 {#if events.length === 0}
-	<p class="empty">{m.security_audit_empty()}</p>
+	<EmptyState text={m.security_audit_empty()} />
 {:else}
 	<table class="log">
 		<caption class="visually-hidden">{m.security_audit()}</caption>
@@ -173,11 +174,6 @@
 			@include forms.inputSurface;
 			min-height: vars.$touchTarget;
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeMd;
-		color: clr.$textMutedColor;
 	}
 
 	.log {

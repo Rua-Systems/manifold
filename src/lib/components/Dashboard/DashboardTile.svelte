@@ -30,7 +30,7 @@
 		{#if ModuleIcon !== undefined}
 			<ModuleIcon size="1rem" />
 		{:else}
-			<ShieldCheck size={16} strokeWidth={1.5} aria-hidden="true" />
+			<ShieldCheck size={16} aria-hidden="true" />
 		{/if}
 		{tile.label}
 	</span>

@@ -1,0 +1,84 @@
+@use './colors' as clr;
+@use './variables' as vars;
+
+// Shared by the pages that list records in folders, Notes and Files.
+
+/** The trail of folders above a list, on its `ol`. A crumb is also a place to drop a record on. */
+@mixin breadcrumbs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	> li {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		font-size: vars.$fontSizeSm;
+		color: clr.$textMutedColor;
+		border-radius: vars.$radius;
+
+		&.target {
+			outline: 1px dashed clr.$accentColor;
+		}
+
+		> a {
+			padding: 0.2rem 0.35rem;
+			color: clr.$textSecondaryColor;
+			text-decoration: none;
+
+			&:hover {
+				color: clr.$accentColor;
+			}
+
+			&[aria-current='page'] {
+				color: clr.$textPrimaryColor;
+			}
+		}
+	}
+}
+
+/** The frame of one record in a list; `target` marks it while something is dragged over it. */
+@mixin row {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.45rem 0.6rem;
+	background-color: clr.$surfaceColor;
+	border: 1px solid clr.$borderSubtleColor;
+	border-radius: vars.$radius;
+	transition: border-color vars.$durationFast vars.$easeStandard;
+
+	&:hover,
+	&.target {
+		border-color: clr.$accentMutedColor;
+	}
+
+	&.target {
+		background-color: clr.$accentWashColor;
+	}
+}
+
+/** The square at the start of a row that holds the record's icon. */
+@mixin rowBox {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	color: clr.$accentColor;
+	background-color: clr.$accentWashColor;
+	border-radius: vars.$radius;
+}
+
+/** The name of a row's record, on one line. */
+@mixin rowName {
+	overflow: hidden;
+	font-size: vars.$fontSizeLg;
+	color: clr.$textPrimaryColor;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

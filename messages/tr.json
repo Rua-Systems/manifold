@@ -322,6 +322,7 @@
 	"editor_task_list": "Görev listesi",
 	"editor_toolbar": "Biçimlendirme",
 	"editor_undo": "Geri al",
+	"empty_sigil": "Kayıt Yok",
 	"error_rate_limited": "Çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.",
 	"field_backup_code": "Yedek kod",
 	"field_basemap_attribution": "Kaynak bilgisi",

@@ -175,6 +175,7 @@
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
+	@use '../../../styles/surfaces' as surfaces;
 	@use '../../../styles/variables' as vars;
 
 	.measured {
@@ -243,9 +244,8 @@
 			flex-direction: column;
 			gap: 0.3rem;
 			padding: 0.8rem 0.9rem;
-			background-color: clr.$surfaceColor;
-			border: 1px solid clr.$borderSubtleColor;
-			border-radius: vars.$radius;
+			@include surfaces.card;
+			@include surfaces.cornerMarks;
 
 			> dt {
 				font-size: vars.$fontSize2xs;

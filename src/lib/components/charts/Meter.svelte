@@ -65,7 +65,7 @@
 	<!-- Rendered always, so a warning that appears does not move what is below. -->
 	<p class="note {state}">
 		{#if state !== 'fine'}
-			<TriangleAlert size={14} strokeWidth={1.5} aria-hidden="true" />
+			<TriangleAlert size={14} aria-hidden="true" />
 			{#if state === 'full'}
 				{m.dashboard_disk_full()}
 			{:else}

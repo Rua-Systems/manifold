@@ -245,9 +245,7 @@
 			align-self: flex-start;
 
 			&.danger:hover:not(:disabled) {
-				color: clr.$errorColor;
-				border-color: clr.$errorColor;
-				background-image: none;
+				@include forms.dangerHover;
 			}
 		}
 	}

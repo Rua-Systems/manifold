@@ -74,15 +74,15 @@
 	{/snippet}
 	{#snippet actions()}
 		<a class="quick" href={localizedHref('/notes/new')}>
-			<FilePlus size={16} strokeWidth={1.5} aria-hidden="true" />
+			<FilePlus size={16} aria-hidden="true" />
 			{m.dashboard_quick_note()}
 		</a>
 		<a class="quick" href={localizedHref('/files')}>
-			<Upload size={16} strokeWidth={1.5} aria-hidden="true" />
+			<Upload size={16} aria-hidden="true" />
 			{m.dashboard_quick_file()}
 		</a>
 		<button type="button" class="quick" aria-haspopup="dialog" onclick={() => palette.show()}>
-			<Search size={16} strokeWidth={1.5} aria-hidden="true" />
+			<Search size={16} aria-hidden="true" />
 			{m.dashboard_quick_search()}
 		</button>
 	{/snippet}

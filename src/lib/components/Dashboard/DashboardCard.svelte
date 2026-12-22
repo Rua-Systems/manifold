@@ -32,7 +32,7 @@
 				aria-label={m.dashboard_open({ title: card.title })}
 				title={m.dashboard_open({ title: card.title })}
 			>
-				<ArrowUpRight size={16} strokeWidth={1.5} />
+				<ArrowUpRight size={16} />
 			</a>
 		{/if}
 	</header>

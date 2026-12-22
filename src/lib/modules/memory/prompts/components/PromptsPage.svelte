@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
 	import TagChip from '#lib/components/Tags/TagChip.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -88,7 +89,13 @@
 	</form>
 
 	{#if prompts.length === 0}
-		<p class="empty">{filtered ? m.prompts_no_match() : m.prompts_empty()}</p>
+		{#if filtered}
+			<EmptyState text={m.prompts_no_match()} />
+		{:else}
+			<EmptyState text={m.prompts_empty()}>
+				<a href={localizedHref('/memory/prompts/new')}>{m.prompts_new()}</a>
+			</EmptyState>
+		{/if}
 	{:else}
 		<ul class="items" aria-label={m.prompts_title()}>
 			{#each prompts as prompt (prompt.id)}
@@ -165,11 +172,6 @@
 			width: auto;
 			padding-right: 2rem;
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.items {

@@ -10,9 +10,10 @@
 
 /**
  * Angular marks on two opposite corners, the frame of a readout. The element becomes the marks'
- * positioning context.
+ * positioning context. The marks sit on the element's border; an element that clips its content
+ * takes them one step in, with `$offset: 0`.
  */
-@mixin cornerMarks($size: 0.55rem) {
+@mixin cornerMarks($size: 0.55rem, $offset: -1px, $radius: vars.$radius) {
 	position: relative;
 
 	&::before,
@@ -26,17 +27,17 @@
 	}
 
 	&::before {
-		top: -1px;
-		left: -1px;
+		top: $offset;
+		left: $offset;
 		border-width: 1px 0 0 1px;
-		border-top-left-radius: vars.$radius;
+		border-top-left-radius: $radius;
 	}
 
 	&::after {
-		right: -1px;
-		bottom: -1px;
+		right: $offset;
+		bottom: $offset;
 		border-width: 0 1px 1px 0;
-		border-bottom-right-radius: vars.$radius;
+		border-bottom-right-radius: $radius;
 	}
 }
 

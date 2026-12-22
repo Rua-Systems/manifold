@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { AppHref } from '#lib/types/navigation.ts';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -36,7 +37,7 @@
 		<button type="submit">{m.palette_search()}</button>
 	</form>
 	{#if data.query.length > 0 && data.hits.length === 0}
-		<p class="empty">{m.palette_empty()}</p>
+		<EmptyState text={m.palette_empty()} />
 	{:else if data.hits.length > 0}
 		<ol class="hits" aria-label={m.palette_section_results()}>
 			{#each data.hits as hit (`${hit.type}.${hit.id}`)}
@@ -76,11 +77,6 @@
 		> button {
 			@include forms.primaryButton;
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.hits {

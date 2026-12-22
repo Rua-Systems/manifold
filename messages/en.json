@@ -322,6 +322,7 @@
 	"editor_task_list": "Task list",
 	"editor_toolbar": "Formatting",
 	"editor_undo": "Undo",
+	"empty_sigil": "No Records",
 	"error_rate_limited": "Too many attempts. Wait a minute and try again.",
 	"field_backup_code": "Backup code",
 	"field_basemap_attribution": "Attribution",

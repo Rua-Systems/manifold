@@ -415,14 +415,14 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/surfaces' as surfaces;
 	@use '../../../../styles/variables' as vars;
 
 	.quiet {
 		@include forms.framedButton;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 	}
 
@@ -443,9 +443,8 @@
 	.card {
 		min-width: 0;
 		padding: 1.1rem 1.2rem;
-		background-color: clr.$surfaceColor;
-		border: 1px solid clr.$borderSubtleColor;
-		border-radius: vars.$radius;
+		@include surfaces.card;
+		@include surfaces.cornerMarks;
 
 		h2 {
 			@include forms.sigil;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -57,7 +58,7 @@
 		<a class="quiet" href={localizedHref('/memory')}>{m.memory_all()}</a>
 	{/snippet}
 	{#if memories.length === 0}
-		<p class="empty">{m.memory_trash_empty()}</p>
+		<EmptyState text={m.memory_trash_empty()} />
 	{:else}
 		<ol class="list" aria-label={m.memory_trash_title()}>
 			{#each memories as item (item.id)}
@@ -118,11 +119,6 @@
 
 	.quiet {
 		@include forms.mutedLink;
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.list {

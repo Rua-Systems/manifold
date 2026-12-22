@@ -269,6 +269,14 @@
 	}
 }
 
+/** What a control that deletes or revokes shows under the pointer: the error color, on its wash. */
+@mixin dangerHover {
+	color: clr.$errorColor;
+	background-color: clr.$errorWashColor;
+	background-image: none;
+	border-color: clr.$errorColor;
+}
+
 /** A tool button with a frame, such as the tools above a note, which stand on the page itself. */
 @mixin framedToolButton {
 	@include toolButton;

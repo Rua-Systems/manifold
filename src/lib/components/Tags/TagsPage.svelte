@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
 	import Dialog from '#lib/components/Dialog/Dialog.svelte';
@@ -92,7 +93,7 @@
 		</div>
 		<p class="lead">{m.tags_lead()}</p>
 		{#if tags.length === 0}
-			<p class="empty">{m.tags_empty()}</p>
+			<EmptyState text={m.tags_empty()} />
 		{:else}
 			<ul class="list" aria-label={m.tags_heading()}>
 				{#each tags as tag (tag.id)}
@@ -200,11 +201,6 @@
 		@include forms.primaryButton;
 	}
 
-	.empty {
-		font-size: vars.$fontSizeMd;
-		color: clr.$textMutedColor;
-	}
-
 	.list {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
@@ -260,9 +256,7 @@
 		}
 
 		&.danger:hover {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 	}
 </style>

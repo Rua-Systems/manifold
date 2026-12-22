@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
@@ -99,7 +100,13 @@
 	</form>
 
 	{#if sources.length === 0}
-		<p class="empty">{filtered ? m.datasources_no_match() : m.datasources_empty()}</p>
+		{#if filtered}
+			<EmptyState text={m.datasources_no_match()} />
+		{:else}
+			<EmptyState text={m.datasources_empty()}>
+				<a href={localizedHref('/data-sources/new')}>{m.datasources_new()}</a>
+			</EmptyState>
+		{/if}
 	{:else}
 		<ul class="items" aria-label={m.datasources_title()}>
 			{#each sources as source (source.id)}
@@ -167,11 +174,6 @@
 			width: auto;
 			padding-right: 2rem;
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.items {

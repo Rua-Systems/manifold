@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
 	import TagChip from '#lib/components/Tags/TagChip.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -127,7 +128,13 @@
 	{/if}
 
 	{#if memories.length === 0}
-		<p class="empty">{filtered ? m.memory_no_match() : m.memory_empty()}</p>
+		{#if filtered}
+			<EmptyState text={m.memory_no_match()} />
+		{:else}
+			<EmptyState text={m.memory_empty()}>
+				<a href={newHref}>{m.memory_new()}</a>
+			</EmptyState>
+		{/if}
 	{:else}
 		<ul class="items" aria-label={m.memory_list_label()}>
 			{#each memories as item (item.id)}
@@ -254,11 +261,6 @@
 				color: clr.$textMutedColor;
 			}
 		}
-	}
-
-	.empty {
-		font-size: vars.$fontSizeLg;
-		color: clr.$textMutedColor;
 	}
 
 	.items {
