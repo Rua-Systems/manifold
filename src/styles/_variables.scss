@@ -57,6 +57,11 @@ $trackingWidest: 0.22em;
 // The `++ SIGIL ++` labels, spaced wider than any other text.
 $trackingSigil: 0.28em;
 
+// A scrollbar's room at the edge, and the gap that keeps the visible bar thinner than the room
+// the pointer can catch.
+$scrollbarSize: 10px;
+$scrollbarInset: 3px;
+
 $shadowSmall: 0 6px 18px clr.$shadowColor;
 $shadowMedium: 0 10px 30px clr.$shadowColor;
 $shadowLarge: 0 24px 60px clr.$shadowColor;

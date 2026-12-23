@@ -83,6 +83,40 @@ button {
 	clip-path: inset(50%);
 }
 
+// Scrollbars take the theme only where a mouse drives them: a touch screen keeps the system's
+// overlay bars, which take no room from the page.
+@media (hover: hover) and (pointer: fine) {
+	::-webkit-scrollbar {
+		width: vars.$scrollbarSize;
+		height: vars.$scrollbarSize;
+	}
+
+	::-webkit-scrollbar-track,
+	::-webkit-scrollbar-corner {
+		background-color: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		border: vars.$scrollbarInset solid transparent;
+		background-color: clr.$borderControlColor;
+		background-clip: padding-box;
+	}
+
+	::-webkit-scrollbar-thumb:hover,
+	::-webkit-scrollbar-thumb:active {
+		background-color: clr.$accentColor;
+	}
+
+	// The standard properties switch the rules above off where both are understood, and they
+	// have no hover colour, so they go only to browsers without the pseudo elements.
+	@supports not selector(::-webkit-scrollbar) {
+		* {
+			scrollbar-width: thin;
+			scrollbar-color: clr.$borderControlColor transparent;
+		}
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
