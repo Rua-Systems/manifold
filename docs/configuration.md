@@ -165,8 +165,8 @@ The image sets these variables, and `UPLOAD_DIR` as described above. `docker-com
 `MANIFOLD_VERSION` is read only by Compose. It chooses the tag of `ghcr.io/rua-systems/manifold` that `docker-compose.yml` runs:
 
 - `latest`, the default, is the image of the most recent release run, normally the newest release.
-- A release such as `0.8.2` stays on exactly that version.
-- A minor line such as `0.8` follows the newest patch release of 0.8.
+- A release such as `0.9.0` stays on exactly that version.
+- A minor line such as `0.9` follows the newest patch release of 0.9.
 
 In production, set a release or a minor line, so that a new minor version arrives only when you choose it, see [Updating](deployment.md#updating). `docker compose up --build` builds the image from your checkout instead of pulling it.
 
