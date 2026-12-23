@@ -148,7 +148,7 @@
 			align-items: center;
 			gap: 0.5rem;
 			min-height: vars.$touchTarget;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textSecondaryColor;
 			cursor: pointer;
 

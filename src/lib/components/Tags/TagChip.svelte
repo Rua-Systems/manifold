@@ -22,7 +22,7 @@
 		max-width: 100%;
 		padding: 0.12rem 0.5rem;
 		overflow: hidden;
-		font-size: 0.72rem;
+		font-size: vars.$fontSizeXs;
 		line-height: 1.4;
 		color: clr.$textSecondaryColor;
 		text-overflow: ellipsis;

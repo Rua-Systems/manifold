@@ -74,7 +74,7 @@ src/
     state/                 shared client state in runes
     schemas/               Zod schemas shared by forms and the server
     types/, utils/         shared types and helpers
-  styles/                  SCSS partials: colors, themes, forms, variables
+  styles/                  SCSS partials: colors, themes, variables (the token scale), forms, surfaces, lists
 scripts/
   cli.ts                   the command line, bundled into cli.js
   db-reset.ts              npm run db:reset
@@ -111,7 +111,7 @@ Every feature is a module under `src/lib/modules/<id>/`: `services`, `notes` (wi
 A module has two manifests:
 
 - `manifest.ts` is safe for the browser: `id`, `label`, `icon`, `href`, the sidebar `position` and kind (`link` or `group`), its API `scopes` and optional palette `commands`.
-- `manifest.server.ts` holds the server half: the sidebar group contents, the file references that keep uploads alive and the file uses shown on the Files page, housekeeping tasks, API routes, MCP tools and prompts, the search providers, usage report items, dashboard cards and extra credentials such as note tokens.
+- `manifest.server.ts` holds the server half: the sidebar group contents, the file references that keep uploads alive and the file uses shown on the Files page, housekeeping tasks, API routes, MCP tools and prompts, the search providers, usage report items, the dashboard's tiles, cards, activity, recent links and notices, the tables that hold the module's content, and extra credentials such as note tokens.
 
 The sidebar, the command palette, the scope list, the OpenAPI document, the API router, the MCP tools and prompts, the search, the dashboard and the usage report are all built from the registry in `src/lib/modules/registry.ts` and `registry.server.ts`. Adding a module never touches them.
 
@@ -181,6 +181,11 @@ The tests never read `DATABASE_URL`: they build the address of `manifold_test` f
 - Prettier formats everything, with tabs. Run `npm run format` instead of formatting by hand.
 - Messages never shift the layout: anything that appears and disappears, such as field errors and form notices, renders into space reserved in advance. The `fieldError` and `formNotice` mixins in `src/styles/_forms.scss` do this for forms.
 - The visual language uses typographic devices such as `++ Ident Verification ++` sigils, record-style labels and corner marks.
+- Styles take their values from tokens: colors from the theme variables in `src/styles/_themes.scss` through `_colors.scss`, and font sizes, letter spacing, shadows, durations, easing and layers from `src/styles/_variables.scss`. A value outside the scale is written out only where it belongs to one component, such as stacking inside it or the size of a code input.
+- Shared looks are mixins, not copies: panels, corner marks and block headings in `src/styles/_surfaces.scss`, the rows and breadcrumbs of the folder lists in `_lists.scss`, buttons, fields and the hover of a deleting control (`dangerHover`) in `_forms.scss`. A list without records shows the `EmptyState` component, with a link that creates the first record where the page has one.
+- Text read at length uses `$proseFont` (IBM Plex Sans); labels, titles, numbers, code and controls use `$baseFont` (Space Mono). Font names are never written into a component.
+- Icons come from `@lucide/svelte`, at the one line weight the root layout sets. The components in `src/lib/components/icons/` wrap the ones used most; the module icons and the menu button are the app's own marks.
+- Charts are the components in `src/lib/components/charts/`, hand-written SVG. Colors of a series come from the `--color-chart-*` tokens in a fixed order, a state from the state colors with an icon and a text, and every chart over days has a keyboard slider and a table for screen readers.
 - The product and developer names are constants in `src/lib/constants.ts`; the name of the instance comes from `ORGANIZATION_NAME`.
 - Commits are focused and their subjects use the imperative mood, for example "Add note templates".
 

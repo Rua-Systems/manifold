@@ -124,7 +124,7 @@ The default template is `https://tile.openstreetmap.org/{z}/{x}/{y}.png`. Browse
 
 The app limits request bodies itself: an upload may be as large as `UPLOAD_MAX_BYTES` plus 256 KB for the other form fields, and every other request body is limited to 5 MB. A reverse proxy in front of it must accept at least as much, see [Deployment](deployment.md#reverse-proxy).
 
-The housekeeping that applies the retention periods runs inside the app, once on every start and then once a day. It also deletes uploaded files that are older than a day and that nothing refers to any more.
+The housekeeping that applies the retention periods runs inside the app, once on every start and then once a day. It also deletes uploaded files that are older than a day and that nothing refers to any more, and notes the size of the database and of the uploads for the day, which the [dashboard](dashboard.md) draws as the storage history.
 
 ## API
 
@@ -165,8 +165,8 @@ The image sets these variables, and `UPLOAD_DIR` as described above. `docker-com
 `MANIFOLD_VERSION` is read only by Compose. It chooses the tag of `ghcr.io/rua-systems/manifold` that `docker-compose.yml` runs:
 
 - `latest`, the default, is the image of the most recent release run, normally the newest release.
-- A release such as `0.8.2` stays on exactly that version.
-- A minor line such as `0.8` follows the newest patch release of 0.8.
+- A release such as `0.9.0` stays on exactly that version.
+- A minor line such as `0.9` follows the newest patch release of 0.9.
 
 In production, set a release or a minor line, so that a new minor version arrives only when you choose it, see [Updating](deployment.md#updating). `docker compose up --build` builds the image from your checkout instead of pulling it.
 

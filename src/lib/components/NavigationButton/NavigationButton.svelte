@@ -8,6 +8,7 @@
 	import { ACCOUNT_LINKS, GUEST_LINKS } from '#lib/config/navigation.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { NavigationLink } from '#lib/types/navigation.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
 	import { currentMarker, localizedHref } from '#lib/utils/navigation.ts';
 	import type { Action } from 'svelte/action';
 	import { cubicOut } from 'svelte/easing';
@@ -111,14 +112,14 @@
 		class="backdrop"
 		aria-label={m.nav_close_menu()}
 		onclick={close}
-		transition:fade={{ duration: 200 }}
+		transition:fade={{ duration: motionDuration(200) }}
 	></button>
 	<nav
 		id="mainNavigation"
 		class="panel"
 		aria-label={m.nav_label()}
 		use:dismissOnClick
-		transition:fly={{ x: 340, duration: 340, easing: cubicOut }}
+		transition:fly={{ x: 340, duration: motionDuration(340), easing: cubicOut }}
 	>
 		<div class="panel-header">
 			<button type="button" class="close" aria-label={m.nav_close_menu()} onclick={close}>
@@ -174,11 +175,14 @@
 		}
 	}
 
+	// Fixed on phones, where it is part of the top bar. On a desktop it stays at the top of the
+	// page and scrolls away with it: pages reach the right edge now, and a button that floated
+	// over them covered whatever passed under it.
 	.trigger {
 		position: fixed;
 		top: calc(clamp(0.9rem, 2.5vw, 1.5rem) + env(safe-area-inset-top));
 		right: calc(clamp(0.9rem, 2.5vw, 1.5rem) + env(safe-area-inset-right));
-		z-index: 120;
+		z-index: vars.$zIndexAccountTrigger;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -192,9 +196,9 @@
 		backdrop-filter: blur(10px);
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease,
-			background-color 160ms ease,
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard,
 			opacity 180ms ease;
 
 		&:hover {
@@ -207,12 +211,16 @@
 			opacity: 0;
 			pointer-events: none;
 		}
+
+		@media (min-width: vars.$desktopMin) {
+			position: absolute;
+		}
 	}
 
 	.backdrop {
 		position: fixed;
 		inset: 0;
-		z-index: 100;
+		z-index: vars.$zIndexAccountBackdrop;
 		padding: 0;
 		background-color: clr.$scrimSoftColor;
 		border: 0;
@@ -225,7 +233,7 @@
 		top: 0;
 		right: 0;
 		bottom: 0;
-		z-index: 110;
+		z-index: vars.$zIndexAccountPanel;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -251,7 +259,7 @@
 
 			> .name {
 				overflow: hidden;
-				font-size: 0.9rem;
+				font-size: vars.$fontSizeLg;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 				color: clr.$textPrimaryColor;
@@ -259,8 +267,8 @@
 
 			> .identity {
 				overflow: hidden;
-				font-size: 0.7rem;
-				letter-spacing: 0.08em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWide;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 				color: clr.$textMutedColor;
@@ -292,22 +300,22 @@
 			list-style: none;
 
 			> li {
-				animation: linkIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+				animation: linkIn vars.$durationSlow vars.$easeOut both;
 				animation-delay: var(--delay);
 
 				> a {
 					display: block;
 					padding: 0.75rem 0.85rem;
-					font-size: 0.95rem;
-					letter-spacing: 0.02em;
+					font-size: vars.$fontSizeLg;
+					letter-spacing: vars.$trackingSlight;
 					text-decoration: none;
 					color: clr.$textSecondaryColor;
 					border-left: 1px solid transparent;
 					border-radius: vars.$radius;
 					transition:
-						color 160ms ease,
-						background-color 160ms ease,
-						border-color 160ms ease;
+						color vars.$durationFast vars.$easeStandard,
+						background-color vars.$durationFast vars.$easeStandard,
+						border-color vars.$durationFast vars.$easeStandard;
 
 					&:hover {
 						color: clr.$textPrimaryColor;
@@ -337,8 +345,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$textPrimaryColor;
@@ -351,8 +359,8 @@
 		width: 100%;
 		min-height: vars.$touchTarget;
 		padding: 0.75rem 0.85rem;
-		font-size: 0.7rem;
-		letter-spacing: 0.18em;
+		font-size: vars.$fontSizeXs;
+		letter-spacing: vars.$trackingWider;
 		text-transform: uppercase;
 		text-align: left;
 		color: clr.$textMutedColor;
@@ -361,8 +369,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			background-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$errorColor;

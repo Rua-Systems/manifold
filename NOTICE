@@ -14,3 +14,9 @@ This product includes the common password lists "10k-most-common.txt" and
 characters) from SecLists (https://github.com/danielmiessler/SecLists),
 Copyright (c) 2018 Daniel Miessler, licensed under the MIT License.
 See src/lib/server/passwords/common-passwords.license.txt.
+
+This product bundles the typefaces Space Mono, Copyright 2016 The Space Mono
+Project Authors (https://github.com/googlefonts/spacemono), and IBM Plex Sans,
+Copyright 2019 IBM Corp. (https://github.com/IBM/plex), both licensed under the
+SIL Open Font License, Version 1.1, through the Fontsource packages
+@fontsource/space-mono and @fontsource/ibm-plex-sans.

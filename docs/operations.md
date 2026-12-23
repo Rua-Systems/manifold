@@ -167,14 +167,15 @@ If you changed the secret while two factor authentication was on, run `owner:dis
 
 ## Housekeeping
 
-The app cleans up after itself once when it starts and then every 24 hours:
+The app cleans up after itself and measures its storage once when it starts and then every 24 hours:
 
-| Task                       | What it removes                                                                                                                                           |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `notes.purge-trash`        | Notes that have been in the trash for longer than `TRASH_RETENTION_DAYS` (default 30).                                                                    |
-| `memory.purge-trash`       | Memories that have been in the trash for longer than `TRASH_RETENTION_DAYS` (default 30).                                                                 |
-| `files.purge-unreferenced` | Uploaded files older than a day that no note, no service and no entry on the Files page refers to any more, from the database and from the upload folder. |
-| `audit.purge`              | Audit events older than `AUDIT_RETENTION_DAYS` (default 180).                                                                                             |
+| Task                       | What it does                                                                                                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `notes.purge-trash`        | Removes notes that have been in the trash for longer than `TRASH_RETENTION_DAYS` (default 30).                                                                                          |
+| `memory.purge-trash`       | Removes memories that have been in the trash for longer than `TRASH_RETENTION_DAYS` (default 30).                                                                                       |
+| `files.purge-unreferenced` | Removes uploaded files older than a day that no note, no service and no entry on the Files page refers to any more, from the database and from the upload folder.                       |
+| `audit.purge`              | Removes audit events older than `AUDIT_RETENTION_DAYS` (default 180).                                                                                                                   |
+| `usage.sample`             | Notes the size of the database, of the uploads and of the disk for the day, for the storage history of the [dashboard](dashboard.md), and removes the measurements older than 400 days. |
 
 The trash is emptied first, so images of purged notes are removed in the same run. A task that fails is logged as `Housekeeping task failed` with the task's name, and the other tasks still run. The 24 hour interval starts with the app, so every restart runs all tasks once more.
 
@@ -224,7 +225,7 @@ Docker only marks an unhealthy container; the `restart: unless-stopped` policy r
 ## Updating
 
 1. Create a backup and copy it off the server.
-2. Choose the image in `.env` with `MANIFOLD_VERSION`: `latest`, a release such as `0.8.2`, or a minor line such as `0.8`.
+2. Choose the image in `.env` with `MANIFOLD_VERSION`: `latest`, a release such as `0.9.0`, or a minor line such as `0.9`.
 3. Pull the image:
 
    ```bash

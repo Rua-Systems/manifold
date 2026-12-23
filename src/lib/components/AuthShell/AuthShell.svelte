@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import Credit from '#lib/components/Credit/Credit.svelte';
 	import ManifoldLogo from '#lib/components/ManifoldLogo/ManifoldLogo.svelte';
+	import { MODULES } from '#lib/modules/registry.ts';
 	import type { Snippet } from 'svelte';
 
 	interface Props {
@@ -9,12 +10,69 @@
 	}
 
 	let { children }: Props = $props();
+
+	// The drawing beside the form: the emblem as a hub, and every module as a port on a ring
+	// around it, which is what the name stands for.
+	const SIZE = 600;
+	const CENTER = SIZE / 2;
+	const RINGS = [96, 168, 240];
+	const PORT_RING = 168;
+	const TICKS = 72;
+
+	function point(radius: number, degrees: number): [number, number] {
+		const angle = (degrees * Math.PI) / 180;
+		return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)];
+	}
+
+	const ports = MODULES.map((module, index) => {
+		const degrees = -90 + (index * 360) / MODULES.length;
+		const [x, y] = point(PORT_RING, degrees);
+		const [fromX, fromY] = point(62, degrees);
+		const [labelX, labelY] = point(PORT_RING + 30, degrees);
+		let anchor = 'middle';
+		if (labelX > CENTER + 20) {
+			anchor = 'start';
+		} else if (labelX < CENTER - 20) {
+			anchor = 'end';
+		}
+		return { id: module.id, label: module.label, x, y, fromX, fromY, labelX, labelY, anchor };
+	});
+	const ticks = Array.from({ length: TICKS }, (_, index) => {
+		const degrees = (index * 360) / TICKS;
+		let length = 5;
+		if (index % 6 === 0) {
+			length = 11;
+		}
+		const [x1, y1] = point(RINGS[2], degrees);
+		const [x2, y2] = point(RINGS[2] + length, degrees);
+		return { x1, y1, x2, y2 };
+	});
 </script>
 
 <div class="auth">
 	<div class="visual">
-		<!-- A placeholder until the sign in image is chosen. -->
 		<div class="backdrop" aria-hidden="true">
+			<svg class="schematic" viewBox="0 0 {SIZE} {SIZE}">
+				{#each RINGS as radius (radius)}
+					<circle class="ring" cx={CENTER} cy={CENTER} r={radius} />
+				{/each}
+				{#each ticks as tick, index (index)}
+					<line class="tick" x1={tick.x1} y1={tick.y1} x2={tick.x2} y2={tick.y2} />
+				{/each}
+				{#each ports as port (port.id)}
+					<line class="spoke" x1={port.fromX} y1={port.fromY} x2={port.x} y2={port.y} />
+					<rect class="port" x={port.x - 6} y={port.y - 6} width="12" height="12" />
+					<text
+						class="label"
+						x={port.labelX}
+						y={port.labelY}
+						text-anchor={port.anchor}
+						dominant-baseline="middle"
+					>
+						{port.label()}
+					</text>
+				{/each}
+			</svg>
 			<span class="emblem">
 				<ManifoldLogo />
 			</span>
@@ -42,6 +100,7 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/variables' as vars;
 
 	@keyframes riseIn {
 		from {
@@ -97,13 +156,50 @@
 				linear-gradient(90deg, clr.$borderSubtleColor 1px, transparent 1px);
 			background-position: center;
 			background-size: 48px 48px;
-			animation: settleIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: settleIn 1100ms vars.$easeOut both;
+
+			> .schematic {
+				grid-area: 1 / 1;
+				width: min(76%, 34rem);
+				height: auto;
+				overflow: visible;
+
+				.ring {
+					fill: none;
+					stroke: clr.$borderControlColor;
+					stroke-width: 1;
+					stroke-dasharray: 2 6;
+				}
+
+				.tick {
+					stroke: clr.$borderControlColor;
+					stroke-width: 1;
+				}
+
+				.spoke {
+					stroke: clr.$sigilColor;
+					stroke-width: 1.5;
+				}
+
+				.port {
+					fill: clr.$surfaceColor;
+					stroke: clr.$accentColor;
+					stroke-width: 1.5;
+				}
+
+				.label {
+					font-size: 12px;
+					letter-spacing: 0.18em;
+					text-transform: uppercase;
+					fill: clr.$textSecondaryColor;
+				}
+			}
 
 			> .emblem {
-				width: min(40%, 14rem);
+				grid-area: 1 / 1;
+				width: min(15%, 5.5rem);
 				aspect-ratio: 500 / 434.9;
-				color: clr.$textMutedColor;
-				opacity: 0.25;
+				color: clr.$textPrimaryColor;
 			}
 		}
 
@@ -123,7 +219,7 @@
 
 		> .head {
 			display: flex;
-			animation: riseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 
 			> .brand {
 				display: flex;
@@ -142,9 +238,9 @@
 				> .organization {
 					min-width: 0;
 					overflow: hidden;
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					font-weight: 700;
-					letter-spacing: 0.2em;
+					letter-spacing: vars.$trackingWidest;
 					text-transform: uppercase;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -166,7 +262,7 @@
 		> .foot {
 			display: flex;
 			justify-content: center;
-			animation: riseIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 			animation-delay: 620ms;
 		}
 	}
@@ -203,7 +299,7 @@
 		}
 
 		> :global(*) {
-			animation: riseIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+			animation: riseIn vars.$durationSlow vars.$easeOut both;
 		}
 
 		> :global(*:nth-child(1)) {
@@ -227,7 +323,7 @@
 		}
 	}
 
-	@media (max-width: 860px) {
+	@media (max-width: vars.$authSplitMax) {
 		.auth {
 			position: relative;
 			grid-template-columns: 1fr;

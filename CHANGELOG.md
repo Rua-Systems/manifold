@@ -2,6 +2,42 @@
 
 All notable changes to Manifold are listed here. Versions follow [Semantic Versioning](https://semver.org/); before 1.0.0, a minor version may change configuration, the API or the data in incompatible ways, and its notes say so.
 
+## 0.9.0 - 2026-12-23
+
+The interface gets a new look, and the dashboard is rebuilt around charts. Text you read at length is set in IBM Plex Sans, state colors and one icon set run through every page, and pages use the width of the screen. This release adds one database migration, which runs on start; take a backup before you update. A minor line such as `0.8` does not move to 0.9 by itself, so set `MANIFOLD_VERSION` to `0.9` or `0.9.0`.
+
+### Added
+
+- **Dashboard charts:** the dashboard opens with a row of tiles, one number each, and draws the rest. See [Dashboard](docs/dashboard.md).
+  - **Activity** is a line chart of the note and memory revisions of the last 30 days, one line for you and one for API keys and tokens, and **Writing** is a grid of the last 18 weeks, a square a day.
+  - **Storage** shows what Manifold keeps as a ring, the disk that holds the uploads as a bar, and the database and the uploads over the last 90 days as a line. **Files** is a ring of the uploaded files by kind.
+  - **Map Notes** draws your pins, lines and polygons where they are, on a plain grid, so no map tiles are loaded.
+  - **Security and Access** counts the working API keys and note tokens, charts the failed sign ins of the last seven days and lists what needs your attention: API keys that end within 14 days, and data sources whose last connection test failed, as a number without their names.
+  - **Recently Changed** is one list of the notes, memories and files changed last, and **New Note**, **Upload File** and **Search** stand beside the title.
+  - Every chart reads with a pointer and with the keyboard, has a table for screen readers, and tells nothing by color alone.
+- **Storage history:** once a day the housekeeping notes the size of the database, of the uploads and of the disk, and keeps these measurements for 400 days. The dashboard and the usage page draw them; the line starts once two measurements exist.
+- **Usage page:** **Settings → Usage** draws the storage of the last 180 days, the largest tables as a ring and the disk as a bar, above the tables it had. See [Usage report](docs/usage.md).
+- **State colors:** success, warning, error and information each have a color in both themes, and always come with an icon or a word. Toasts use them, an API key that ends within 14 days is marked **Ends soon**, and working keys and passed connection tests show the success color.
+- **Error page:** a missing page, a refusal such as too many requests and a fault of the server each get a page that says which it is, inside the app where you are signed in. Only a fault points to the server log.
+- **Record strip:** the pages of a memory, a prompt, a data source and a file show the first part of the id, the version, the day of creation and the last change under the title. A note shows its id and day.
+- A bar runs along the top while a page loads, and a list without records shows a framed empty state that links to creating the first one.
+- The sign-in screen shows a drawing of the modules around the emblem in place of the placeholder.
+
+### Changed
+
+- **Typeface:** the text of notes and memories, the shared note page and the descriptions of pages are set in IBM Plex Sans, served by Manifold itself. Labels, titles, numbers, code and controls stay in Space Mono.
+- **Contrast:** small labels, the `++ SIGIL ++` lines and the edges of fields are darker in the light theme and lighter in the dark one, so they read at their size.
+- **Page layout:** pages start at the top beside the account button, which gives the empty band above every title back to the content, and are wider. The dashboard uses the whole width, and the settings forms stand in two columns. On a desktop the account button scrolls away with the page.
+- **Icons:** every general icon is Lucide's at one line weight; the module icons stay Manifold's own, and a module's icon stands beside the title on all of its pages.
+- Dialogs and the panels that sum up one record carry corner marks.
+- Scrollbars follow the theme where a mouse drives them: a thin bar that turns to the accent under the pointer.
+- Font sizes, letter spacing, shadows, durations and layers come from one scale in `src/styles/_variables.scss`, and shared looks are mixins; see [Development](docs/development.md).
+- A module's `dashboard` hook returns tiles, cards, activity, recent links and notices, and a module names the tables that hold its content through `tables` in its manifest.
+
+### Removed
+
+- The override that held `re2js`, a dependency of the Markdown linter, at 2.8: the linter now asks for a fixed version itself.
+
 ## 0.8.2 - 2026-12-20
 
 Manifold moves to SvelteKit 3, and every pending dependency update arrives with it, which clears all known advisories. There are no database or configuration changes; a minor line such as `0.8` picks this release up by itself.

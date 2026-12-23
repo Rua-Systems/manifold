@@ -31,10 +31,12 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/surfaces' as surfaces;
+	@use '../../../styles/variables' as vars;
 
 	.stats {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
 		gap: 0.7rem 0.8rem;
 		margin: 0;
 
@@ -44,17 +46,15 @@
 			gap: 0.15rem;
 
 			> dt {
-				font-size: 0.64rem;
-				letter-spacing: 0.14em;
-				text-transform: uppercase;
-				color: clr.$textMutedColor;
+				@include surfaces.blockHeading;
 			}
 
 			> dd {
 				margin: 0;
-				font-size: 1.3rem;
+				font-size: vars.$fontSizeXl;
 				font-weight: 700;
 				line-height: 1.1;
+				font-variant-numeric: tabular-nums;
 				color: clr.$textPrimaryColor;
 			}
 		}

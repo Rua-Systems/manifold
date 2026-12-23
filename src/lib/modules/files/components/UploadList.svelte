@@ -70,8 +70,8 @@
 			gap: 1rem;
 
 			> h2 {
-				font-size: 0.68rem;
-				letter-spacing: 0.2em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 			}
@@ -102,7 +102,7 @@
 			display: flex;
 			align-items: baseline;
 			gap: 0.8rem;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 
 			> .name {
 				flex: 1;
@@ -116,7 +116,7 @@
 			> .size,
 			> .state {
 				flex: none;
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}
@@ -129,7 +129,7 @@
 
 		> .message {
 			min-height: 1em;
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$errorColor;
 		}
 

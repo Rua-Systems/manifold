@@ -247,17 +247,17 @@ Requirements for all classes:
 
 ## Resource-intensive functions
 
-| Function          | Cost                                                 | Defenses                                                                                                                                  |
-| ----------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Password hashing  | About 32 MiB and a noticeable amount of CPU per hash | Sign-in limit per address, credential limit per account, step-up limits; runs on the bounded libuv thread pool                            |
-| Uploads           | Writing up to `UPLOAD_MAX_BYTES` to disk             | Body limits before the session is read, 30 editor uploads per minute and account, per-key rate limit for the API; files are never decoded |
-| Data export       | `pg_dump` and reading every upload                   | Step-up, one export at a time; streamed, so the download starts at once                                                                   |
-| Restore           | Unpacking and `pg_restore`                           | Command line only; at most one million entries and no more bytes than the free space, counted before unpacking                            |
-| Search            | PostgreSQL full-text and trigram queries             | Terms up to 200 characters, at most 50 hits, per-key rate limit                                                                           |
-| API and MCP lists | Database queries per page                            | At most 100 items per page with cursors, per-key rate limit; MCP is stateless with JSON answers                                           |
-| Map features      | Geometries in PostGIS                                | At most 10,000 points per feature, paged lists                                                                                            |
-| Email             | SMTP connections                                     | Sent in the background; a failure never blocks a request                                                                                  |
-| Housekeeping      | Purging the trash, old audit events and unused files | A daily background task; a failing task does not stop the others                                                                          |
+| Function          | Cost                                                                                  | Defenses                                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Password hashing  | About 32 MiB and a noticeable amount of CPU per hash                                  | Sign-in limit per address, credential limit per account, step-up limits; runs on the bounded libuv thread pool                            |
+| Uploads           | Writing up to `UPLOAD_MAX_BYTES` to disk                                              | Body limits before the session is read, 30 editor uploads per minute and account, per-key rate limit for the API; files are never decoded |
+| Data export       | `pg_dump` and reading every upload                                                    | Step-up, one export at a time; streamed, so the download starts at once                                                                   |
+| Restore           | Unpacking and `pg_restore`                                                            | Command line only; at most one million entries and no more bytes than the free space, counted before unpacking                            |
+| Search            | PostgreSQL full-text and trigram queries                                              | Terms up to 200 characters, at most 50 hits, per-key rate limit                                                                           |
+| API and MCP lists | Database queries per page                                                             | At most 100 items per page with cursors, per-key rate limit; MCP is stateless with JSON answers                                           |
+| Map features      | Geometries in PostGIS                                                                 | At most 10,000 points per feature, paged lists                                                                                            |
+| Email             | SMTP connections                                                                      | Sent in the background; a failure never blocks a request                                                                                  |
+| Housekeeping      | Purging the trash, old audit events and unused files, and one usage measurement a day | A daily background task; a failing task does not stop the others                                                                          |
 
 Every request finishes within bounded work, so no response needs longer than a client's usual timeout; the export streams its archive instead of building it first.
 

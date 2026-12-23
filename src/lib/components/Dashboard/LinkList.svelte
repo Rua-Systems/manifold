@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { MODULES } from '#lib/modules/registry.ts';
 	import { getLocale } from '#lib/paraglide/runtime.js';
 	import type { DashboardLink } from '#lib/types/dashboard.ts';
 	import { localizedHref } from '#lib/utils/navigation.ts';
@@ -9,17 +10,22 @@
 		title: string;
 		links: DashboardLink[];
 		empty: string;
+		/** Tiles fill rows, for shortcuts; a list reads top to bottom. */
+		layout?: 'list' | 'tiles';
 		/** The moment the dashboard was measured, so the server and the browser say the same. */
 		now: Date;
 	}
 
-	let { title, links, empty, now }: Props = $props();
+	let { title, links, empty, layout = 'list', now }: Props = $props();
 
 	const locale = $derived(getLocale());
 </script>
 
 {#snippet content(link: DashboardLink)}
-	{#if link.icon?.kind === 'image'}
+	{@const ModuleIcon = MODULES.find((module) => module.id === link.module)?.icon}
+	{#if ModuleIcon !== undefined}
+		<span class="icon module"><ModuleIcon size="1rem" /></span>
+	{:else if link.icon?.kind === 'image'}
 		<img class="icon" src={link.icon.src} alt="" width="20" height="20" />
 	{:else if link.icon?.kind === 'letter'}
 		<span class="icon letter" aria-hidden="true">{link.icon.letter}</span>
@@ -35,7 +41,7 @@
 	{/if}
 {/snippet}
 
-<div class="block">
+<div class="block" class:tiles={layout === 'tiles'}>
 	<h3>{title}</h3>
 	{#if links.length === 0}
 		<p class="empty">{empty}</p>
@@ -58,24 +64,20 @@
 
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
+	@use '../../../styles/surfaces' as surfaces;
 	@use '../../../styles/variables' as vars;
 
 	.block {
-		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
 
 		> h3 {
-			font-size: 0.64rem;
-			font-weight: 400;
-			letter-spacing: 0.16em;
-			text-transform: uppercase;
-			color: clr.$textMutedColor;
+			@include surfaces.blockHeading;
 		}
 
 		> .empty {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -92,7 +94,7 @@
 				gap: 0.6rem;
 				min-height: vars.$touchTarget;
 				padding: 0.25rem 0.4rem;
-				font-size: 0.84rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 				border-radius: vars.$radius;
@@ -108,10 +110,16 @@
 					object-fit: contain;
 				}
 
+				> .module {
+					display: inline-grid;
+					place-items: center;
+					color: clr.$accentColor;
+				}
+
 				> .letter {
 					display: inline-grid;
 					place-items: center;
-					font-size: 0.7rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textSecondaryColor;
 					border: 1px solid clr.$borderSubtleColor;
 					border-radius: vars.$radius;
@@ -126,26 +134,32 @@
 				}
 
 				> code {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textSecondaryColor;
 				}
 
 				> time {
 					flex: none;
-					font-size: 0.7rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 				}
 			}
 		}
 	}
 
-	// A list across the whole layout, such as the service shortcuts, fills rows instead of one
-	// long column.
-	@container (min-width: 36rem) {
-		.block > ul {
-			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-			gap: 0 0.8rem;
+	// Shortcuts stand side by side as framed tiles, as many in a row as fit.
+	.block.tiles > ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+		gap: 0.5rem;
+
+		> li > a {
+			padding: 0.35rem 0.7rem;
+			border: 1px solid clr.$borderSubtleColor;
+
+			&:hover {
+				border-color: clr.$accentMutedColor;
+			}
 		}
 	}
 
@@ -153,6 +167,10 @@
 	@media (pointer: fine) {
 		.block > ul > li > a {
 			min-height: 2rem;
+		}
+
+		.block.tiles > ul > li > a {
+			min-height: 2.4rem;
 		}
 	}
 </style>

@@ -62,7 +62,7 @@
 		}
 
 		> .empty {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 		}
 
@@ -79,7 +79,7 @@
 				min-height: vars.$touchTarget;
 				padding: 0.5rem 0.8rem;
 				overflow: hidden;
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				text-align: left;
 				text-overflow: ellipsis;
 				white-space: nowrap;

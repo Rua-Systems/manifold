@@ -125,8 +125,8 @@
 			border-bottom: 1px solid clr.$borderSubtleColor;
 
 			> h2 {
-				font-size: 0.72rem;
-				letter-spacing: 0.2em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$textSecondaryColor;
 			}

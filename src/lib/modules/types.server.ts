@@ -5,9 +5,10 @@ import type { HousekeepingTask } from '#lib/server/housekeeping.ts';
 import type { ApiKeyIdentity } from '#lib/server/api-keys.ts';
 import type { McpPrompt, McpTool } from '#lib/server/mcp/types.ts';
 import type { SearchProvider } from '#lib/server/search.ts';
-import type { DashboardCard } from '#lib/types/dashboard.ts';
+import type { ModuleDashboard } from '#lib/types/dashboard.ts';
 import type { FileUse } from '#lib/types/files.ts';
 import type { UsageItem } from '#lib/types/usage.ts';
+import type { PgTable } from 'drizzle-orm/pg-core';
 import type { SidebarGroup } from './types';
 
 export interface ServerModuleManifest {
@@ -31,6 +32,14 @@ export interface ServerModuleManifest {
 	usage?: () => Promise<UsageItem[]>;
 	/** Tokens the module issues that authenticate on the API and MCP like API keys. */
 	credentials?: CredentialProvider;
-	/** The module's cards on the dashboard, in the order they are shown. */
-	dashboard?: () => Promise<DashboardCard[]>;
+	/**
+	 * What the module shows on the dashboard: its headline numbers, its cards, and what it adds to
+	 * the cards the modules share.
+	 */
+	dashboard?: (now: Date) => Promise<ModuleDashboard>;
+	/**
+	 * The tables of a module that holds the bulk of the content. The dashboard sizes them together
+	 * as the module's part of the stored data; other modules count as the rest.
+	 */
+	tables?: PgTable[];
 }

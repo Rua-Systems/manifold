@@ -2,7 +2,7 @@
 
 **Settings → Usage** shows what Manifold keeps and the resources it uses: how many notes, revisions, map features, memories, prompts, services, files, data sources and vault entries there are and how much space they take, the uploaded files, the database and its tables, the disk that holds the uploads, and the running server. Open it from the settings tabs or with **Go to Usage** in the command palette.
 
-The report is measured when the page loads; nothing is collected in the background or kept between visits. **Measure Again** measures once more without leaving the page, and the line above it says when the report was measured, in UTC. Scripts and agents read the same report through the REST API and MCP, see [Through the API and MCP](#through-the-api-and-mcp).
+The report is measured when the page loads. Only the chart of the last 180 days draws on something kept: one measurement a day of the size of the database and of the uploads, which the housekeeping notes. **Measure Again** measures once more without leaving the page, and the line above it says when the report was measured, in UTC. Scripts and agents read the same report through the REST API and MCP, see [Through the API and MCP](#through-the-api-and-mcp).
 
 ## Overview
 
@@ -14,6 +14,13 @@ Four readouts sum up the report:
 | **Uploaded files**  | The size of the files in `UPLOAD_DIR`, counted on disk, and how many there are.                                            |
 | **Free disk space** | The free space of the disk that holds `UPLOAD_DIR`, and its size. Some systems cannot tell; the readout then says so.      |
 | **Memory**          | The memory the server process holds (its resident set). The [server](#server) section shows the JavaScript heap within it. |
+
+Two panels under the readouts draw the same data:
+
+- A line chart of the database and the uploads together over the last 180 days. It starts once two daily measurements exist.
+- A ring chart of the four largest tables and the rest of the database, and a bar for the disk that holds the uploads, which turns to a warning from 80% and to an error from 92%.
+
+[Dashboard](dashboard.md#reading-the-charts) explains how to read the charts with a pointer, the keyboard and a screen reader.
 
 With the standard Compose setup, `UPLOAD_DIR` lies in the `app-data` volume, where backup archives are written too, while the database has its own volume. **Free disk space** therefore speaks for the uploads and the backups, and for the database only when both volumes share a disk. [Deployment](deployment.md#scaling-and-resources) explains what needs disk space.
 

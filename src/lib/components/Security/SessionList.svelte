@@ -144,12 +144,12 @@
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 0.6rem;
-				font-size: 0.9rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 
 				> .marker {
-					font-size: 0.62rem;
-					letter-spacing: 0.16em;
+					font-size: vars.$fontSize2xs;
+					letter-spacing: vars.$trackingWider;
 					text-transform: uppercase;
 					color: clr.$accentColor;
 				}
@@ -164,7 +164,7 @@
 				> div {
 					display: flex;
 					gap: 0.4rem;
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 
 					> dt {
 						color: clr.$textMutedColor;

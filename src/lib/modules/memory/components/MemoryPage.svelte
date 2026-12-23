@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { beforeNavigate } from '$app/navigation';
@@ -163,6 +164,16 @@
 	sigil={m.memory_sigil()}
 	metaDescription={m.memory_page_meta_description()}
 >
+	{#snippet meta()}
+		{#if memory !== null}
+			<RecordStrip
+				id={memory.id}
+				version={memory.version}
+				createdAt={memory.createdAt}
+				updatedAt={memory.updatedAt}
+			/>
+		{/if}
+	{/snippet}
 	{#snippet actions()}
 		<a class="quiet" href={localizedHref('/memory')}>{m.memory_all()}</a>
 		{#if memory !== null}
@@ -372,7 +383,7 @@
 		font-size: clamp(1.4rem, 3vw, 1.9rem);
 		font-weight: 700;
 		line-height: 1.2;
-		letter-spacing: -0.02em;
+		letter-spacing: vars.$trackingTight;
 		color: clr.$textPrimaryColor;
 		background-color: transparent;
 		border: 0;
@@ -405,7 +416,7 @@
 		align-items: center;
 		gap: 0.5rem;
 		min-height: vars.$touchTarget;
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textSecondaryColor;
 		cursor: pointer;
 
@@ -418,7 +429,7 @@
 
 	.hint {
 		margin-top: -0.6rem;
-		font-size: 0.72rem;
+		font-size: vars.$fontSizeXs;
 		color: clr.$textMutedColor;
 	}
 
@@ -438,8 +449,8 @@
 
 		> .status {
 			min-height: 1.2em;
-			font-size: 0.66rem;
-			letter-spacing: 0.14em;
+			font-size: vars.$fontSize2xs;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
@@ -467,7 +478,7 @@
 
 	.trail {
 		margin-top: 1rem;
-		font-size: 0.72rem;
+		font-size: vars.$fontSizeXs;
 		color: clr.$textMutedColor;
 	}
 
@@ -484,7 +495,7 @@
 		border-radius: vars.$radius;
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
@@ -505,7 +516,7 @@
 		right: max(1rem, env(safe-area-inset-right));
 		bottom: max(1rem, env(safe-area-inset-bottom));
 		left: max(1rem, env(safe-area-inset-left));
-		z-index: 135;
+		z-index: vars.$zIndexAboveFocus;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -517,11 +528,11 @@
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$errorColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 10px 30px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(10px);
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
@@ -557,12 +568,12 @@
 			}
 
 			> .version {
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .meta {
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}

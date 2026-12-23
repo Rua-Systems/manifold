@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -183,7 +184,7 @@
 			{/each}
 		</ol>
 		{#if basemaps.length === 0}
-			<p class="empty">{m.basemaps_empty()}</p>
+			<EmptyState text={m.basemaps_empty()} />
 		{/if}
 	</section>
 </PageShell>
@@ -239,8 +240,8 @@
 				flex: 1;
 				align-items: center;
 				gap: 0.9rem;
-				font-size: 0.7rem;
-				letter-spacing: 0.24em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 
@@ -254,17 +255,13 @@
 		}
 
 		> .lead {
-			font-size: 0.86rem;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeLead;
 		}
 	}
 
 	.primary {
 		@include forms.primaryButton;
-	}
-
-	.empty {
-		font-size: 0.86rem;
-		color: clr.$textMutedColor;
 	}
 
 	.list {
@@ -297,14 +294,14 @@
 			min-width: 0;
 
 			> .name {
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .url,
 			> .note {
 				overflow: hidden;
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
@@ -324,8 +321,8 @@
 		align-items: center;
 		min-height: vars.$touchTarget;
 		padding: 0 0.7rem;
-		font-size: 0.66rem;
-		letter-spacing: 0.14em;
+		font-size: vars.$fontSize2xs;
+		letter-spacing: vars.$trackingWider;
 		text-transform: uppercase;
 		color: clr.$accentColor;
 	}
@@ -348,8 +345,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover:not(:disabled) {
 			color: clr.$accentColor;
@@ -358,9 +355,7 @@
 		}
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 
 		&:disabled {

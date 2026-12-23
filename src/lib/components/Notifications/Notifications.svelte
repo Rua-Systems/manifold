@@ -3,6 +3,10 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getNotifications } from '#lib/state/notifications.svelte.ts';
 	import type { NotificationKind } from '#lib/types/notification.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
+	import CircleCheck from '@lucide/svelte/icons/circle-check';
+	import CircleX from '@lucide/svelte/icons/circle-x';
+	import Info from '@lucide/svelte/icons/info';
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
@@ -13,16 +17,21 @@
 		fault: m.notification_fault
 	};
 
+	/** The state is told by its icon and its label as well as by its color. */
+	const ICONS = { notice: Info, confirm: CircleCheck, fault: CircleX };
+
 	const store = getNotifications();
 </script>
 
 <div class="stack" aria-live="polite" aria-atomic="false">
 	{#each store.items as item (item.id)}
+		{@const Icon = ICONS[item.kind]}
 		<div
 			class="toast {item.kind}"
-			animate:flip={{ duration: 220 }}
-			transition:fly={{ x: 28, duration: 260, easing: cubicOut }}
+			animate:flip={{ duration: motionDuration(220) }}
+			transition:fly={{ x: 28, duration: motionDuration(260), easing: cubicOut }}
 		>
+			<span class="mark"><Icon size={18} aria-hidden="true" /></span>
 			<div class="text">
 				<p class="label">++ {LABELS[item.kind]()} ++</p>
 				<p class="message">{item.message}</p>
@@ -46,7 +55,7 @@
 		position: fixed;
 		right: clamp(0.9rem, 2.5vw, 1.5rem);
 		bottom: clamp(0.9rem, 2.5vw, 1.5rem);
-		z-index: 200;
+		z-index: vars.$zIndexToast;
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
@@ -57,32 +66,38 @@
 	.toast {
 		display: flex;
 		align-items: flex-start;
-		gap: 0.8rem;
+		gap: 0.7rem;
 		padding: 0.85rem 0.9rem;
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$borderSubtleColor;
-		border-left: 2px solid clr.$textMutedColor;
+		border-left: 2px solid clr.$infoColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 12px 32px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(12px);
 		pointer-events: auto;
+
+		> .mark {
+			flex: none;
+			display: flex;
+			color: clr.$infoColor;
+		}
 
 		> .text {
 			flex: 1;
 			min-width: 0;
 
 			> .label {
-				font-size: 0.6rem;
-				letter-spacing: 0.26em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingSigil;
 				text-transform: uppercase;
-				color: clr.$textMutedColor;
+				color: clr.$infoColor;
 			}
 
 			> .message {
 				margin-top: 0.35rem;
-				font-size: 0.78rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.5;
-				color: clr.$textSecondaryColor;
+				color: clr.$textPrimaryColor;
 				overflow-wrap: anywhere;
 			}
 		}
@@ -100,7 +115,7 @@
 			background-color: transparent;
 			border: 0;
 			cursor: pointer;
-			transition: color 160ms ease;
+			transition: color vars.$durationFast vars.$easeStandard;
 
 			&:hover {
 				color: clr.$textPrimaryColor;
@@ -108,16 +123,18 @@
 		}
 
 		&.confirm {
-			border-left-color: clr.$accentColor;
+			border-left-color: clr.$successColor;
 
+			> .mark,
 			> .text > .label {
-				color: clr.$accentColor;
+				color: clr.$successColor;
 			}
 		}
 
 		&.fault {
 			border-left-color: clr.$errorColor;
 
+			> .mark,
 			> .text > .label {
 				color: clr.$errorColor;
 			}

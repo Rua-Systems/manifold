@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
 	import TagChip from '#lib/components/Tags/TagChip.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -88,7 +89,13 @@
 	</form>
 
 	{#if prompts.length === 0}
-		<p class="empty">{filtered ? m.prompts_no_match() : m.prompts_empty()}</p>
+		{#if filtered}
+			<EmptyState text={m.prompts_no_match()} />
+		{:else}
+			<EmptyState text={m.prompts_empty()}>
+				<a href={localizedHref('/memory/prompts/new')}>{m.prompts_new()}</a>
+			</EmptyState>
+		{/if}
 	{:else}
 		<ul class="items" aria-label={m.prompts_title()}>
 			{#each prompts as prompt (prompt.id)}
@@ -167,11 +174,6 @@
 		}
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.items {
 		display: flex;
 		flex-direction: column;
@@ -189,7 +191,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -211,18 +213,18 @@
 				min-width: 0;
 
 				> .title {
-					font-size: 0.95rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 				}
 
 				> .handle {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$accentColor;
 				}
 			}
 
 			> .description {
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				line-height: 1.5;
 				color: clr.$textSecondaryColor;
 			}
@@ -231,11 +233,11 @@
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.2rem 0.8rem;
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 
 				> .category {
-					letter-spacing: 0.1em;
+					letter-spacing: vars.$trackingWide;
 					text-transform: uppercase;
 					color: clr.$textSecondaryColor;
 				}

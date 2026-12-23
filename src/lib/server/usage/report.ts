@@ -123,26 +123,50 @@ function processUsage(now: Date): ProcessUsage {
 	};
 }
 
-/** The few numbers the dashboard shows, without sizing every table and record. */
-export async function usageSummary(): Promise<{
+export interface UsageSummary {
 	databaseBytes: number;
 	uploadBytes: number;
-	diskFreeBytes: number | null;
-	rssBytes: number;
-}> {
+	/** The disk that holds the uploads; null where the system cannot tell. */
+	disk: { totalBytes: number; freeBytes: number } | null;
+	/** Every table of the app with its indexes, by name; an extension's tables are left out. */
+	tableBytes: Map<string, number>;
+	process: { version: string; startedAt: Date; memoryBytes: number };
+}
+
+/** The numbers the dashboard shows, without counting the rows of every table. */
+export async function usageSummary(now = new Date()): Promise<UsageSummary> {
 	const directory = uploadDirectory();
-	const [[size], uploads, disk] = await Promise.all([
+	const [[size], tables, uploads, disk] = await Promise.all([
 		getDb().execute<{ bytes: number }>(
 			sql`select pg_database_size(current_database())::float8 as bytes`
 		),
+		// PostGIS keeps a table of its own in the schema, larger than a small installation's data.
+		getDb().execute<{ name: string; bytes: number }>(sql`
+			select stats.relname as name, pg_total_relation_size(stats.relid)::float8 as bytes
+			from pg_stat_user_tables as stats
+			where stats.schemaname = current_schema()
+				and not exists (
+					select 1 from pg_depend as dependency
+					where dependency.objid = stats.relid and dependency.deptype = 'e'
+				)
+		`),
 		measureDirectory(directory),
 		diskSpace(directory)
 	]);
+	let diskSummary: UsageSummary['disk'] = null;
+	if (disk !== null) {
+		diskSummary = { totalBytes: disk.total, freeBytes: disk.free };
+	}
 	return {
 		databaseBytes: size.bytes,
 		uploadBytes: uploads.bytes,
-		diskFreeBytes: disk?.free ?? null,
-		rssBytes: process.memoryUsage().rss
+		disk: diskSummary,
+		tableBytes: new Map(tables.map((table) => [table.name, table.bytes])),
+		process: {
+			version,
+			startedAt: new Date(now.getTime() - Math.round(process.uptime()) * 1000),
+			memoryBytes: process.memoryUsage().rss
+		}
 	};
 }
 

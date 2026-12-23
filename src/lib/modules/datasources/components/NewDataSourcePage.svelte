@@ -75,8 +75,8 @@
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
 		transition:
-			border-color 160ms ease,
-			background-color 160ms ease;
+			border-color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -103,12 +103,12 @@
 			min-width: 0;
 
 			> .name {
-				font-size: 0.84rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .hint {
-				font-size: 0.7rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}

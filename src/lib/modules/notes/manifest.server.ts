@@ -15,6 +15,15 @@ import {
 } from './notes.server';
 import { notesDashboard } from './dashboard.server';
 import { allNoteFolders, noteCountsByFolder } from './folders.server';
+import {
+	mapBasemap,
+	mapFeature,
+	note,
+	noteFile,
+	noteFolder,
+	noteRevision,
+	noteToken
+} from './schema.server';
 import { noteTree } from './sidebar';
 import { noteTokenCredentials } from './tokens.server';
 import { notesUsage } from './usage.server';
@@ -79,5 +88,6 @@ export const notesServerManifest: ServerModuleManifest = {
 	],
 	usage: notesUsage,
 	credentials: noteTokenCredentials,
-	dashboard: () => notesDashboard()
+	dashboard: (now) => notesDashboard(now),
+	tables: [note, noteFolder, noteRevision, noteFile, noteToken, mapFeature, mapBasemap]
 };

@@ -42,12 +42,12 @@
 		border-radius: vars.$radius;
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
 		> code {
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 			overflow-wrap: anywhere;
 		}

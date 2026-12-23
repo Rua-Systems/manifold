@@ -175,8 +175,8 @@
 		gap: 1.4rem;
 
 		> .status {
-			font-size: 0.78rem;
-			letter-spacing: 0.14em;
+			font-size: vars.$fontSizeSm;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 
@@ -193,12 +193,13 @@
 			border-bottom: 1px solid clr.$borderMutedColor;
 
 			> h3 {
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				letter-spacing: 0;
 			}
 
 			> .lead {
-				font-size: 0.82rem;
+				font-family: vars.$proseFont;
+				font-size: vars.$fontSizeLead;
 				color: clr.$textSecondaryColor;
 			}
 
@@ -209,8 +210,8 @@
 			}
 
 			> .secret > code {
-				font-size: 0.92rem;
-				letter-spacing: 0.12em;
+				font-size: vars.$fontSizeLg;
+				letter-spacing: vars.$trackingWide;
 				color: clr.$textPrimaryColor;
 				overflow-wrap: anywhere;
 			}
@@ -227,7 +228,7 @@
 		}
 
 		> .code {
-			font-size: 1.1rem;
+			font-size: vars.$fontSizeXl;
 			letter-spacing: 0.4em;
 		}
 
@@ -244,9 +245,7 @@
 			align-self: flex-start;
 
 			&.danger:hover:not(:disabled) {
-				color: clr.$errorColor;
-				border-color: clr.$errorColor;
-				background-image: none;
+				@include forms.dangerHover;
 			}
 		}
 	}

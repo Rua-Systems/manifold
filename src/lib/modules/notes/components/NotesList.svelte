@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -239,7 +240,7 @@
 				>
 					<a class="main" href={localizedHref(`/notes?folder=${item.id}`)}>
 						<span class="box" aria-hidden="true">
-							<FolderIcon size={20} strokeWidth={1.5} />
+							<FolderIcon size={20} />
 						</span>
 						<span class="text">
 							<span class="name">{item.name}</span>
@@ -294,11 +295,15 @@
 	{/if}
 	{#if notes.length === 0}
 		{#if searching}
-			<p class="empty">{m.notes_no_match()}</p>
+			<EmptyState text={m.notes_no_match()} />
 		{:else if folder !== null && folders.length === 0}
-			<p class="empty">{m.notes_folder_empty()}</p>
+			<EmptyState text={m.notes_folder_empty()}>
+				<a href={newNoteHref}>{m.notes_new()}</a>
+			</EmptyState>
 		{:else if folder === null && folders.length === 0}
-			<p class="empty">{m.notes_empty()}</p>
+			<EmptyState text={m.notes_empty()}>
+				<a href={newNoteHref}>{m.notes_new()}</a>
+			</EmptyState>
 		{/if}
 	{:else}
 		<ol class="list" aria-label={m.notes_title()}>
@@ -396,6 +401,7 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/lists' as lists;
 	@use '../../../../styles/variables' as vars;
 
 	.primary {
@@ -425,46 +431,8 @@
 		margin-bottom: 1rem;
 
 		> ol {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.2rem;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-
-			> li {
-				display: inline-flex;
-				align-items: center;
-				gap: 0.2rem;
-				font-size: 0.8rem;
-				color: clr.$textMutedColor;
-				border-radius: vars.$radius;
-
-				&.target {
-					outline: 1px dashed clr.$accentColor;
-				}
-
-				> a {
-					padding: 0.2rem 0.35rem;
-					color: clr.$textSecondaryColor;
-					text-decoration: none;
-
-					&:hover {
-						color: clr.$accentColor;
-					}
-
-					&[aria-current='page'] {
-						color: clr.$textPrimaryColor;
-					}
-				}
-			}
+			@include lists.breadcrumbs;
 		}
-	}
-
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
 	}
 
 	.folders {
@@ -477,23 +445,7 @@
 	}
 
 	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-		padding: 0.45rem 0.6rem;
-		background-color: clr.$surfaceColor;
-		border: 1px solid clr.$borderSubtleColor;
-		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
-
-		&:hover,
-		&.target {
-			border-color: clr.$accentMutedColor;
-		}
-
-		&.target {
-			background-color: clr.$accentWashColor;
-		}
+		@include lists.row;
 
 		> .main {
 			display: flex;
@@ -505,14 +457,7 @@
 			text-decoration: none;
 
 			> .box {
-				display: inline-grid;
-				flex: none;
-				place-items: center;
-				width: 2.5rem;
-				height: 2.5rem;
-				color: clr.$accentColor;
-				background-color: clr.$accentWashColor;
-				border-radius: vars.$radius;
+				@include lists.rowBox;
 			}
 
 			> .text {
@@ -522,15 +467,11 @@
 				min-width: 0;
 
 				> .name {
-					overflow: hidden;
-					font-size: 0.9rem;
-					color: clr.$textPrimaryColor;
-					text-overflow: ellipsis;
-					white-space: nowrap;
+					@include lists.rowName;
 				}
 
 				> .meta {
-					font-size: 0.72rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$textMutedColor;
 				}
 			}
@@ -547,7 +488,7 @@
 		@include forms.toolButton;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 	}
 
@@ -573,8 +514,8 @@
 				border: 1px solid clr.$borderSubtleColor;
 				border-radius: vars.$radius;
 				transition:
-					border-color 160ms ease,
-					background-color 160ms ease;
+					border-color vars.$durationFast vars.$easeStandard,
+					background-color vars.$durationFast vars.$easeStandard;
 
 				&:hover {
 					border-color: clr.$accentMutedColor;
@@ -583,7 +524,7 @@
 
 				> .title {
 					overflow: hidden;
-					font-size: 0.95rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -592,7 +533,7 @@
 				> .excerpt {
 					display: -webkit-box;
 					overflow: hidden;
-					font-size: 0.8rem;
+					font-size: vars.$fontSizeSm;
 					line-height: 1.55;
 					color: clr.$textSecondaryColor;
 					-webkit-box-orient: vertical;
@@ -601,8 +542,8 @@
 				}
 
 				> time {
-					font-size: 0.68rem;
-					letter-spacing: 0.08em;
+					font-size: vars.$fontSizeXs;
+					letter-spacing: vars.$trackingWide;
 					color: clr.$textMutedColor;
 				}
 			}

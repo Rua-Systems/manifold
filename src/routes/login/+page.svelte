@@ -304,6 +304,7 @@
 <style lang="scss">
 	@use '../../styles/colors' as clr;
 	@use '../../styles/forms' as forms;
+	@use '../../styles/variables' as vars;
 
 	.intro {
 		margin-bottom: 0.4rem;
@@ -364,7 +365,7 @@
 	}
 
 	.sent {
-		font-size: 0.78rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textSecondaryColor;
 
 		> strong {
@@ -419,7 +420,7 @@
 		}
 	}
 
-	@media (max-width: 420px) {
+	@media (max-width: vars.$phoneSmallMax) {
 		.actions {
 			flex-direction: column;
 			align-items: stretch;

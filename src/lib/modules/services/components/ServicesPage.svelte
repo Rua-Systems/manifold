@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { page } from '$app/state';
@@ -131,7 +132,7 @@
 		</button>
 	{/snippet}
 	{#if ordered.length === 0}
-		<p class="empty">{m.services_empty()}</p>
+		<EmptyState text={m.services_empty()} />
 	{:else}
 		<ol
 			class="list"
@@ -253,11 +254,6 @@
 		@include forms.primaryButton;
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.list {
 		display: flex;
 		flex-direction: column;
@@ -292,7 +288,7 @@
 
 			> a {
 				overflow: hidden;
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 				text-overflow: ellipsis;
@@ -305,7 +301,7 @@
 
 			> .url {
 				overflow: hidden;
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
@@ -332,8 +328,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover:not(:disabled) {
 			color: clr.$accentColor;
@@ -342,9 +338,7 @@
 		}
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 
 		&:disabled {

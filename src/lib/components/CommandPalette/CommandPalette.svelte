@@ -347,7 +347,7 @@
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radiusLarge;
-		box-shadow: 0 20px 60px clr.$shadowColor;
+		box-shadow: vars.$shadowLarge;
 
 		&::backdrop {
 			background-color: clr.$scrimColor;
@@ -374,7 +374,7 @@
 			min-height: 3.4rem;
 			padding: 0;
 			font: inherit;
-			font-size: 0.95rem;
+			font-size: vars.$fontSizeLg;
 			color: clr.$textPrimaryColor;
 			background: transparent;
 			border: 0;
@@ -384,7 +384,7 @@
 		> kbd {
 			padding: 0.1rem 0.4rem;
 			font: inherit;
-			font-size: 0.64rem;
+			font-size: vars.$fontSize2xs;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;
 		}
@@ -400,8 +400,8 @@
 
 		> .section {
 			padding: 0.7rem 0.6rem 0.3rem;
-			font-size: 0.62rem;
-			letter-spacing: 0.18em;
+			font-size: vars.$fontSize2xs;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$textMutedColor;
 		}
@@ -425,12 +425,12 @@
 			}
 
 			> .label {
-				font-size: 0.88rem;
+				font-size: vars.$fontSizeMd;
 			}
 
 			> .hint {
 				overflow: hidden;
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
@@ -440,7 +440,7 @@
 
 	.empty {
 		padding: 1.2rem;
-		font-size: 0.84rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textMutedColor;
 	}
 

@@ -51,8 +51,9 @@ test('a note is written inside a folder and shows it on its page and in the side
 	await expect(page.getByRole('heading', { level: 1, name: folder })).toBeVisible();
 	await expect(page.getByText('This folder is empty.')).toBeVisible();
 
-	// The sidebar has a New Note of its own, at the top level.
-	await page.locator('section').getByRole('link', { name: 'New Note' }).click();
+	// The sidebar has a New Note of its own, at the top level, and the empty folder offers one
+	// too; the page's own is the first.
+	await page.locator('section').getByRole('link', { name: 'New Note' }).first().click();
 	await page.getByLabel('Title', { exact: true }).fill(title);
 	await page.getByRole('textbox', { name: 'Note content' }).click();
 	await page.keyboard.type('Leave at nine');

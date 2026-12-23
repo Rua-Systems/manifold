@@ -223,8 +223,9 @@
 		:global(.tiptap) {
 			min-height: 16rem;
 			padding: 0.2rem 0 2rem;
-			font-size: 0.95rem;
-			line-height: 1.7;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeProse;
+			line-height: 1.65;
 			color: clr.$textPrimaryColor;
 			overflow-wrap: anywhere;
 			outline: none;
@@ -239,11 +240,26 @@
 				line-height: inherit;
 			}
 
+			// Headings keep the base font, like every title of the app; the text between them is
+			// what the prose font is for.
 			:global(h1),
 			:global(h2),
 			:global(h3) {
 				margin: 1.6rem 0 0;
+				font-family: vars.$baseFont;
 				line-height: 1.25;
+			}
+
+			:global(strong),
+			:global(b),
+			:global(th) {
+				font-weight: vars.$proseBold;
+			}
+
+			:global(code),
+			:global(pre),
+			:global(kbd) {
+				font-family: vars.$baseFont;
 			}
 
 			:global(h1) {
@@ -255,7 +271,7 @@
 			}
 
 			:global(h3) {
-				font-size: 1.1rem;
+				font-size: vars.$fontSizeXl;
 			}
 
 			:global(a) {

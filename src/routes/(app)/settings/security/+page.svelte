@@ -16,15 +16,17 @@
 	metaDescription={m.security_meta_description()}
 >
 	<SettingsNav />
-	<section class="section" aria-labelledby="twoFactorHeading">
-		<h2 id="twoFactorHeading">{m.security_two_factor()}</h2>
-		<TwoFactorPanel enabled={data.twoFactorEnabled} {form} />
-	</section>
-	<section class="section" aria-labelledby="sessionsHeading">
-		<h2 id="sessionsHeading">{m.security_sessions()}</h2>
-		<SessionList sessions={data.sessions} />
-	</section>
-	<section class="section wide" aria-labelledby="auditHeading">
+	<div class="pair">
+		<section class="section" aria-labelledby="twoFactorHeading">
+			<h2 id="twoFactorHeading">{m.security_two_factor()}</h2>
+			<TwoFactorPanel enabled={data.twoFactorEnabled} {form} />
+		</section>
+		<section class="section" aria-labelledby="sessionsHeading">
+			<h2 id="sessionsHeading">{m.security_sessions()}</h2>
+			<SessionList sessions={data.sessions} />
+		</section>
+	</div>
+	<section class="section" aria-labelledby="auditHeading">
 		<h2 id="auditHeading">{m.security_audit()}</h2>
 		<AuditLog {...data.audit} />
 	</section>
@@ -32,24 +34,29 @@
 
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
+	@use '../../../../styles/variables' as vars;
+
+	// Two factor and the sessions stand side by side where both fit; the audit log runs across.
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+		gap: 0 2.5rem;
+		align-items: start;
+	}
 
 	.section {
 		display: flex;
 		flex-direction: column;
 		gap: 1.2rem;
-		max-width: 36rem;
+		min-width: 0;
 		margin-bottom: 2.6rem;
-
-		&.wide {
-			max-width: none;
-		}
 
 		> h2 {
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 

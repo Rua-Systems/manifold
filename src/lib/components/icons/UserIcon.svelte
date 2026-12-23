@@ -1,20 +1,12 @@
-<svg
-	viewBox="0 0 24 24"
-	fill="none"
-	stroke="currentColor"
-	stroke-width="1.5"
-	stroke-linecap="round"
-	stroke-linejoin="round"
-	aria-hidden="true"
->
-	<circle cx="12" cy="8" r="3.5" />
-	<path d="M5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5" />
-</svg>
+<script lang="ts">
+	import User from '@lucide/svelte/icons/user';
 
-<style>
-	svg {
-		display: block;
-		width: 1.4rem;
-		height: 1.4rem;
+	interface Props {
+		size?: string;
 	}
-</style>
+
+	let { size = '1.4rem' }: Props = $props();
+</script>
+
+<!-- A block, as the buttons that hold it expect: an inline icon would sit on the text baseline. -->
+<User {size} style="display: block" aria-hidden="true" />

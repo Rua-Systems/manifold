@@ -31,7 +31,7 @@
 	{#if thumbnail && kind === 'image'}
 		<img src="/files/{id}" alt="" loading="lazy" decoding="async" />
 	{:else}
-		<Icon size={20} strokeWidth={1.5} />
+		<Icon size={20} />
 	{/if}
 </span>
 

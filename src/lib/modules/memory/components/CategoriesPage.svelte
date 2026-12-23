@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -113,7 +114,7 @@
 		</button>
 	{/snippet}
 	{#if tree.length === 0}
-		<p class="empty">{m.memory_categories_empty()}</p>
+		<EmptyState text={m.memory_categories_empty()} />
 	{:else}
 		<ul class="tree" aria-label={m.memory_categories_title()}>
 			{#each tree as node (node.id)}
@@ -240,11 +241,6 @@
 		text-decoration: none;
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.tree {
 		display: flex;
 		flex-direction: column;
@@ -278,7 +274,7 @@
 			flex: 1;
 			min-width: 0;
 			overflow: hidden;
-			font-size: 0.92rem;
+			font-size: vars.$fontSizeLg;
 			color: clr.$textPrimaryColor;
 			text-decoration: none;
 			text-overflow: ellipsis;
@@ -291,7 +287,7 @@
 
 		> .count {
 			flex: none;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -321,8 +317,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$accentColor;
@@ -331,9 +327,7 @@
 		}
 
 		&.danger:hover {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 	}
 

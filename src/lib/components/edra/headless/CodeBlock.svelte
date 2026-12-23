@@ -83,7 +83,7 @@
 			min-height: vars.$touchTarget;
 			padding: 0 0.5rem;
 			font: inherit;
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textSecondaryColor;
 			background-color: clr.$surfaceColor;
 			border: 1px solid clr.$borderSubtleColor;
@@ -99,7 +99,7 @@
 		margin: 0;
 		padding: 0.4rem 0.9rem 0.8rem;
 		overflow-x: auto;
-		font-size: 0.84rem;
+		font-size: vars.$fontSizeMd;
 		line-height: 1.6;
 
 		// Highlighting spans are rendered by lowlight inside the editable code.

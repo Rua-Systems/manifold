@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -59,7 +60,7 @@
 		<a class="quiet" href={localizedHref('/notes')}>{m.notes_all()}</a>
 	{/snippet}
 	{#if notes.length === 0}
-		<p class="empty">{m.notes_trash_empty()}</p>
+		<EmptyState text={m.notes_trash_empty()} />
 	{:else}
 		<ol class="list" aria-label={m.notes_trash_title()}>
 			{#each notes as item (item.id)}
@@ -119,11 +120,6 @@
 		@include forms.mutedLink;
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.list {
 		display: flex;
 		flex-direction: column;
@@ -151,15 +147,15 @@
 
 			> .title {
 				overflow: hidden;
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-overflow: ellipsis;
 				white-space: nowrap;
 			}
 
 			> time {
-				font-size: 0.68rem;
-				letter-spacing: 0.08em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWide;
 				color: clr.$textMutedColor;
 			}
 		}

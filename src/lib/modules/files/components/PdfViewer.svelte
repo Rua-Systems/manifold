@@ -110,7 +110,7 @@
 
 		> .state,
 		> .count {
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -122,7 +122,7 @@
 			background-color: clr.$surfaceHoverColor;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;
-			box-shadow: 0 6px 18px clr.$shadowColor;
+			box-shadow: vars.$shadowSmall;
 		}
 	}
 </style>

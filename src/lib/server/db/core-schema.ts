@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import {
 	bigint,
+	date,
 	index,
 	integer,
 	jsonb,
@@ -125,3 +126,14 @@ export const apiKey = pgTable(
 	},
 	(table) => [index('api_key_created_at_idx').on(table.createdAt.desc())]
 );
+
+/** One measurement a day of the stored data, written by housekeeping. */
+export const usageSample = pgTable('usage_sample', {
+	day: date('day', { mode: 'string' }).primaryKey(),
+	databaseBytes: bigint('database_bytes', { mode: 'number' }).notNull(),
+	uploadBytes: bigint('upload_bytes', { mode: 'number' }).notNull(),
+	diskUsedBytes: bigint('disk_used_bytes', { mode: 'number' }),
+	diskTotalBytes: bigint('disk_total_bytes', { mode: 'number' }),
+	createdAt: timestamptz('created_at').defaultNow().notNull(),
+	updatedAt: timestamptz('updated_at').defaultNow().notNull()
+});

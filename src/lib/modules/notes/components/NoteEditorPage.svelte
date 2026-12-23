@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import { beforeNavigate, invalidate } from '$app/navigation';
@@ -442,6 +443,10 @@
 
 	{#if preview === null && !editing}
 		<h1 class="title" class:untitled={draft.title === ''}>{displayTitle}</h1>
+		{#if note !== null && host === undefined}
+			<!-- What never changes about the note; its version and last change are in the history. -->
+			<p class="record"><RecordStrip id={note.id} createdAt={note.createdAt} /></p>
+		{/if}
 	{:else}
 		<h1 class="visually-hidden">{displayTitle}</h1>
 	{/if}
@@ -586,7 +591,7 @@
 		&.focused {
 			position: fixed;
 			inset: 0;
-			z-index: 130;
+			z-index: vars.$zIndexFocus;
 			max-width: none;
 			margin: 0;
 			padding: calc(1.5rem + env(safe-area-inset-top)) max(1.1rem, calc((100% - 52rem) / 2))
@@ -639,11 +644,21 @@
 	}
 
 	// Every label sits in the same cell, so the widest one sets the width and nothing moves.
+	.record {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.2rem;
+		margin-top: -0.4rem;
+		font-size: vars.$fontSizeXs;
+		letter-spacing: vars.$trackingSlight;
+		color: clr.$textMutedColor;
+	}
+
 	.status {
 		display: grid;
 		margin-right: 0.5rem;
-		font-size: 0.66rem;
-		letter-spacing: 0.14em;
+		font-size: vars.$fontSize2xs;
+		letter-spacing: vars.$trackingWider;
 		text-align: right;
 		text-transform: uppercase;
 		white-space: nowrap;
@@ -680,10 +695,10 @@
 		width: 100%;
 		padding: 0.3rem 0;
 		font: inherit;
-		font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+		font-size: vars.$fontSizePageTitle;
 		font-weight: 700;
 		line-height: 1.2;
-		letter-spacing: -0.02em;
+		letter-spacing: vars.$trackingTight;
 		color: clr.$textPrimaryColor;
 		background-color: transparent;
 		border: 0;
@@ -716,7 +731,7 @@
 		border-radius: vars.$radius;
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
@@ -743,7 +758,7 @@
 		bottom: max(1rem, env(safe-area-inset-bottom));
 		left: max(1rem, env(safe-area-inset-left));
 		// Above focus mode, which would otherwise hide it.
-		z-index: 135;
+		z-index: vars.$zIndexAboveFocus;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -755,11 +770,11 @@
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$errorColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 10px 30px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(10px);
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 
@@ -771,7 +786,7 @@
 	}
 
 	.history-empty {
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 	}
 
 	.revisions {
@@ -799,12 +814,12 @@
 			}
 
 			> .version {
-				font-size: 0.86rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textPrimaryColor;
 			}
 
 			> .meta {
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}

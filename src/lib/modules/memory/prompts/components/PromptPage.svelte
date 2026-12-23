@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -110,6 +111,16 @@
 	sigil={m.memory_sigil()}
 	metaDescription={m.prompts_meta_description()}
 >
+	{#snippet meta()}
+		{#if prompt !== null}
+			<RecordStrip
+				id={prompt.id}
+				version={prompt.version}
+				createdAt={prompt.createdAt}
+				updatedAt={prompt.updatedAt}
+			/>
+		{/if}
+	{/snippet}
 	{#snippet actions()}
 		<a class="quiet" href={localizedHref('/memory/prompts')}>{m.prompts_all()}</a>
 		{#if prompt !== null}
@@ -260,7 +271,7 @@
 		align-items: start;
 	}
 
-	@media (min-width: 64rem) {
+	@media (min-width: vars.$twoColumnMin) {
 		.layout {
 			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		}
@@ -280,8 +291,8 @@
 		border-radius: vars.$radius;
 
 		> h2 {
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 		}
@@ -307,8 +318,8 @@
 
 		> textarea {
 			min-height: 14rem;
-			font-family: 'Space Mono', monospace;
-			font-size: 0.82rem;
+			font-family: vars.$baseFont;
+			font-size: vars.$fontSizeMd;
 			line-height: 1.6;
 			resize: vertical;
 		}
@@ -320,7 +331,7 @@
 
 	.hint {
 		margin-top: 0.35rem;
-		font-size: 0.7rem;
+		font-size: vars.$fontSizeXs;
 		line-height: 1.5;
 		color: clr.$textMutedColor;
 	}
@@ -330,8 +341,8 @@
 		margin: 0;
 		padding: 0.7rem 0.8rem;
 		overflow: auto;
-		font-family: 'Space Mono', monospace;
-		font-size: 0.78rem;
+		font-family: vars.$baseFont;
+		font-size: vars.$fontSizeSm;
 		line-height: 1.6;
 		color: clr.$textPrimaryColor;
 		white-space: pre-wrap;
@@ -357,7 +368,7 @@
 		text-decoration: none;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 	}
 

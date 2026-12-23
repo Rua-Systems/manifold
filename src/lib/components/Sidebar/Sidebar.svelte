@@ -18,6 +18,7 @@
 	import Search from '@lucide/svelte/icons/search';
 	import type { SearchHit } from '#lib/types/search.ts';
 	import { postAction } from '#lib/utils/actions.ts';
+	import { motionDuration } from '#lib/utils/motion.ts';
 	import { currentMarker, localizedHref } from '#lib/utils/navigation.ts';
 	import {
 		SIDEBAR_DEFAULT_WIDTH,
@@ -356,7 +357,7 @@
 		class="backdrop"
 		aria-label={m.sidebar_close()}
 		onclick={() => sidebar.closeDrawer()}
-		transition:fade={{ duration: 200 }}
+		transition:fade={{ duration: motionDuration(200) }}
 	></button>
 {/if}
 <aside
@@ -555,7 +556,7 @@
 	.sidebar {
 		position: sticky;
 		top: 0;
-		z-index: 30;
+		z-index: vars.$zIndexSidebar;
 		display: flex;
 		flex: none;
 		flex-direction: column;
@@ -567,7 +568,7 @@
 		overflow: hidden;
 		background-color: clr.$surfaceColor;
 		border-right: 1px solid clr.$borderSubtleColor;
-		transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+		transition: width vars.$durationBase vars.$easeOut;
 
 		&.expanded {
 			width: var(--sidebarWidth, 16rem);
@@ -597,7 +598,7 @@
 			width: 2px;
 			content: '';
 			background-color: transparent;
-			transition: background-color 160ms ease;
+			transition: background-color vars.$durationFast vars.$easeStandard;
 		}
 
 		&:hover::after,
@@ -627,9 +628,9 @@
 			flex: 1;
 			min-width: 0;
 			overflow: hidden;
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			font-weight: 700;
-			letter-spacing: 0.2em;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			text-overflow: ellipsis;
 			white-space: nowrap;
@@ -660,8 +661,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$accentColor;
@@ -671,7 +672,7 @@
 
 		> .chevron {
 			display: flex;
-			transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+			transition: transform vars.$durationBase vars.$easeOut;
 		}
 	}
 
@@ -715,7 +716,7 @@
 			margin-left: 0.6rem;
 			padding: 0.05rem 0.35rem;
 			font: inherit;
-			font-size: 0.6rem;
+			font-size: vars.$fontSize2xs;
 			color: clr.$textMutedColor;
 			border: 1px solid clr.$borderSubtleColor;
 			border-radius: vars.$radius;
@@ -736,9 +737,9 @@
 		border-left: 1px solid transparent;
 		border-radius: vars.$radius;
 		transition:
-			color 160ms ease,
-			background-color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$textPrimaryColor;
@@ -761,8 +762,8 @@
 
 		> .label {
 			overflow: hidden;
-			font-size: 0.85rem;
-			letter-spacing: 0.02em;
+			font-size: vars.$fontSizeMd;
+			letter-spacing: vars.$trackingSlight;
 			text-overflow: ellipsis;
 			opacity: 0;
 			transition: opacity 180ms ease;
@@ -783,8 +784,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			background-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$textPrimaryColor;
@@ -793,7 +794,7 @@
 
 		:global(svg) {
 			transform: rotate(90deg);
-			transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+			transition: transform vars.$durationBase vars.$easeOut;
 		}
 
 		&.open :global(svg) {
@@ -816,14 +817,14 @@
 		gap: 0.65rem;
 		min-height: vars.$touchTarget;
 		padding: 0 0.6rem;
-		font-size: 0.8rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textSecondaryColor;
 		text-decoration: none;
 		white-space: nowrap;
 		border-radius: vars.$radius;
 		transition:
-			color 160ms ease,
-			background-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			background-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$textPrimaryColor;
@@ -873,7 +874,7 @@
 		}
 
 		> :global(svg) {
-			transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+			transition: transform vars.$durationBase vars.$easeOut;
 		}
 
 		&.open > :global(svg) {
@@ -898,7 +899,7 @@
 		margin: 0.2rem 0;
 		padding: 0 0.7rem;
 		font: inherit;
-		font-size: 0.78rem;
+		font-size: vars.$fontSizeSm;
 		color: clr.$textPrimaryColor;
 		background-color: clr.$backgroundColor;
 		border: 1px solid clr.$borderSubtleColor;
@@ -921,7 +922,7 @@
 		border-radius: 3px;
 
 		&.letter {
-			font-size: 0.66rem;
+			font-size: vars.$fontSize2xs;
 			font-weight: 700;
 			color: clr.$accentColor;
 			background-color: clr.$accentWashColor;
@@ -987,7 +988,7 @@
 		.backdrop {
 			position: fixed;
 			inset: 0;
-			z-index: 140;
+			z-index: vars.$zIndexDrawerBackdrop;
 			display: block;
 			padding: 0;
 			background-color: clr.$scrimSoftColor;
@@ -1003,14 +1004,14 @@
 			top: 0;
 			bottom: 0;
 			left: 0;
-			z-index: 150;
+			z-index: vars.$zIndexDrawer;
 			width: min(18rem, 85vw);
 			height: 100dvh;
 			visibility: hidden;
 			transform: translateX(-100%);
 			box-shadow: 0 0 40px clr.$shadowColor;
 			transition:
-				transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+				transform vars.$durationBase vars.$easeOut,
 				visibility 0s linear 280ms;
 		}
 
@@ -1018,7 +1019,7 @@
 			visibility: visible;
 			transform: none;
 			transition:
-				transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+				transform vars.$durationBase vars.$easeOut,
 				visibility 0s;
 		}
 

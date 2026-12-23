@@ -305,22 +305,31 @@
 <style lang="scss">
 	@use '../../../styles/colors' as clr;
 	@use '../../../styles/forms' as forms;
+	@use '../../../styles/surfaces' as surfaces;
 	@use '../../../styles/variables' as vars;
 
+	// The forms stand side by side where two fit, each in a panel of its own, so a wide page is
+	// not a narrow column with an empty half beside it.
+	// Columns rather than a grid: the forms differ in height, and a column packs them without a
+	// hole under the shorter one of a row.
 	.section {
-		display: flex;
-		flex-direction: column;
-		gap: 1.6rem;
-		max-width: 32rem;
-		margin-bottom: 2.6rem;
-		scroll-margin-top: 5rem;
+		columns: 24rem 2;
+		column-gap: 1rem;
+		margin-bottom: 1.2rem;
+		scroll-margin-top: 2rem;
+
+		> * {
+			margin-bottom: 1rem;
+			break-inside: avoid;
+		}
 
 		> h2 {
+			column-span: all;
 			display: flex;
 			align-items: center;
 			gap: 0.9rem;
-			font-size: 0.7rem;
-			letter-spacing: 0.24em;
+			font-size: vars.$fontSizeXs;
+			letter-spacing: vars.$trackingWidest;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 
@@ -333,11 +342,12 @@
 		}
 
 		> form {
+			@include surfaces.card;
+			@include surfaces.cornerMarks;
 			display: flex;
 			flex-direction: column;
 			gap: 1.15rem;
-			padding-bottom: 1.6rem;
-			border-bottom: 1px solid clr.$borderMutedColor;
+			padding: 1.2rem 1.3rem 1.3rem;
 		}
 	}
 
@@ -356,7 +366,7 @@
 
 		> .hint {
 			margin-top: 0.35rem;
-			font-size: 0.7rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 		}
 
@@ -394,15 +404,15 @@
 			gap: 1rem;
 
 			> dt {
-				font-size: 0.68rem;
-				letter-spacing: 0.18em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> dd {
 				margin: 0;
-				font-size: 0.82rem;
+				font-size: vars.$fontSizeMd;
 				color: clr.$textSecondaryColor;
 			}
 		}

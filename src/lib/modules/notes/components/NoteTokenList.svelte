@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -63,7 +64,7 @@
 </script>
 
 {#if tokens.length === 0}
-	<p class="empty">{m.note_tokens_settings_empty()}</p>
+	<EmptyState text={m.note_tokens_settings_empty()} />
 {:else}
 	<ul class="tokens" aria-label={m.note_tokens_section()}>
 		{#each tokens as token (token.id)}
@@ -143,11 +144,6 @@
 	@use '../../../../styles/forms' as forms;
 	@use '../../../../styles/variables' as vars;
 
-	.empty {
-		font-size: 0.86rem;
-		color: clr.$textMutedColor;
-	}
-
 	.tokens {
 		display: flex;
 		flex-direction: column;
@@ -183,19 +179,19 @@
 				flex-wrap: wrap;
 				align-items: center;
 				gap: 0.6rem;
-				font-size: 0.9rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 
 				> .state {
-					font-size: 0.62rem;
-					letter-spacing: 0.16em;
+					font-size: vars.$fontSize2xs;
+					letter-spacing: vars.$trackingWider;
 					text-transform: uppercase;
 					color: clr.$accentColor;
 				}
 			}
 
 			> .note {
-				font-size: 0.78rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textSecondaryColor;
 
 				> a {
@@ -204,12 +200,12 @@
 			}
 
 			> .prefix > code {
-				font-size: 0.76rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textSecondaryColor;
 			}
 
 			> .meta {
-				font-size: 0.72rem;
+				font-size: vars.$fontSizeXs;
 				color: clr.$textMutedColor;
 			}
 		}

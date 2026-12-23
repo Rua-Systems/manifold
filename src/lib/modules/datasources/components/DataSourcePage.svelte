@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -285,6 +286,9 @@
 	sigil={m.datasources_sigil()}
 	metaDescription={m.datasources_meta_description()}
 >
+	{#snippet meta()}
+		<RecordStrip id={source.id} createdAt={source.createdAt} updatedAt={source.updatedAt} />
+	{/snippet}
 	{#snippet actions()}
 		<a class="quiet-link" href={localizedHref('/data-sources')}>{m.datasources_all()}</a>
 		{#if !editing}
@@ -415,14 +419,14 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/surfaces' as surfaces;
 	@use '../../../../styles/variables' as vars;
 
 	.quiet {
 		@include forms.framedButton;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 	}
 
@@ -443,9 +447,8 @@
 	.card {
 		min-width: 0;
 		padding: 1.1rem 1.2rem;
-		background-color: clr.$surfaceColor;
-		border: 1px solid clr.$borderSubtleColor;
-		border-radius: vars.$radius;
+		@include surfaces.card;
+		@include surfaces.cornerMarks;
 
 		h2 {
 			@include forms.sigil;
@@ -488,8 +491,8 @@
 			min-width: 0;
 
 			> .kind {
-				font-size: 0.72rem;
-				letter-spacing: 0.14em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textSecondaryColor;
 			}
@@ -509,19 +512,19 @@
 		}
 
 		dt {
-			font-size: 0.74rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
 		dd {
 			margin: 0;
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			overflow-wrap: anywhere;
 			color: clr.$textPrimaryColor;
 
 			&.mono {
-				font-family: 'Space Mono', monospace;
-				font-size: 0.76rem;
+				font-family: vars.$baseFont;
+				font-size: vars.$fontSizeSm;
 			}
 		}
 	}
@@ -543,13 +546,13 @@
 		gap: 0.8rem;
 
 		> .label {
-			font-size: 0.74rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
 		> .value {
-			font-family: 'Space Mono', monospace;
-			font-size: 0.76rem;
+			font-family: vars.$baseFont;
+			font-size: vars.$fontSizeSm;
 			overflow-wrap: anywhere;
 			white-space: pre-wrap;
 			color: clr.$textPrimaryColor;
@@ -572,7 +575,7 @@
 	.hint,
 	.empty {
 		margin: 0.6rem 0 0;
-		font-size: 0.74rem;
+		font-size: vars.$fontSizeSm;
 		line-height: 1.5;
 		color: clr.$textMutedColor;
 	}
@@ -582,7 +585,7 @@
 		align-items: center;
 		gap: 0.4rem;
 		margin-bottom: 0.7rem;
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$accentColor;
 		text-decoration: none;
 
@@ -593,7 +596,7 @@
 
 	.description {
 		margin: 0;
-		font-size: 0.86rem;
+		font-size: vars.$fontSizeMd;
 		line-height: 1.65;
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;

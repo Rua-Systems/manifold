@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { enhance } from '#lib/utils/enhance.ts';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
@@ -99,7 +100,13 @@
 	</form>
 
 	{#if sources.length === 0}
-		<p class="empty">{filtered ? m.datasources_no_match() : m.datasources_empty()}</p>
+		{#if filtered}
+			<EmptyState text={m.datasources_no_match()} />
+		{:else}
+			<EmptyState text={m.datasources_empty()}>
+				<a href={localizedHref('/data-sources/new')}>{m.datasources_new()}</a>
+			</EmptyState>
+		{/if}
 	{:else}
 		<ul class="items" aria-label={m.datasources_title()}>
 			{#each sources as source (source.id)}
@@ -169,11 +176,6 @@
 		}
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.items {
 		display: flex;
 		flex-direction: column;
@@ -191,7 +193,7 @@
 		background-color: clr.$surfaceColor;
 		border: 1px solid clr.$borderSubtleColor;
 		border-radius: vars.$radius;
-		transition: border-color 160ms ease;
+		transition: border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			border-color: clr.$accentMutedColor;
@@ -225,7 +227,7 @@
 
 				> .name {
 					overflow: hidden;
-					font-size: 0.92rem;
+					font-size: vars.$fontSizeLg;
 					color: clr.$textPrimaryColor;
 					text-overflow: ellipsis;
 					white-space: nowrap;
@@ -236,12 +238,12 @@
 					flex-wrap: wrap;
 					gap: 0.2rem 0.6rem;
 					min-width: 0;
-					font-size: 0.74rem;
+					font-size: vars.$fontSizeSm;
 					color: clr.$textMutedColor;
 
 					> .kind {
-						font-size: 0.66rem;
-						letter-spacing: 0.12em;
+						font-size: vars.$fontSize2xs;
+						letter-spacing: vars.$trackingWide;
 						text-transform: uppercase;
 						color: clr.$textSecondaryColor;
 					}
@@ -249,7 +251,7 @@
 					> .where {
 						min-width: 0;
 						overflow: hidden;
-						font-family: 'Space Mono', monospace;
+						font-family: vars.$baseFont;
 						text-overflow: ellipsis;
 						white-space: nowrap;
 					}

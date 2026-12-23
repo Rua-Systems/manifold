@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
 	import Dialog from '#lib/components/Dialog/Dialog.svelte';
@@ -92,7 +93,7 @@
 		</div>
 		<p class="lead">{m.tags_lead()}</p>
 		{#if tags.length === 0}
-			<p class="empty">{m.tags_empty()}</p>
+			<EmptyState text={m.tags_empty()} />
 		{:else}
 			<ul class="list" aria-label={m.tags_heading()}>
 				{#each tags as tag (tag.id)}
@@ -176,8 +177,8 @@
 				flex: 1;
 				align-items: center;
 				gap: 0.9rem;
-				font-size: 0.7rem;
-				letter-spacing: 0.24em;
+				font-size: vars.$fontSizeXs;
+				letter-spacing: vars.$trackingWidest;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 
@@ -191,17 +192,13 @@
 		}
 
 		> .lead {
-			font-size: 0.86rem;
+			font-family: vars.$proseFont;
+			font-size: vars.$fontSizeLead;
 		}
 	}
 
 	.primary {
 		@include forms.primaryButton;
-	}
-
-	.empty {
-		font-size: 0.86rem;
-		color: clr.$textMutedColor;
 	}
 
 	.list {
@@ -249,8 +246,8 @@
 		border-radius: vars.$radius;
 		cursor: pointer;
 		transition:
-			color 160ms ease,
-			border-color 160ms ease;
+			color vars.$durationFast vars.$easeStandard,
+			border-color vars.$durationFast vars.$easeStandard;
 
 		&:hover {
 			color: clr.$accentColor;
@@ -259,9 +256,7 @@
 		}
 
 		&.danger:hover {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
-			background-image: none;
+			@include forms.dangerHover;
 		}
 	}
 </style>

@@ -1,0 +1,66 @@
+@use './colors' as clr;
+@use './variables' as vars;
+
+/** A panel that stands on the dotted page: a card, a readout, a tile. */
+@mixin card {
+	background-color: clr.$surfaceColor;
+	border: 1px solid clr.$borderSubtleColor;
+	border-radius: vars.$radius;
+}
+
+/**
+ * Angular marks on two opposite corners, the frame of a readout. The element becomes the marks'
+ * positioning context. The marks sit on the element's border; an element that clips its content
+ * takes them one step in, with `$offset: 0`.
+ */
+@mixin cornerMarks($size: 0.55rem, $offset: -1px, $radius: vars.$radius) {
+	position: relative;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		width: $size;
+		height: $size;
+		border: 0 solid clr.$sigilColor;
+		pointer-events: none;
+	}
+
+	&::before {
+		top: $offset;
+		left: $offset;
+		border-width: 1px 0 0 1px;
+		border-top-left-radius: $radius;
+	}
+
+	&::after {
+		right: $offset;
+		bottom: $offset;
+		border-width: 0 1px 1px 0;
+		border-bottom-right-radius: $radius;
+	}
+}
+
+/** The small uppercase heading of a block inside a card. */
+@mixin blockHeading {
+	font-size: vars.$fontSize2xs;
+	font-weight: 400;
+	letter-spacing: vars.$trackingWider;
+	text-transform: uppercase;
+	color: clr.$textMutedColor;
+}
+
+/** The value a chart shows for the mark under the pointer or the keyboard. */
+@mixin chartTip {
+	position: absolute;
+	z-index: 1;
+	padding: 0.25rem 0.5rem;
+	font-size: vars.$fontSizeSm;
+	white-space: nowrap;
+	color: clr.$textPrimaryColor;
+	pointer-events: none;
+	background-color: clr.$panelColor;
+	border: 1px solid clr.$borderSubtleColor;
+	border-radius: vars.$radius;
+	box-shadow: vars.$shadowSmall;
+}

@@ -373,8 +373,8 @@
 			display: inline-flex;
 			align-items: center;
 			gap: 0.5rem;
-			font-size: 0.78rem;
-			letter-spacing: 0.12em;
+			font-size: vars.$fontSizeSm;
+			letter-spacing: vars.$trackingWide;
 			text-transform: uppercase;
 			color: clr.$textPrimaryColor;
 
@@ -390,11 +390,11 @@
 			display: flex;
 			flex-wrap: wrap;
 			gap: 0.3rem 0.8rem;
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 			color: clr.$textMutedColor;
 
 			> .access {
-				letter-spacing: 0.14em;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$accentColor;
 			}
@@ -411,8 +411,8 @@
 	// Every label sits in the same cell, so the widest one sets the width and nothing moves.
 	.status {
 		display: grid;
-		font-size: 0.66rem;
-		letter-spacing: 0.14em;
+		font-size: vars.$fontSize2xs;
+		letter-spacing: vars.$trackingWider;
 		text-align: right;
 		text-transform: uppercase;
 		white-space: nowrap;
@@ -436,10 +436,10 @@
 		width: 100%;
 		padding: 0.3rem 0;
 		font: inherit;
-		font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+		font-size: vars.$fontSizePageTitle;
 		font-weight: 700;
 		line-height: 1.2;
-		letter-spacing: -0.02em;
+		letter-spacing: vars.$trackingTight;
 		color: clr.$textPrimaryColor;
 		background-color: transparent;
 		border: 0;
@@ -473,7 +473,7 @@
 		right: max(1rem, env(safe-area-inset-right));
 		bottom: max(1rem, env(safe-area-inset-bottom));
 		left: max(1rem, env(safe-area-inset-left));
-		z-index: 135;
+		z-index: vars.$zIndexAboveFocus;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -485,11 +485,11 @@
 		background-color: clr.$panelColor;
 		border: 1px solid clr.$errorColor;
 		border-radius: vars.$radius;
-		box-shadow: 0 10px 30px clr.$shadowColor;
+		box-shadow: vars.$shadowMedium;
 		backdrop-filter: blur(10px);
 
 		> p {
-			font-size: 0.82rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textPrimaryColor;
 		}
 

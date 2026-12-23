@@ -7,16 +7,44 @@
 	--color-panel: rgba(250, 249, 246, 0.94);
 	--color-text-primary: #14181d;
 	--color-text-secondary: #525b68;
-	--color-text-muted: #616a77;
+	--color-text-muted: #5c6572;
+	// The `++ SIGIL ++` labels: the accent's hue, readable at their small size.
+	--color-sigil: #2f7558;
 	--color-accent: #2b7357;
 	// Chart marks: the accent's hue with enough colour to read as one against the surface.
 	--color-chart: #1f7d55;
+	// Series that must be told apart, in this fixed order; checked for colour blind readers.
+	--color-chart-2: #2f5f9e;
+	--color-chart-3: #b45309;
+	--color-chart-4: #7a4fa3;
+	// What is left over or only context, such as "other" in a split.
+	--color-chart-neutral: #9aa1ab;
+	// One hue from little to much, for a grid of amounts.
+	--color-chart-step-0: #e9e7e1;
+	--color-chart-step-1: #cfe6da;
+	--color-chart-step-2: #94c9b0;
+	--color-chart-step-3: #4fa482;
+	--color-chart-step-4: #1f7d55;
 	--color-accent-muted: rgba(43, 115, 87, 0.45);
 	--color-accent-wash: rgba(43, 115, 87, 0.1);
 	--color-border-subtle: rgba(20, 24, 29, 0.12);
 	--color-border-muted: rgba(20, 24, 29, 0.07);
+	// The edge of a field, which is all that marks it as one: 3 to 1 against the surface.
+	--color-border-control: rgba(20, 24, 29, 0.48);
 	--color-error: #a8433a;
+	--color-error-wash: rgba(168, 67, 58, 0.1);
+	--color-error-border: rgba(168, 67, 58, 0.45);
+	--color-success: #2b7357;
+	--color-success-wash: rgba(43, 115, 87, 0.1);
+	--color-success-border: rgba(43, 115, 87, 0.45);
+	--color-warning: #8a5a0e;
+	--color-warning-wash: rgba(154, 100, 20, 0.12);
+	--color-warning-border: rgba(154, 100, 20, 0.5);
+	--color-info: #2f5f9e;
+	--color-info-wash: rgba(47, 95, 158, 0.1);
+	--color-info-border: rgba(47, 95, 158, 0.45);
 	--color-focus-ring: #2b7357;
+	--color-focus-halo: rgba(43, 115, 87, 0.22);
 	--color-dot-pattern: rgba(20, 24, 29, 0.06);
 	--color-shadow: rgba(20, 24, 29, 0.14);
 	--color-image-edge: rgba(20, 24, 29, 0.35);
@@ -49,16 +77,39 @@
 	--color-surface-translucent: rgba(14, 17, 23, 0.72);
 	--color-panel: rgba(14, 17, 23, 0.94);
 	--color-text-primary: #e7ecf2;
-	--color-text-secondary: #8a93a3;
-	--color-text-muted: #5b6472;
+	--color-text-secondary: #9aa3b2;
+	--color-text-muted: #7a8494;
+	--color-sigil: #4a9a79;
 	--color-accent: #3f9a73;
 	--color-chart: #3f9a73;
+	--color-chart-2: #5b8fd9;
+	--color-chart-3: #c98a2b;
+	--color-chart-4: #9a78c9;
+	--color-chart-neutral: #5d6675;
+	--color-chart-step-0: #171c25;
+	--color-chart-step-1: #173a2e;
+	--color-chart-step-2: #23604a;
+	--color-chart-step-3: #32825f;
+	--color-chart-step-4: #4fb58a;
 	--color-accent-muted: rgba(63, 154, 115, 0.55);
 	--color-accent-wash: rgba(63, 154, 115, 0.12);
 	--color-border-subtle: rgba(231, 236, 242, 0.1);
 	--color-border-muted: rgba(231, 236, 242, 0.06);
-	--color-error: #c96f66;
+	--color-border-control: rgba(231, 236, 242, 0.38);
+	--color-error: #d07b72;
+	--color-error-wash: rgba(208, 123, 114, 0.14);
+	--color-error-border: rgba(208, 123, 114, 0.5);
+	--color-success: #4fae87;
+	--color-success-wash: rgba(79, 174, 135, 0.13);
+	--color-success-border: rgba(79, 174, 135, 0.45);
+	--color-warning: #d6a55a;
+	--color-warning-wash: rgba(214, 165, 90, 0.13);
+	--color-warning-border: rgba(214, 165, 90, 0.45);
+	--color-info: #7aa7e0;
+	--color-info-wash: rgba(122, 167, 224, 0.13);
+	--color-info-border: rgba(122, 167, 224, 0.45);
 	--color-focus-ring: #3f9a73;
+	--color-focus-halo: rgba(63, 154, 115, 0.3);
 	--color-dot-pattern: rgba(231, 236, 242, 0.055);
 	--color-shadow: rgba(0, 0, 0, 0.55);
 	--color-image-edge: rgba(0, 0, 0, 0.9);

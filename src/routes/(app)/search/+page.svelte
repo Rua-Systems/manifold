@@ -1,4 +1,5 @@
 <script lang="ts">
+	import EmptyState from '#lib/components/EmptyState/EmptyState.svelte';
 	import type { AppHref } from '#lib/types/navigation.ts';
 	import PageShell from '#lib/components/PageShell/PageShell.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -36,7 +37,7 @@
 		<button type="submit">{m.palette_search()}</button>
 	</form>
 	{#if data.query.length > 0 && data.hits.length === 0}
-		<p class="empty">{m.palette_empty()}</p>
+		<EmptyState text={m.palette_empty()} />
 	{:else if data.hits.length > 0}
 		<ol class="hits" aria-label={m.palette_section_results()}>
 			{#each data.hits as hit (`${hit.type}.${hit.id}`)}
@@ -78,11 +79,6 @@
 		}
 	}
 
-	.empty {
-		font-size: 0.9rem;
-		color: clr.$textMutedColor;
-	}
-
 	.hits {
 		display: flex;
 		flex-direction: column;
@@ -102,7 +98,7 @@
 			border-radius: vars.$radius;
 
 			> a {
-				font-size: 0.92rem;
+				font-size: vars.$fontSizeLg;
 				color: clr.$textPrimaryColor;
 				text-decoration: none;
 
@@ -112,15 +108,15 @@
 			}
 
 			> .type {
-				font-size: 0.62rem;
-				letter-spacing: 0.16em;
+				font-size: vars.$fontSize2xs;
+				letter-spacing: vars.$trackingWider;
 				text-transform: uppercase;
 				color: clr.$textMutedColor;
 			}
 
 			> .snippet {
 				flex-basis: 100%;
-				font-size: 0.8rem;
+				font-size: vars.$fontSizeSm;
 				color: clr.$textSecondaryColor;
 			}
 		}

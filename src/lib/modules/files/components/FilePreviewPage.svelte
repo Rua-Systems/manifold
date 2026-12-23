@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RecordStrip from '#lib/components/RecordStrip/RecordStrip.svelte';
 	import type { SubmitFunction } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import ConfirmDialog from '#lib/components/ConfirmDialog/ConfirmDialog.svelte';
@@ -86,6 +87,9 @@
 	sigil={m.files_sigil()}
 	metaDescription={m.files_view_meta_description()}
 >
+	{#snippet meta()}
+		<RecordStrip id={file.id} createdAt={file.createdAt} />
+	{/snippet}
 	{#snippet actions()}
 		<a class="primary" href={source} download={file.name} data-sveltekit-reload>
 			{m.files_download()}
@@ -234,6 +238,7 @@
 <style lang="scss">
 	@use '../../../../styles/colors' as clr;
 	@use '../../../../styles/forms' as forms;
+	@use '../../../../styles/surfaces' as surfaces;
 	@use '../../../../styles/variables' as vars;
 
 	.primary {
@@ -247,8 +252,7 @@
 		@include forms.framedButton;
 
 		&.danger:hover:not(:disabled) {
-			color: clr.$errorColor;
-			border-color: clr.$errorColor;
+			@include forms.dangerHover;
 		}
 
 		&:disabled {
@@ -269,7 +273,7 @@
 			display: inline-flex;
 			align-items: center;
 			gap: 0.2rem;
-			font-size: 0.8rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 
 			> a {
@@ -316,7 +320,7 @@
 
 		> .none {
 			padding: 2rem 1rem;
-			font-size: 0.86rem;
+			font-size: vars.$fontSizeMd;
 			color: clr.$textMutedColor;
 			text-align: center;
 			background-color: clr.$surfaceColor;
@@ -330,9 +334,8 @@
 		flex-direction: column;
 		gap: 0.8rem;
 		padding: 0.9rem 1rem;
-		background-color: clr.$surfaceColor;
-		border: 1px solid clr.$borderSubtleColor;
-		border-radius: vars.$radius;
+		@include surfaces.card;
+		@include surfaces.cornerMarks;
 
 		> dl {
 			display: flex;
@@ -346,20 +349,20 @@
 				gap: 0.15rem;
 
 				> dt {
-					font-size: 0.64rem;
-					letter-spacing: 0.14em;
+					font-size: vars.$fontSize2xs;
+					letter-spacing: vars.$trackingWider;
 					text-transform: uppercase;
 					color: clr.$textMutedColor;
 				}
 
 				> dd {
 					margin: 0;
-					font-size: 0.84rem;
+					font-size: vars.$fontSizeMd;
 					color: clr.$textPrimaryColor;
 					overflow-wrap: anywhere;
 
 					> code {
-						font-size: 0.72rem;
+						font-size: vars.$fontSizeXs;
 						color: clr.$textSecondaryColor;
 					}
 				}
@@ -367,14 +370,14 @@
 		}
 
 		> h2 {
-			font-size: 0.64rem;
-			letter-spacing: 0.14em;
+			font-size: vars.$fontSize2xs;
+			letter-spacing: vars.$trackingWider;
 			text-transform: uppercase;
 			color: clr.$accentColor;
 		}
 
 		> .muted {
-			font-size: 0.76rem;
+			font-size: vars.$fontSizeSm;
 			color: clr.$textMutedColor;
 		}
 
@@ -385,7 +388,7 @@
 			margin: 0;
 			padding: 0;
 			list-style: none;
-			font-size: 0.84rem;
+			font-size: vars.$fontSizeMd;
 
 			> li {
 				display: flex;
@@ -397,7 +400,7 @@
 				}
 
 				> .trashed {
-					font-size: 0.68rem;
+					font-size: vars.$fontSizeXs;
 					color: clr.$errorColor;
 				}
 			}

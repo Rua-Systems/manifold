@@ -469,8 +469,8 @@
 			resize: vertical;
 
 			&.mono {
-				font-family: 'Space Mono', monospace;
-				font-size: 0.75rem;
+				font-family: vars.$baseFont;
+				font-size: vars.$fontSizeSm;
 			}
 		}
 
@@ -482,7 +482,7 @@
 	.hint,
 	.hint-row {
 		margin-top: 0.35rem;
-		font-size: 0.72rem;
+		font-size: vars.$fontSizeXs;
 		line-height: 1.5;
 		color: clr.$textMutedColor;
 	}
@@ -504,7 +504,7 @@
 		align-items: center;
 		gap: 0.55rem;
 		min-height: vars.$touchTarget;
-		font-size: 0.82rem;
+		font-size: vars.$fontSizeMd;
 		color: clr.$textSecondaryColor;
 		cursor: pointer;
 
@@ -516,7 +516,7 @@
 
 		&.small {
 			min-height: 0;
-			font-size: 0.72rem;
+			font-size: vars.$fontSizeXs;
 		}
 	}
 
