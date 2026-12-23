@@ -79,6 +79,19 @@ test('the charts read out each day from the keyboard', async ({ page }) => {
 	await expect(heat).toHaveAttribute('aria-valuenow', '118');
 });
 
+test('reading a day of the heat grid does not move the page', async ({ page }) => {
+	const heat = page.getByRole('slider', {
+		name: 'Note and memory revisions per day, last 18 weeks'
+	});
+	const card = page.locator('main section[aria-labelledby]').filter({ has: heat });
+	await page.evaluate(() => document.fonts.ready);
+	const before = await card.boundingBox();
+	await heat.focus();
+	await expect(card.getByText(/^\d+ on \w+, \w+ \d+$/)).toBeVisible();
+	const during = await card.boundingBox();
+	expect(during?.height).toBe(before?.height);
+});
+
 test('the cards fill the page in rows without a gap or a sideways scroll', async ({
 	page,
 	isMobile

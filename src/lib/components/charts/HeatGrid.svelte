@@ -218,6 +218,7 @@
 	@use '../../../styles/variables' as vars;
 
 	$gap: 3px;
+	$tipLine: 1.2rem;
 
 	.block {
 		display: flex;
@@ -307,23 +308,29 @@
 
 	.foot {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.3rem 1rem;
+		gap: 1rem;
 
+		// One line of a fixed height that is there with or without a day in it, and that cuts a
+		// long date short instead of wrapping: showing a day's value moves nothing.
 		> .tip {
-			// Reserved, so showing a day's value does not move what is below.
-			min-height: 1.2rem;
+			flex: 1 1 0;
+			min-width: 0;
+			height: $tipLine;
+			overflow: hidden;
 			font-size: vars.$fontSizeSm;
+			line-height: $tipLine;
+			white-space: nowrap;
+			text-overflow: ellipsis;
 			color: clr.$textPrimaryColor;
 		}
 
 		> .scale {
 			display: flex;
+			flex: none;
 			align-items: center;
 			gap: $gap;
-			margin-left: auto;
 			font-size: vars.$fontSize2xs;
 			color: clr.$textMutedColor;
 
